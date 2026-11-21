@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070708; }
+      body { font-family: "Inter", sans-serif; color: #f5f5f7; }
+      :root { --o: #ff7a1a; --o2: #ffb35c; --w: #f5f5f7; --g: #9a9aa6; --r: #ff4a3d; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+      .ic { display: block; }
+
+      /* ---------- fondo ---------- */
+      #bgBase { background: radial-gradient(120% 75% at 50% 38%, #202027 0%, #111115 48%, #070708 100%); }
+      .glow { position: absolute; border-radius: 50%; }
+      #glowA { left: -260px; top: 380px; width: 900px; height: 900px;
+        background: radial-gradient(circle, rgba(255,122,26,.30) 0%, rgba(255,122,26,0) 68%); }
+      #glowB { left: 520px; top: 760px; width: 820px; height: 820px;
+        background: radial-gradient(circle, rgba(255,150,60,.20) 0%, rgba(255,150,60,0) 68%); }
+      #floorWrap { position: absolute; left: -540px; top: 1060px; width: 2160px; height: 560px; perspective: 700px; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 30%, #000 55%, rgba(0,0,0,0) 92%); }
+      #floor { position: absolute; left: 0; top: -200px; width: 2160px; height: 1400px;
+        background-image: linear-gradient(rgba(255,122,26,.22) 2px, transparent 2px), linear-gradient(90deg, rgba(255,122,26,.22) 2px, transparent 2px);
+        background-size: 120px 120px; transform-origin: 50% 0%; }
+      .pt { position: absolute; border-radius: 50%; background: #ffb067; box-shadow: 0 0 10px 3px rgba(255,122,26,.75); }
+      #vign { background: radial-gradient(110% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.75) 100%); }
+      #bottomFade { position: absolute; left: 0; top: 1440px; width: 1080px; height: 480px;
+        background: linear-gradient(to bottom, rgba(7,7,8,0) 0%, rgba(7,7,8,.85) 45%, #070708 100%); }
+
+      /* ---------- piezas 3D ---------- */
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1500px; }
+      .tile { position: absolute; width: 150px; height: 150px; border-radius: 38px; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(145deg, #30303a 0%, #17171c 100%); color: var(--o);
+        box-shadow: 0 34px 60px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.14), inset 0 -8px 16px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.07); }
+      .tile.o { background: linear-gradient(145deg, #ffa24a 0%, #ff7a1a 45%, #d95500 100%); color: #fff;
+        box-shadow: 0 30px 60px rgba(255,110,0,.38), inset 0 3px 0 rgba(255,255,255,.45), inset 0 -10px 18px rgba(120,40,0,.45); }
+      .card { position: absolute; border-radius: 34px; background: linear-gradient(160deg, #2a2a32 0%, #141418 100%);
+        box-shadow: 0 50px 100px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.07); }
+      .rim { box-shadow: 0 50px 100px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 2px rgba(255,122,26,.55), 0 0 60px rgba(255,122,26,.25); }
+      .bar { position: absolute; height: 16px; border-radius: 8px; background: #3a3a44; }
+      .lbl { font-family: "Montserrat", "Inter", sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; }
+      .stars { display: flex; gap: 6px; color: var(--o); }
+      .xmark { position: absolute; color: var(--r); filter: drop-shadow(0 0 18px rgba(255,74,61,.6)); }
+      .badge { position: absolute; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(145deg, #ffa24a, #e86200); color: #fff; box-shadow: 0 16px 36px rgba(255,110,0,.5), inset 0 3px 0 rgba(255,255,255,.4); }
+
+      /* móvil 3D */
+      .phone { position: absolute; border-radius: 62px; padding: 14px; background: linear-gradient(145deg, #4a4a54 0%, #1c1c22 40%, #0c0c0f 100%);
+        box-shadow: 0 60px 120px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,255,255,.25), inset 0 0 0 2px rgba(255,255,255,.06), 0 0 0 1px rgba(0,0,0,.8); }
+      .screen { position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: linear-gradient(180deg, #17171c, #0e0e12); }
+      .notch { position: absolute; left: 50%; top: 14px; width: 110px; height: 30px; margin-left: -55px; border-radius: 16px; background: #050506; z-index: 5; }
+      .glare { position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(120deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 35%); pointer-events: none; z-index: 6; }
+
+      /* ---------- avatar ---------- */
+      #botPos { position: absolute; left: 220px; top: 730px; width: 640px; height: 700px; transform-origin: 50% 100%; z-index: 20; }
+      #botShadow { position: absolute; left: 150px; top: 668px; width: 340px; height: 56px; border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 70%); }
+      #botTilt, #botBob { position: absolute; left: 0; top: 0; width: 640px; height: 700px; transform-origin: 50% 100%; }
+      .botImg { position: absolute; bottom: 0; height: 700px; }
+      #imgWave { left: 90px; }   /* 787x1200 -> 459x700 */
+      #imgLap { left: 50px; opacity: 0; }  /* 900x1169 -> 539x700 */
+      .fx { position: absolute; }
+      #q1, #q2, #q3, #ex1 { opacity: 0; }
+      .qm { font-family: "Montserrat", sans-serif; font-weight: 900; color: var(--o); font-size: 90px; text-shadow: 0 0 24px rgba(255,122,26,.7), 0 8px 18px rgba(0,0,0,.6); }
+      #fxSweat { left: 470px; top: 60px; width: 40px; height: 56px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        background: linear-gradient(160deg, #e9f6ff, #8fc6ff); box-shadow: 0 0 16px rgba(160,210,255,.7); opacity: 0; }
+      .spark { position: absolute; width: 40px; height: 40px; opacity: 0;
+        background: radial-gradient(circle, #fff 0%, #ffcf99 30%, rgba(255,122,26,0) 70%); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+      /* ---------- capas superiores ---------- */
+      #flash { background: radial-gradient(circle at 50% 50%, rgba(255,190,120,.95) 0%, rgba(255,122,26,.55) 35%, rgba(255,122,26,0) 75%); opacity: 0; }
+      #redFlash { background: radial-gradient(circle at 50% 55%, rgba(255,74,61,0) 30%, rgba(255,74,61,.45) 100%); opacity: 0; }
+      #darkVeil { background: rgba(0,0,0,.45); opacity: 0; }
+      #caps { position: absolute; left: 0; top: 372px; width: 1080px; height: 230px; z-index: 40; }
+      .cap { position: absolute; left: 0; top: 0; width: 1080px; height: 230px; }
+      .ci { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900;
+        text-transform: uppercase; line-height: 1.04; letter-spacing: -1px; color: #fff; transform-origin: 50% 50%;
+        text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 14px 30px rgba(0,0,0,.7); }
+      .k { display: inline-block; margin: 0 .06em; color: var(--o); transform-origin: 50% 60%;
+        text-shadow: 0 6px 0 rgba(90,30,0,.7), 0 0 34px rgba(255,122,26,.55), 0 14px 30px rgba(0,0,0,.7); }
+      .chip { position: absolute; left: 0; top: 296px; width: 1080px; height: 60px; z-index: 41; }
+      .chipIn { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 27px;
+        letter-spacing: 2px; text-transform: uppercase; color: #d7d7de; }
+      .chipIn b { color: #fff; font-weight: 900; }
+      .chipIn .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--o); margin-right: 12px; box-shadow: 0 0 14px var(--o); }
+      .chipIn .sep { display: inline-block; width: 2px; height: 22px; background: rgba(255,255,255,.3); margin: 0 14px; vertical-align: -3px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63.77" data-width="1080" data-height="1920">
+      <audio id="voice" class="clip" src="audio.mp3" data-start="0" data-duration="63.77" data-track-index="2" data-volume="1"></audio>
+      <audio id="sfx0" class="clip" src="assets/sfx/thud.wav" data-start="0.0" data-duration="0.35" data-track-index="3" data-volume="0.3"></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/pop.wav" data-start="1.0" data-duration="0.18" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/whoosh.wav" data-start="1.98" data-duration="0.55" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/whoosh.wav" data-start="3.0" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/pop.wav" data-start="3.15" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/tick.wav" data-start="3.86" data-duration="0.05" data-track-index="4" data-volume="0.35"></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/pop.wav" data-start="4.45" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/whoosh.wav" data-start="6.15" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/thud.wav" data-start="7.08" data-duration="0.35" data-track-index="3" data-volume="0.35"></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/thud.wav" data-start="7.84" data-duration="0.35" data-track-index="4" data-volume="0.35"></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/whoosh.wav" data-start="9.3" data-duration="0.55" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/tick.wav" data-start="10.6" data-duration="0.05" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/tick.wav" data-start="10.78" data-duration="0.05" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/tick.wav" data-start="10.96" data-duration="0.05" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/tick.wav" data-start="11.14" data-duration="0.05" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx15" class="clip" src="assets/sfx/tick.wav" data-start="11.72" data-duration="0.05" data-track-index="4" data-volume="0.35"></audio>
+<audio id="sfx16" class="clip" src="assets/sfx/pop.wav" data-start="13.16" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx17" class="clip" src="assets/sfx/pop.wav" data-start="13.36" data-duration="0.18" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx18" class="clip" src="assets/sfx/pop.wav" data-start="13.52" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx19" class="clip" src="assets/sfx/tick.wav" data-start="14.3" data-duration="0.05" data-track-index="4" data-volume="0.3"></audio>
+<audio id="sfx20" class="clip" src="assets/sfx/tick.wav" data-start="14.9" data-duration="0.05" data-track-index="3" data-volume="0.3"></audio>
+<audio id="sfx21" class="clip" src="assets/sfx/tick.wav" data-start="15.5" data-duration="0.05" data-track-index="4" data-volume="0.3"></audio>
+<audio id="sfx22" class="clip" src="assets/sfx/whoosh.wav" data-start="15.75" data-duration="0.55" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx23" class="clip" src="assets/sfx/tick.wav" data-start="17.38" data-duration="0.05" data-track-index="4" data-volume="0.3"></audio>
+<audio id="sfx24" class="clip" src="assets/sfx/thud.wav" data-start="18.4" data-duration="0.35" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx25" class="clip" src="assets/sfx/whoosh.wav" data-start="19.86" data-duration="0.55" data-track-index="4" data-volume="0.18"></audio>
+<audio id="sfx26" class="clip" src="assets/sfx/buzz.wav" data-start="22.5" data-duration="0.3" data-track-index="3" data-volume="0.35"></audio>
+<audio id="sfx27" class="clip" src="assets/sfx/whoosh.wav" data-start="22.6" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx28" class="clip" src="assets/sfx/pop.wav" data-start="23.1" data-duration="0.18" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx29" class="clip" src="assets/sfx/whoosh.wav" data-start="24.85" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx30" class="clip" src="assets/sfx/pop.wav" data-start="25.38" data-duration="0.18" data-track-index="3" data-volume="0.2"></audio>
+<audio id="sfx31" class="clip" src="assets/sfx/pop.wav" data-start="25.84" data-duration="0.18" data-track-index="4" data-volume="0.2"></audio>
+<audio id="sfx32" class="clip" src="assets/sfx/pop.wav" data-start="26.2" data-duration="0.18" data-track-index="3" data-volume="0.2"></audio>
+<audio id="sfx33" class="clip" src="assets/sfx/ding.wav" data-start="27.32" data-duration="0.8" data-track-index="4" data-volume="0.2"></audio>
+<audio id="sfx34" class="clip" src="assets/sfx/thud.wav" data-start="29.2" data-duration="0.35" data-track-index="3" data-volume="0.35"></audio>
+<audio id="sfx35" class="clip" src="assets/sfx/whoosh.wav" data-start="30.6" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx36" class="clip" src="assets/sfx/ding.wav" data-start="32.24" data-duration="0.8" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx37" class="clip" src="assets/sfx/buzz.wav" data-start="33.12" data-duration="0.3" data-track-index="4" data-volume="0.3"></audio>
+<audio id="sfx38" class="clip" src="assets/sfx/pop.wav" data-start="34.52" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx39" class="clip" src="assets/sfx/pop.wav" data-start="35.26" data-duration="0.18" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx40" class="clip" src="assets/sfx/pop.wav" data-start="36.18" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx41" class="clip" src="assets/sfx/whoosh.wav" data-start="38.4" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx42" class="clip" src="assets/sfx/pop.wav" data-start="39.68" data-duration="0.18" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx43" class="clip" src="assets/sfx/thud.wav" data-start="40.64" data-duration="0.35" data-track-index="4" data-volume="0.4"></audio>
+<audio id="sfx44" class="clip" src="assets/sfx/rise.wav" data-start="43.1" data-duration="0.7" data-track-index="3" data-volume="0.28"></audio>
+<audio id="sfx45" class="clip" src="assets/sfx/ding.wav" data-start="43.7" data-duration="0.8" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx46" class="clip" src="assets/sfx/ding.wav" data-start="46.24" data-duration="0.8" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx47" class="clip" src="assets/sfx/whoosh.wav" data-start="47.8" data-duration="0.55" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx48" class="clip" src="assets/sfx/pop.wav" data-start="48.3" data-duration="0.18" data-track-index="3" data-volume="0.2"></audio>
+<audio id="sfx49" class="clip" src="assets/sfx/ding.wav" data-start="50.3" data-duration="0.8" data-track-index="4" data-volume="0.18"></audio>
+<audio id="sfx50" class="clip" src="assets/sfx/pop.wav" data-start="51.32" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx51" class="clip" src="assets/sfx/ding.wav" data-start="52.6" data-duration="0.8" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx52" class="clip" src="assets/sfx/whoosh.wav" data-start="54.55" data-duration="0.55" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx53" class="clip" src="assets/sfx/pop.wav" data-start="55.2" data-duration="0.18" data-track-index="4" data-volume="0.25"></audio>
+<audio id="sfx54" class="clip" src="assets/sfx/pop.wav" data-start="56.0" data-duration="0.18" data-track-index="3" data-volume="0.2"></audio>
+<audio id="sfx55" class="clip" src="assets/sfx/pop.wav" data-start="56.82" data-duration="0.18" data-track-index="4" data-volume="0.2"></audio>
+<audio id="sfx56" class="clip" src="assets/sfx/whoosh.wav" data-start="57.8" data-duration="0.55" data-track-index="3" data-volume="0.25"></audio>
+<audio id="sfx57" class="clip" src="assets/sfx/whoosh.wav" data-start="58.9" data-duration="0.55" data-track-index="4" data-volume="0.2"></audio>
+<audio id="sfx58" class="clip" src="assets/sfx/tick.wav" data-start="60.82" data-duration="0.05" data-track-index="3" data-volume="0.35"></audio>
+<audio id="sfx59" class="clip" src="assets/sfx/pop.wav" data-start="61.6" data-duration="0.18" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx60" class="clip" src="assets/sfx/pop.wav" data-start="61.9" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+<audio id="sfx61" class="clip" src="assets/sfx/pop.wav" data-start="62.2" data-duration="0.18" data-track-index="4" data-volume="0.22"></audio>
+<audio id="sfx62" class="clip" src="assets/sfx/ding.wav" data-start="62.85" data-duration="0.8" data-track-index="3" data-volume="0.25"></audio>
+
+      <!-- ======== FONDO (sin tiempo) ======== -->
+      <div id="bg" class="full" style="z-index:0">
+        <div id="bgBase" class="full"></div>
+        <div id="glowA" class="glow"></div>
+        <div id="glowB" class="glow"></div>
+        <div id="floorWrap"><div id="floor"></div></div>
+        <div id="pt0" class="pt" style="left:248px;top:251px;width:6px;height:6px;opacity:0.36"></div>
+<div id="pt1" class="pt" style="left:884px;top:265px;width:4px;height:4px;opacity:0.29"></div>
+<div id="pt2" class="pt" style="left:879px;top:651px;width:8px;height:8px;opacity:0.52"></div>
+<div id="pt3" class="pt" style="left:716px;top:769px;width:5px;height:5px;opacity:0.35"></div>
+<div id="pt4" class="pt" style="left:755px;top:904px;width:10px;height:10px;opacity:0.37"></div>
+<div id="pt5" class="pt" style="left:795px;top:361px;width:10px;height:10px;opacity:0.38"></div>
+<div id="pt6" class="pt" style="left:162px;top:293px;width:5px;height:5px;opacity:0.6"></div>
+<div id="pt7" class="pt" style="left:948px;top:947px;width:5px;height:5px;opacity:0.42"></div>
+<div id="pt8" class="pt" style="left:370px;top:1293px;width:5px;height:5px;opacity:0.32"></div>
+<div id="pt9" class="pt" style="left:684px;top:314px;width:5px;height:5px;opacity:0.62"></div>
+<div id="pt10" class="pt" style="left:664px;top:635px;width:8px;height:8px;opacity:0.43"></div>
+<div id="pt11" class="pt" style="left:525px;top:1349px;width:10px;height:10px;opacity:0.37"></div>
+<div id="pt12" class="pt" style="left:303px;top:1243px;width:8px;height:8px;opacity:0.29"></div>
+<div id="pt13" class="pt" style="left:884px;top:1421px;width:4px;height:4px;opacity:0.42"></div>
+<div id="pt14" class="pt" style="left:43px;top:434px;width:10px;height:10px;opacity:0.59"></div>
+<div id="pt15" class="pt" style="left:343px;top:1129px;width:4px;height:4px;opacity:0.68"></div>
+<div id="pt16" class="pt" style="left:1059px;top:417px;width:6px;height:6px;opacity:0.63"></div>
+<div id="pt17" class="pt" style="left:350px;top:1304px;width:10px;height:10px;opacity:0.66"></div>
+<div id="pt18" class="pt" style="left:763px;top:829px;width:5px;height:5px;opacity:0.28"></div>
+<div id="pt19" class="pt" style="left:161px;top:1290px;width:5px;height:5px;opacity:0.31"></div>
+<div id="pt20" class="pt" style="left:886px;top:633px;width:10px;height:10px;opacity:0.59"></div>
+<div id="pt21" class="pt" style="left:784px;top:1097px;width:10px;height:10px;opacity:0.45"></div>
+<div id="pt22" class="pt" style="left:491px;top:1405px;width:5px;height:5px;opacity:0.25"></div>
+<div id="pt23" class="pt" style="left:84px;top:876px;width:4px;height:4px;opacity:0.48"></div>
+<div id="pt24" class="pt" style="left:988px;top:697px;width:8px;height:8px;opacity:0.61"></div>
+<div id="pt25" class="pt" style="left:861px;top:1156px;width:4px;height:4px;opacity:0.55"></div>
+        <div id="vign" class="full"></div>
+      </div>
+
+      <!-- ======== ESCENARIO (cámara) ======== -->
+      <div id="stage" class="full" style="z-index:10">
+
+        <!-- S1 · Gancho: negocios locales + Google Maps -->
+        <div id="s1" class="clip scene" data-start="0" data-duration="6.2" data-track-index="1">
+          <div id="st1" class="tile" style="left:110px;top:690px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v2M10 2v2M14 2v2"/></svg></div>
+          <div id="st2" class="tile o" style="left:830px;top:660px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div>
+          <div id="st3" class="tile o" style="left:80px;top:1040px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+          <div id="st4" class="tile" style="left:860px;top:1030px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
+          <div id="cu1" class="abs" style="left:180px;top:860px;color:#ddd"><svg class="ic " width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div id="cu2" class="abs" style="left:900px;top:840px;color:#ddd"><svg class="ic " width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div id="cu3" class="abs" style="left:160px;top:1220px;color:#ddd"><svg class="ic " width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div id="cu4" class="abs" style="left:920px;top:1210px;color:#ddd"><svg class="ic " width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div id="mapWrap" class="abs" style="left:90px;top:700px;width:760px;height:620px;perspective:1100px">
+            <div id="mapPlane" class="abs" style="left:0;top:0;width:760px;height:620px;transform-style:preserve-3d;transform-origin:50% 70%">
+              <div class="abs" style="left:0;top:0;width:760px;height:620px;border-radius:40px;overflow:hidden;background:#1b1c21;box-shadow:0 0 0 3px rgba(255,122,26,.35),0 60px 120px rgba(0,0,0,.7)">
+                <svg width="760" height="620" viewBox="0 0 760 620">
+                  <rect width="760" height="620" fill="#1c1d23"/>
+                  <path d="M80 60h170v130H80zM300 40h190v110H300zM540 60h170v170H540zM60 260h220v140H60zM330 220h170v200H330zM560 300h160v120H560zM90 460h200v120H90zM360 480h180v100H360zM590 470h130v110H590z" fill="#25262d"/>
+                  <path d="M0 220h760M0 440h760M300 0v620M530 0v620M0 120 C200 160 420 60 760 260" stroke="#3a3b44" stroke-width="22" fill="none"/>
+                  <path d="M0 220h760M0 440h760M300 0v620M530 0v620" stroke="#4a4b55" stroke-width="3" stroke-dasharray="14 14" fill="none"/>
+                  <path d="M0 560 C180 500 260 600 420 540 S640 470 760 520" stroke="#2c3440" stroke-width="40" fill="none"/>
+                </svg>
+              </div>
+              <div id="pinA" class="abs" style="left:150px;top:150px;width:90px;height:110px;color:#d9d9e0;transform-origin:50% 100%"><svg class="ic " width="90" height="90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+              <div id="pinB" class="abs" style="left:520px;top:110px;width:90px;height:110px;color:#d9d9e0;transform-origin:50% 100%"><svg class="ic " width="90" height="90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+              <div id="pinC" class="abs" style="left:330px;top:300px;width:120px;height:140px;color:var(--o);transform-origin:50% 100%;filter:drop-shadow(0 0 22px rgba(255,122,26,.8))"><svg class="ic " width="120" height="120" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+              <div id="pinD" class="abs" style="left:600px;top:360px;width:90px;height:110px;color:#d9d9e0;transform-origin:50% 100%"><svg class="ic " width="90" height="90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+              <div id="pinE" class="abs" style="left:110px;top:400px;width:90px;height:110px;color:#d9d9e0;transform-origin:50% 100%"><svg class="ic " width="90" height="90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+            </div>
+          </div>
+          <div id="mag1" class="abs" style="left:300px;top:880px;width:240px;height:240px">
+            <div class="abs" style="left:0;top:0;width:170px;height:170px;border-radius:50%;border:16px solid #f2f2f5;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,180,100,.08) 60%);box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 40px rgba(255,122,26,.35)"></div>
+            <div class="abs" style="left:140px;top:138px;width:100px;height:32px;border-radius:16px;background:linear-gradient(90deg,#ff9a3d,#d95500);transform:rotate(45deg);transform-origin:0 50%"></div>
+          </div>
+        </div>
+
+        <!-- S2 · No es el precio ni las reseñas -->
+        <div id="s2" class="clip scene" data-start="5.9" data-duration="3.4" data-track-index="1">
+          <div id="cPrice" class="card" style="left:110px;top:640px;width:390px;height:400px">
+            <div class="tile o" style="left:120px;top:50px"><span class="lbl" style="font-size:96px">€</span></div>
+            <div class="lbl abs" style="left:0;top:232px;width:390px;text-align:center;font-size:46px">Precio</div>
+            <div class="bar" style="left:95px;top:315px;width:200px;background:#44444f"></div>
+          </div>
+          <div id="cRev" class="card" style="left:580px;top:640px;width:390px;height:400px">
+            <div class="abs stars" style="left:40px;top:80px"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+            <div class="lbl abs" style="left:0;top:232px;width:390px;text-align:center;font-size:46px">Reseñas</div>
+            <div class="bar" style="left:95px;top:315px;width:200px;background:#44444f"></div>
+          </div>
+          <div id="xA" class="xmark" style="left:150px;top:680px"><svg class="ic " width="310" height="310" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+          <div id="xB" class="xmark" style="left:620px;top:680px"><svg class="ic " width="310" height="310" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+        </div>
+
+        <!-- S3 · Busca con prisa en el móvil, compara fichas en 10 s -->
+        <div id="s3" class="clip scene" data-start="9.0" data-duration="6.7" data-track-index="1">
+          <div id="ph1" class="phone" style="left:170px;top:620px;width:390px;height:790px">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="abs" style="left:22px;top:70px;width:318px;height:68px;border-radius:34px;background:#ececf1;display:flex;align-items:center;padding-left:22px;color:#55555f">
+                <svg class="ic " width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.6-4.6"/></svg>
+                <span id="typed" style="margin-left:12px;font-weight:700;font-size:25px;color:#1b1b20;white-space:nowrap">peluquería cerca</span>
+              </div>
+              <div class="abs" style="left:22px;top:160px;width:318px;height:210px;border-radius:24px;overflow:hidden;background:#202128">
+                <svg width="318" height="210"><path d="M0 70h318M0 150h318M110 0v210M230 0v210" stroke="#33343d" stroke-width="12"/></svg>
+                <div class="abs" style="left:70px;top:40px;color:var(--o)"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+                <div class="abs" style="left:190px;top:90px;color:var(--o)"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+                <div class="abs" style="left:250px;top:20px;color:var(--o)"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+              </div>
+              <div class="abs" style="left:22px;top:392px;width:318px;height:96px;border-radius:20px;background:#1e1e25">
+                <div class="bar" style="left:20px;top:22px;width:180px"></div><div class="abs stars" style="left:20px;top:52px"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+              <div class="abs" style="left:22px;top:502px;width:318px;height:96px;border-radius:20px;background:#1e1e25">
+                <div class="bar" style="left:20px;top:22px;width:150px"></div><div class="abs stars" style="left:20px;top:52px"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+              <div class="abs" style="left:22px;top:612px;width:318px;height:96px;border-radius:20px;background:#1e1e25">
+                <div class="bar" style="left:20px;top:22px;width:200px"></div><div class="abs stars" style="left:20px;top:52px"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+              <div class="glare"></div>
+            </div>
+          </div>
+          <div id="sw1" class="abs" style="left:470px;top:600px;width:150px;height:150px;border-radius:50%;background:linear-gradient(145deg,#ffa24a,#d95500);box-shadow:0 20px 40px rgba(255,110,0,.45),inset 0 3px 0 rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff">
+            <svg class="ic " width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+          </div>
+          <div id="speed1" class="abs" style="left:110px;top:760px;width:60px;height:400px">
+            <div class="abs" style="left:0;top:0;width:54px;height:8px;border-radius:4px;background:var(--o)"></div>
+            <div class="abs" style="left:14px;top:120px;width:40px;height:8px;border-radius:4px;background:var(--o2)"></div>
+            <div class="abs" style="left:4px;top:260px;width:50px;height:8px;border-radius:4px;background:var(--o)"></div>
+          </div>
+          <div id="fc1" class="card" style="left:600px;top:700px;width:330px;height:140px">
+            <div class="tile o" style="left:18px;top:18px;width:104px;height:104px;border-radius:26px"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+            <div class="bar" style="left:140px;top:34px;width:150px;background:#55555f"></div>
+            <div class="abs stars" style="left:140px;top:68px"><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+          <div id="fc2" class="card rim" style="left:600px;top:870px;width:330px;height:140px">
+            <div class="tile o" style="left:18px;top:18px;width:104px;height:104px;border-radius:26px"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+            <div class="bar" style="left:140px;top:34px;width:120px;background:#55555f"></div>
+            <div class="abs stars" style="left:140px;top:68px"><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+          <div id="fc3" class="card" style="left:600px;top:1040px;width:330px;height:140px">
+            <div class="tile o" style="left:18px;top:18px;width:104px;height:104px;border-radius:26px"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+            <div class="bar" style="left:140px;top:34px;width:170px;background:#55555f"></div>
+            <div class="abs stars" style="left:140px;top:68px"><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div></div>
+          <div id="ring10" class="abs" style="left:330px;top:760px;width:420px;height:420px">
+            <div class="abs" style="left:0;top:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2c2c34,#0f0f12 70%);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.06)"></div>
+            <svg class="abs" style="left:0;top:0" width="420" height="420" viewBox="0 0 420 420">
+              <circle cx="210" cy="210" r="175" stroke="#2f2f38" stroke-width="26" fill="none"/>
+              <circle id="ring10c" cx="210" cy="210" r="175" stroke="#ff7a1a" stroke-width="26" fill="none" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="0" transform="rotate(-90 210 210)"/>
+            </svg>
+            <div id="n10" class="abs lbl" style="left:0;top:118px;width:420px;text-align:center;font-size:150px;line-height:1;color:#fff">10</div>
+            <div class="abs lbl" style="left:0;top:272px;width:420px;text-align:center;font-size:34px;color:var(--o)">segundos</div>
+          </div>
+        </div>
+
+        <!-- S4 · Web lenta, texto amontonado, teléfono escondido -->
+        <div id="s4" class="clip scene" data-start="15.6" data-duration="9.2" data-track-index="1">
+          <div id="ph2" class="phone" style="left:330px;top:610px;width:410px;height:800px">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="abs" style="left:18px;top:58px;width:346px;height:52px;border-radius:26px;background:#24242b;display:flex;align-items:center;padding-left:18px;color:#8a8a95;font-size:22px;font-weight:600">
+                <svg class="ic " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span style="margin-left:10px">tunegocio.com</span></div>
+              <div id="load" class="abs" style="left:0;top:130px;width:382px;height:600px">
+                <div id="spin" class="abs" style="left:131px;top:150px;width:120px;height:120px;border-radius:50%;border:14px solid #2d2d35;border-top-color:var(--o);border-right-color:var(--o)"></div>
+                <div class="abs" style="left:56px;top:330px;width:270px;height:18px;border-radius:9px;background:#2d2d35;overflow:hidden">
+                  <div id="prog" class="abs" style="left:0;top:0;width:270px;height:18px;border-radius:9px;background:linear-gradient(90deg,#ff7a1a,#ffb35c);transform-origin:0 50%"></div></div>
+                <div class="abs" style="left:0;top:372px;width:382px;text-align:center;font-size:26px;font-weight:700;color:#8a8a95">Cargando…</div>
+              </div>
+              <div id="mess" class="abs" style="left:0;top:122px;width:382px;height:640px">
+                <div class="abs" style="left:16px;top:6px;font:900 30px Inter;color:#b9b9c4;transform:rotate(-2deg)">BIENVENIDOS!!</div>
+                <div class="bar mb" style="left:16px;top:56px;width:330px;height:12px"></div>
+                <div class="bar mb" style="left:30px;top:76px;width:290px;height:12px"></div>
+                <div class="bar mb" style="left:12px;top:96px;width:340px;height:12px;background:#4a3a3a"></div>
+                <div class="bar mb" style="left:20px;top:122px;width:250px;height:12px"></div>
+                <div class="bar mb" style="left:40px;top:140px;width:300px;height:12px;background:#3d4550"></div>
+                <div class="abs mb" style="left:180px;top:170px;width:180px;height:120px;border-radius:10px;background:#2f2f3a"></div>
+                <div class="bar mb" style="left:14px;top:176px;width:150px;height:12px"></div>
+                <div class="bar mb" style="left:14px;top:196px;width:160px;height:12px"></div>
+                <div class="bar mb" style="left:14px;top:216px;width:140px;height:12px;background:#4a3a3a"></div>
+                <div class="bar mb" style="left:14px;top:236px;width:155px;height:12px"></div>
+                <div class="abs mb" style="left:22px;top:300px;font:700 21px Inter;color:#9a9aa6;width:340px;line-height:1.05">Ofertas servicios horarios precios info más info aquí y aquí también</div>
+                <div class="bar mb" style="left:16px;top:380px;width:340px;height:12px"></div>
+                <div class="bar mb" style="left:26px;top:400px;width:310px;height:12px;background:#3d4550"></div>
+                <div class="bar mb" style="left:10px;top:420px;width:330px;height:12px"></div>
+                <div class="abs mb" style="left:16px;top:446px;width:160px;height:110px;border-radius:10px;background:#34343f"></div>
+                <div class="bar mb" style="left:190px;top:452px;width:170px;height:12px"></div>
+                <div class="bar mb" style="left:190px;top:472px;width:150px;height:12px"></div>
+                <div class="bar mb" style="left:190px;top:492px;width:165px;height:12px;background:#4a3a3a"></div>
+                <div class="bar mb" style="left:16px;top:574px;width:330px;height:12px"></div>
+                <div id="tinyTel" class="abs mb" style="left:258px;top:600px;font:600 13px Inter;color:#6c6c78">tel 6xx xxx xxx</div>
+              </div>
+              <div id="closeX" class="abs" style="left:300px;top:126px;width:66px;height:66px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 0 30px rgba(255,74,61,.7)"><svg class="ic " width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+              <div class="glare"></div>
+            </div>
+          </div>
+          <div id="mag2" class="abs" style="left:420px;top:820px;width:200px;height:200px">
+            <div class="abs" style="left:0;top:0;width:140px;height:140px;border-radius:50%;border:14px solid #f2f2f5;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,180,100,.08) 60%);box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 40px rgba(255,122,26,.35)"></div>
+            <div class="abs" style="left:116px;top:114px;width:84px;height:28px;border-radius:14px;background:linear-gradient(90deg,#ff9a3d,#d95500);transform:rotate(45deg);transform-origin:0 50%"></div>
+          </div>
+          <div id="telQ" class="abs" style="left:770px;top:690px;width:150px;height:150px">
+            <div class="tile" style="left:0;top:0;color:#bbb"><svg class="ic " width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div class="badge lbl" style="left:96px;top:-26px;width:76px;height:76px;font-size:50px">?</div>
+          </div>
+          <div id="tap1" class="abs" style="left:640px;top:740px;width:110px;height:110px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 30px rgba(255,255,255,.6)"></div>
+          <div id="nextCard" class="card rim" style="left:200px;top:820px;width:680px;height:250px">
+            <div class="tile o" style="left:32px;top:50px"><svg class="ic " width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+            <div class="bar" style="left:210px;top:66px;width:260px;height:20px;background:#5a5a66"></div>
+            <div class="abs stars" style="left:210px;top:108px"><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+            <div class="abs lbl" style="left:210px;top:164px;font-size:30px;color:var(--o);display:flex;align-items:center;gap:10px">Siguiente <svg class="ic " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+
+        <!-- S5 · Comportamiento real -->
+        <div id="s5" class="clip scene" data-start="24.6" data-duration="4.6" data-track-index="1">
+          <div id="ph3" class="phone" style="left:200px;top:620px;width:470px;height:790px">
+            <div class="screen">
+              <div class="notch"></div>
+              <div id="row1" class="abs card" style="left:26px;top:90px;width:390px;height:170px">
+                <div class="tile o" style="left:22px;top:22px;width:126px;height:126px;border-radius:32px"><svg class="ic " width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.6-4.6"/></svg></div>
+                <div class="abs lbl" style="left:170px;top:58px;font-size:40px">Busca</div></div>
+              <div id="row2" class="abs card" style="left:26px;top:290px;width:390px;height:170px">
+                <div class="tile o" style="left:22px;top:22px;width:126px;height:126px;border-radius:32px"><svg class="ic " width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="abs lbl" style="left:170px;top:58px;font-size:40px">Compara</div></div>
+              <div id="row3" class="abs card" style="left:26px;top:490px;width:390px;height:170px">
+                <div class="tile o" style="left:22px;top:22px;width:126px;height:126px;border-radius:32px"><svg class="ic " width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10V9a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.3L4.2 15a2 2 0 0 1 3.3-2.3L9 15"/></svg></div>
+                <div class="abs lbl" style="left:170px;top:58px;font-size:40px">Decide</div></div>
+              <div class="glare"></div>
+            </div>
+          </div>
+          <div id="cartB" class="badge" style="left:600px;top:1040px;width:120px;height:120px"><svg class="ic " width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
+        </div>
+
+        <!-- S6 · Ficha bien trabajada pero sin información clara -->
+        <div id="s6" class="clip scene" data-start="28.9" data-duration="9.4" data-track-index="1">
+          <div id="warn" class="abs" style="left:330px;top:640px;width:420px;height:420px;color:var(--o);filter:drop-shadow(0 0 40px rgba(255,122,26,.6)) drop-shadow(0 30px 40px rgba(0,0,0,.6))"><svg class="ic " width="420" height="420" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+          <div id="gmb" class="card" style="left:300px;top:625px;width:560px;height:790px;overflow:hidden">
+            <div class="abs" style="left:0;top:0;width:560px;height:200px;background:linear-gradient(135deg,#ff9a3d 0%,#c94f00 60%,#3a1a08 100%)">
+              <div class="abs" style="left:190px;top:34px;color:rgba(255,255,255,.92)"><svg class="ic " width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+              <div class="abs" style="left:24px;top:22px;color:#fff;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))"><svg class="ic " width="62" height="62" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div>
+            </div>
+            <div class="abs" style="left:32px;top:222px;font:900 40px Inter;color:#fff">Tu Negocio Local</div>
+            <div class="abs" style="left:32px;top:274px;font:600 24px Inter;color:#9a9aa6">Ficha de Google Maps</div>
+            <div id="gStars" class="abs stars" style="left:32px;top:316px;color:#4a4a55">
+              <span class="gs"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="gs"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="gs"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="gs"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="gs"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span></div>
+            <div class="abs" style="left:32px;top:382px;width:150px;height:96px;border-radius:16px;background:linear-gradient(135deg,#3a3a46,#24242c)"></div>
+            <div class="abs" style="left:198px;top:382px;width:150px;height:96px;border-radius:16px;background:linear-gradient(135deg,#46362c,#24242c)"></div>
+            <div class="abs" style="left:364px;top:382px;width:164px;height:96px;border-radius:16px;background:linear-gradient(135deg,#2c3a46,#24242c)"></div>
+            <div id="ir1" class="abs" style="left:32px;top:502px;width:496px;height:80px;border-radius:18px;background:#1d1d24;border:2px dashed #3a3a44">
+              <div class="abs" style="left:18px;top:16px;color:#777"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+              <div class="bar ib" style="left:84px;top:32px;width:250px"></div>
+              <div class="abs iq" style="left:84px;top:20px;font:800 30px Inter;color:#ddd">¿Qué haces?</div>
+              <div class="badge lbl iqb" style="left:420px;top:8px;width:62px;height:62px;font-size:38px">?</div></div>
+            <div id="ir2" class="abs" style="left:32px;top:596px;width:496px;height:80px;border-radius:18px;background:#1d1d24;border:2px dashed #3a3a44">
+              <div class="abs" style="left:18px;top:16px;color:#777"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+              <div class="bar ib" style="left:84px;top:32px;width:220px"></div>
+              <div class="abs iq" style="left:84px;top:20px;font:800 30px Inter;color:#ddd">¿Cómo pido cita?</div>
+              <div class="badge lbl iqb" style="left:420px;top:8px;width:62px;height:62px;font-size:38px">?</div></div>
+            <div id="ir3" class="abs" style="left:32px;top:690px;width:496px;height:80px;border-radius:18px;background:#1d1d24;border:2px dashed #3a3a44">
+              <div class="abs" style="left:18px;top:16px;color:#777"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="bar ib" style="left:84px;top:32px;width:270px"></div>
+              <div class="abs iq" style="left:84px;top:20px;font:800 30px Inter;color:#ddd">¿Cómo te escribo?</div>
+              <div class="badge lbl iqb" style="left:420px;top:8px;width:62px;height:62px;font-size:38px">?</div></div>
+          </div>
+          <div id="okB" class="badge" style="left:800px;top:600px;width:116px;height:116px"><svg class="ic " width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <!-- S7 · La duda mata la decisión -->
+        <div id="s7" class="clip scene" data-start="38.2" data-duration="5.3" data-track-index="1">
+          <div id="cust" class="abs" style="left:170px;top:770px;width:380px;height:640px">
+            <div class="abs" style="left:100px;top:0;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8a8a96,#3a3a44 70%);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 -10px 20px rgba(0,0,0,.4)"></div>
+            <div class="abs" style="left:20px;top:200px;width:340px;height:420px;border-radius:150px 150px 60px 60px;background:linear-gradient(160deg,#4a4a56,#1d1d23);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 3px 0 rgba(255,255,255,.12)"></div>
+            <div class="abs" style="left:220px;top:280px;width:110px;height:190px;border-radius:22px;background:linear-gradient(145deg,#3a3a42,#0c0c0f);box-shadow:0 0 0 4px #1a1a1f,0 0 30px rgba(255,122,26,.35)">
+              <div class="abs" style="left:10px;top:12px;width:90px;height:166px;border-radius:14px;background:linear-gradient(180deg,#ff8a2a,#7a3200)"></div></div>
+          </div>
+          <div id="thought" class="abs" style="left:520px;top:620px;width:340px;height:300px">
+            <div class="abs" style="left:0;top:250px;width:34px;height:34px;border-radius:50%;background:#eeeef2"></div>
+            <div class="abs" style="left:30px;top:190px;width:54px;height:54px;border-radius:50%;background:#eeeef2"></div>
+            <div class="abs" style="left:70px;top:0;width:270px;height:200px;border-radius:100px;background:linear-gradient(160deg,#ffffff,#d7d7de);box-shadow:0 30px 60px rgba(0,0,0,.55)"></div>
+            <div id="bigQ" class="abs lbl" style="left:70px;top:-6px;width:270px;text-align:center;font-size:180px;line-height:1.1;color:var(--o);text-shadow:0 6px 0 rgba(120,40,0,.4)">?</div>
+          </div>
+          <div id="decWrap" class="abs" style="left:560px;top:1010px;width:400px;height:120px">
+            <div id="decL" class="abs" style="left:0;top:0;width:400px;height:120px;clip-path:polygon(0 0,55% 0,45% 100%,0 100%)">
+              <div class="abs lbl" style="left:0;top:0;width:400px;height:120px;border-radius:60px;background:linear-gradient(145deg,#ffa24a,#d95500);display:flex;align-items:center;justify-content:center;gap:14px;font-size:40px;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.4)"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Llamar</div></div>
+            <div id="decR" class="abs" style="left:0;top:0;width:400px;height:120px;clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%)">
+              <div class="abs lbl" style="left:0;top:0;width:400px;height:120px;border-radius:60px;background:linear-gradient(145deg,#ffa24a,#d95500);display:flex;align-items:center;justify-content:center;gap:14px;font-size:40px;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.4)"><svg class="ic " width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Llamar</div></div>
+          </div>
+        </div>
+
+        <!-- S8 · Lo que marca la diferencia -->
+        <div id="s8" class="clip scene" data-start="43.3" data-duration="4.4" data-track-index="1">
+          <div id="ringBurst" class="abs" style="left:190px;top:640px;width:700px;height:700px;border-radius:50%;border:6px solid rgba(255,122,26,.7);box-shadow:0 0 60px rgba(255,122,26,.5),inset 0 0 60px rgba(255,122,26,.3)"></div>
+          <div id="w1" class="card rim" style="left:70px;top:650px;width:300px;height:220px">
+            <div class="abs" style="left:18px;top:16px;display:flex;gap:8px"><span style="width:14px;height:14px;border-radius:7px;background:#ff5f57;display:block"></span><span style="width:14px;height:14px;border-radius:7px;background:#febc2e;display:block"></span><span style="width:14px;height:14px;border-radius:7px;background:#28c840;display:block"></span></div>
+            <div class="bar" style="left:22px;top:56px;width:200px;height:22px;background:#e8e8ee"></div>
+            <div class="bar" style="left:22px;top:94px;width:240px;height:12px"></div>
+            <div class="abs" style="left:22px;top:140px;width:150px;height:50px;border-radius:25px;background:linear-gradient(145deg,#ffa24a,#d95500)"></div></div>
+          <div id="w2" class="card rim" style="left:710px;top:700px;width:300px;height:220px">
+            <div class="abs" style="left:18px;top:16px;display:flex;gap:8px"><span style="width:14px;height:14px;border-radius:7px;background:#ff5f57;display:block"></span><span style="width:14px;height:14px;border-radius:7px;background:#febc2e;display:block"></span><span style="width:14px;height:14px;border-radius:7px;background:#28c840;display:block"></span></div>
+            <div class="bar" style="left:22px;top:56px;width:220px;height:22px;background:#e8e8ee"></div>
+            <div class="bar" style="left:22px;top:94px;width:200px;height:12px"></div>
+            <div class="abs" style="left:22px;top:140px;width:150px;height:50px;border-radius:25px;background:linear-gradient(145deg,#ffa24a,#d95500)"></div></div>
+          <div id="simpleB" class="badge" style="left:760px;top:1060px;width:140px;height:140px"><svg class="ic " width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        </div>
+
+        <!-- S9 · Rápida, clara en 3 s y contacto visible -->
+        <div id="s9" class="clip scene" data-start="47.6" data-duration="7.0" data-track-index="1">
+          <div id="ph4" class="phone" style="left:500px;top:620px;width:400px;height:790px">
+            <div class="screen" style="background:linear-gradient(180deg,#1b1b21,#101014)">
+              <div class="notch"></div>
+              <div id="ld4" class="abs" style="left:40px;top:370px;width:292px;height:20px;border-radius:10px;background:#2d2d35;overflow:hidden">
+                <div id="prog4" class="abs" style="left:0;top:0;width:292px;height:20px;background:linear-gradient(90deg,#ff7a1a,#ffd29a);transform-origin:0 50%"></div></div>
+              <div id="web4" class="abs" style="left:0;top:0;width:372px;height:762px">
+                <div class="abs" style="left:24px;top:62px;font:900 22px Montserrat;letter-spacing:2px;color:var(--o)">TU NEGOCIO</div>
+                <div class="abs" style="left:0;top:100px;width:372px;height:250px;background:linear-gradient(160deg,#3a2414 0%,#16161b 75%)">
+                  <div class="abs" style="left:24px;top:36px;width:320px;font:900 38px Inter;line-height:1.1;color:#fff">Fontanería 24 h en tu ciudad</div>
+                  <div class="abs" style="left:24px;top:180px;font:600 21px Inter;color:#c8c8d0">Urgencias · Reformas · Presupuestos</div>
+                </div>
+                <div class="bar" style="left:24px;top:380px;width:320px;height:14px"></div>
+                <div class="bar" style="left:24px;top:406px;width:280px;height:14px"></div>
+                <div class="abs" style="left:24px;top:446px;width:150px;height:110px;border-radius:16px;background:#26262e"></div>
+                <div class="abs" style="left:194px;top:446px;width:150px;height:110px;border-radius:16px;background:#26262e"></div>
+                <div id="sticky" class="abs" style="left:0;top:600px;width:372px;height:162px;background:rgba(14,14,18,.92);border-top:1px solid rgba(255,255,255,.08)">
+                  <div id="callBtn" class="abs lbl" style="left:22px;top:22px;width:328px;height:76px;border-radius:38px;background:linear-gradient(145deg,#ffa24a,#e05a00);display:flex;align-items:center;justify-content:center;gap:12px;font-size:30px;color:#fff;box-shadow:0 10px 30px rgba(255,110,0,.55),inset 0 3px 0 rgba(255,255,255,.4)"><svg class="ic " width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Llamar ahora</div>
+                  <div class="abs" style="left:22px;top:110px;width:328px;text-align:center;font:700 20px Inter;color:#c8c8d0">o pide cita en 1 clic</div>
+                </div>
+              </div>
+              <div class="glare"></div>
+            </div>
+          </div>
+          <div id="t3s" class="abs" style="left:800px;top:900px;width:150px;height:150px">
+            <div class="abs" style="left:0;top:0;width:150px;height:150px;border-radius:50%;background:#141418;box-shadow:0 20px 40px rgba(0,0,0,.6)"></div>
+            <svg class="abs" style="left:0;top:0" width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="60" stroke="#2f2f38" stroke-width="12" fill="none"/>
+              <circle id="t3c" cx="75" cy="75" r="60" stroke="#ff7a1a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 75 75)"/></svg>
+            <div class="abs lbl" style="left:0;top:44px;width:150px;text-align:center;font-size:54px;color:#fff">3s</div>
+          </div>
+          <div id="bolt4" class="abs" style="left:430px;top:600px;color:#ffd29a;filter:drop-shadow(0 0 26px rgba(255,170,80,.9))"><svg class="ic " width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div id="tap4" class="abs" style="left:650px;top:1250px;width:120px;height:120px;border-radius:50%;border:7px solid #fff;box-shadow:0 0 34px rgba(255,255,255,.7)"></div>
+          <div id="hand4" class="abs" style="left:700px;top:1290px;color:#fff;filter:drop-shadow(0 10px 20px rgba(0,0,0,.7))"><svg class="ic " width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10V9a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.3L4.2 15a2 2 0 0 1 3.3-2.3L9 15"/></svg></div>
+          <div id="cl1" class="abs" style="left:100px;top:660px;width:380px;height:130px">
+            <div class="tile" style="left:0;top:8px;width:112px;height:112px;border-radius:30px"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="abs lbl" style="left:130px;top:22px;font-size:36px;line-height:1.05">Carga<br><span style="color:var(--o)">rápida</span></div>
+            <div class="badge ck" style="left:72px;top:-6px;width:56px;height:56px"><svg class="ic " width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+          <div id="cl2" class="abs" style="left:100px;top:820px;width:380px;height:130px">
+            <div class="tile" style="left:0;top:8px;width:112px;height:112px;border-radius:30px"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="abs lbl" style="left:130px;top:22px;font-size:36px;line-height:1.05">Clara<br><span style="color:var(--o)">en 3 s</span></div>
+            <div class="badge ck" style="left:72px;top:-6px;width:56px;height:56px"><svg class="ic " width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+          <div id="cl3" class="abs" style="left:100px;top:980px;width:380px;height:130px">
+            <div class="tile" style="left:0;top:8px;width:112px;height:112px;border-radius:30px"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+            <div class="abs lbl" style="left:130px;top:22px;font-size:36px;line-height:1.05">Contacto<br><span style="color:var(--o)">visible</span></div>
+            <div class="badge ck" style="left:72px;top:-6px;width:56px;height:56px"><svg class="ic " width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+        </div>
+
+        <!-- S10 · Guárdalo + parte 2 mañana -->
+        <div id="s10" class="clip scene" data-start="54.3" data-duration="9.47" data-track-index="1">
+          <div id="bm" class="abs" style="left:470px;top:640px;width:300px;height:360px">
+            <div id="bmOut" class="abs" style="left:0;top:0;color:#f2f2f5;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))"><svg class="ic " width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+            <div id="bmFill" class="abs" style="left:0;top:0;color:var(--o);filter:drop-shadow(0 0 40px rgba(255,122,26,.7))"><svg width="300" height="300" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          </div>
+          <div id="bmLbl" class="abs lbl" style="left:420px;top:960px;width:400px;text-align:center;font-size:44px;color:#fff">Guardar</div>
+          <div id="tB1" class="tile o" style="left:470px;top:1060px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+          <div id="tB2" class="tile" style="left:660px;top:1060px"><svg class="ic " width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <div id="cal" class="abs" style="left:350px;top:640px;width:380px;height:400px;transform-origin:50% 0%">
+            <div class="abs" style="left:0;top:0;width:380px;height:400px;border-radius:40px;background:linear-gradient(160deg,#f7f7fa,#d4d4dc);box-shadow:0 50px 100px rgba(0,0,0,.65)"></div>
+            <div class="abs lbl" style="left:0;top:0;width:380px;height:110px;border-radius:40px 40px 0 0;background:linear-gradient(145deg,#ffa24a,#d95500);display:flex;align-items:center;justify-content:center;font-size:46px;color:#fff">Mañana</div>
+            <div class="abs lbl" style="left:0;top:150px;width:380px;text-align:center;font-size:56px;color:#7a7a86">Parte</div>
+            <div class="abs lbl" style="left:0;top:200px;width:380px;text-align:center;font-size:150px;line-height:1.1;color:#16161b">2</div>
+          </div>
+          <div id="gmb2" class="card" style="left:200px;top:700px;width:470px;height:600px;overflow:hidden">
+            <div class="abs" style="left:0;top:0;width:470px;height:150px;background:linear-gradient(135deg,#ff9a3d 0%,#c94f00 60%,#3a1a08 100%)">
+              <div class="abs" style="left:170px;top:22px;color:rgba(255,255,255,.92)"><svg class="ic " width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></div>
+              <div class="abs" style="left:20px;top:18px;color:#fff"><svg class="ic " width="52" height="52" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5C7.4 1.5 3.7 5.2 3.7 9.8c0 6.2 8.3 12.7 8.3 12.7s8.3-6.5 8.3-12.7c0-4.6-3.7-8.3-8.3-8.3z"/><circle cx="12" cy="9.8" r="3.2" fill="#fff"/></svg></div></div>
+            <div class="abs" style="left:28px;top:170px;font:900 34px Inter;color:#fff">Tu Negocio Local</div>
+            <div class="abs stars" style="left:28px;top:222px"><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic " width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+            <div class="abs" style="left:28px;top:290px;width:414px;height:70px;border-radius:16px;background:#1d1d24"><div class="bar" style="left:20px;top:28px;width:220px"></div>
+              <div id="fl1" class="abs" style="left:340px;top:6px;color:var(--r);filter:drop-shadow(0 0 14px rgba(255,74,61,.7))"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></div></div>
+            <div class="abs" style="left:28px;top:376px;width:414px;height:70px;border-radius:16px;background:#1d1d24"><div class="bar" style="left:20px;top:28px;width:260px"></div>
+              <div id="fl2" class="abs" style="left:340px;top:6px;color:var(--r);filter:drop-shadow(0 0 14px rgba(255,74,61,.7))"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></div></div>
+            <div class="abs" style="left:28px;top:462px;width:414px;height:70px;border-radius:16px;background:#1d1d24"><div class="bar" style="left:20px;top:28px;width:190px"></div>
+              <div id="fl3" class="abs" style="left:340px;top:6px;color:var(--r);filter:drop-shadow(0 0 14px rgba(255,74,61,.7))"><svg class="ic " width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></div></div>
+          </div>
+          <div id="mag3" class="abs" style="left:240px;top:930px;width:220px;height:220px">
+            <div class="abs" style="left:0;top:0;width:150px;height:150px;border-radius:50%;border:15px solid #f2f2f5;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,180,100,.08) 60%);box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 40px rgba(255,122,26,.35)"></div>
+            <div class="abs" style="left:124px;top:122px;width:92px;height:30px;border-radius:15px;background:linear-gradient(90deg,#ff9a3d,#d95500);transform:rotate(45deg);transform-origin:0 50%"></div></div>
+          <div id="sw2" class="abs" style="left:700px;top:1080px;width:200px;height:200px">
+            <div class="abs" style="left:0;top:0;width:200px;height:200px;border-radius:50%;background:#141418;box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.06)"></div>
+            <svg class="abs" style="left:0;top:0" width="200" height="200" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="80" stroke="#2f2f38" stroke-width="16" fill="none"/>
+              <circle id="sw2c" cx="100" cy="100" r="80" stroke="#ff7a1a" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="503" transform="rotate(-90 100 100)"/></svg>
+            <div class="abs lbl" style="left:0;top:52px;width:200px;text-align:center;font-size:62px;line-height:1;color:#fff">2</div>
+            <div class="abs lbl" style="left:0;top:116px;width:200px;text-align:center;font-size:26px;color:var(--o)">min</div>
+          </div>
+          <div id="endLogo" class="abs" style="left:0;top:690px;width:1080px;height:300px">
+            <div class="abs lbl" style="left:0;top:0;width:1080px;text-align:center;font-size:150px;line-height:1;letter-spacing:-3px;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.5),0 0 60px rgba(255,122,26,.35)">WEB <span style="color:var(--o)">SIZE</span></div>
+            <div class="abs" style="left:0;top:178px;width:1080px;text-align:center;font:700 34px Inter;letter-spacing:3px;color:#c8c8d0;text-transform:uppercase">Presencia web para negocios locales</div>
+          </div>
+        </div>
+
+        <!-- Avatar (hilo conductor, sin tiempo) -->
+        <div id="botPos">
+          <div id="botShadow"></div>
+          <div id="botTilt">
+            <div id="botBob">
+              <img id="imgWave" class="botImg" src="assets/bot-wave.png" alt="" />
+              <img id="imgLap" class="botImg" src="assets/bot-laptop.png" alt="" />
+            </div>
+            <div id="q1" class="fx qm" style="left:470px;top:-20px">?</div>
+            <div id="q2" class="fx qm" style="left:540px;top:60px;font-size:70px">?</div>
+            <div id="q3" class="fx qm" style="left:400px;top:-90px;font-size:60px">?</div>
+            <div id="ex1" class="fx qm" style="left:500px;top:-40px;font-size:110px">!</div>
+            <div id="fxSweat" class="fx"></div>
+            <div id="sp1" class="spark" style="left:90px;top:40px;width:70px;height:70px"></div>
+            <div id="sp2" class="spark" style="left:520px;top:10px;width:56px;height:56px"></div>
+            <div id="sp3" class="spark" style="left:560px;top:250px;width:44px;height:44px"></div>
+            <div id="sp4" class="spark" style="left:60px;top:300px;width:50px;height:50px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======== CAPAS DE EFECTO ======== -->
+      <div id="darkVeil" class="full" style="z-index:30"></div>
+      <div id="redFlash" class="full" style="z-index:31"></div>
+      <div id="flash" class="full" style="z-index:32"></div>
+      <div id="bottomFade" style="z-index:33"></div>
+
+      <!-- ======== TEXTOS ARRIBA ======== -->
+      <div id="chip0" class="clip chip" data-start="0" data-duration="5.9" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>Negocios locales</div></div>
+<div id="chip1" class="clip chip" data-start="5.9" data-duration="3.1" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>El motivo real</div></div>
+<div id="chip2" class="clip chip" data-start="9.0" data-duration="6.6" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>10 segundos</div></div>
+<div id="chip3" class="clip chip" data-start="15.6" data-duration="9.0" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>Web lenta = cliente perdido</div></div>
+<div id="chip4" class="clip chip" data-start="24.6" data-duration="4.3" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>Cómo compra el cliente</div></div>
+<div id="chip5" class="clip chip" data-start="28.9" data-duration="9.3" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>Fallo nº 2</div></div>
+<div id="chip6" class="clip chip" data-start="38.2" data-duration="5.1" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>La duda</div></div>
+<div id="chip7" class="clip chip" data-start="43.3" data-duration="11.0" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>La solución</div></div>
+<div id="chip8" class="clip chip" data-start="54.3" data-duration="9.47" data-track-index="7"><div class="chipIn"><span class="dot"></span><b>WEB SIZE</b><span class="sep"></span>Parte 2 · mañana</div></div>
+      <div id="caps">
+<div id="cap0" class="clip cap" data-start="0.0" data-duration="0.94" data-track-index="6"><div class="ci" style="font-size:104px">La mayoría<br>de los</div></div>
+<div id="cap1" class="clip cap" data-start="0.94" data-duration="0.98" data-track-index="6"><div class="ci" style="font-size:78px">negocios <span class="k">locales</span></div></div>
+<div id="cap2" class="clip cap" data-start="1.92" data-duration="0.84" data-track-index="6"><div class="ci" style="font-size:78px"><span class="k">pierden</span> clientes</div></div>
+<div id="cap3" class="clip cap" data-start="2.76" data-duration="0.66" data-track-index="6"><div class="ci" style="font-size:89px">en <span class="k">Google Maps</span></div></div>
+<div id="cap4" class="clip cap" data-start="3.42" data-duration="0.72" data-track-index="6"><div class="ci" style="font-size:89px">por un <span class="k">detalle</span></div></div>
+<div id="cap5" class="clip cap" data-start="4.14" data-duration="1.65" data-track-index="6"><div class="ci" style="font-size:104px">que <span class="k">nadie</span><br>les explica</div></div>
+<div id="cap6" class="clip cap" data-start="6.36" data-duration="0.94" data-track-index="6"><div class="ci" style="font-size:104px">No es por<br>el <span class="k">precio</span></div></div>
+<div id="cap7" class="clip cap" data-start="7.3" data-duration="1.47" data-track-index="6"><div class="ci" style="font-size:104px">ni por las<br><span class="k">reseñas</span></div></div>
+<div id="cap8" class="clip cap" data-start="9.38" data-duration="0.74" data-track-index="6"><div class="ci" style="font-size:104px">Es porque<br>cuando</div></div>
+<div id="cap9" class="clip cap" data-start="10.12" data-duration="0.64" data-track-index="6"><div class="ci" style="font-size:96px">alguien <span class="k">busca</span></div></div>
+<div id="cap10" class="clip cap" data-start="10.76" data-duration="0.54" data-track-index="6"><div class="ci" style="font-size:104px">un servicio</div></div>
+<div id="cap11" class="clip cap" data-start="11.3" data-duration="0.6" data-track-index="6"><div class="ci" style="font-size:104px">con <span class="k">prisa</span></div></div>
+<div id="cap12" class="clip cap" data-start="11.9" data-duration="0.84" data-track-index="6"><div class="ci" style="font-size:104px">en el <span class="k">móvil</span></div></div>
+<div id="cap13" class="clip cap" data-start="12.74" data-duration="1.26" data-track-index="6"><div class="ci" style="font-size:104px">compara<br><span class="k">2 o 3 fichas</span></div></div>
+<div id="cap14" class="clip cap" data-start="14.0" data-duration="1.23" data-track-index="6"><div class="ci" style="font-size:89px">en <span class="k">10 segundos</span></div></div>
+<div id="cap15" class="clip cap" data-start="15.82" data-duration="0.62" data-track-index="6"><div class="ci" style="font-size:104px">Si entras</div></div>
+<div id="cap16" class="clip cap" data-start="16.44" data-duration="0.58" data-track-index="6"><div class="ci" style="font-size:104px">a una <span class="k">página</span></div></div>
+<div id="cap17" class="clip cap" data-start="17.02" data-duration="1.32" data-track-index="6"><div class="ci" style="font-size:104px">que <span class="k">tarda</span><br>en cargar</div></div>
+<div id="cap18" class="clip cap" data-start="18.34" data-duration="0.6" data-track-index="6"><div class="ci" style="font-size:89px">tiene el texto</div></div>
+<div id="cap19" class="clip cap" data-start="18.94" data-duration="0.62" data-track-index="6"><div class="ci" style="font-size:104px"><span class="k">amontonado</span></div></div>
+<div id="cap20" class="clip cap" data-start="19.56" data-duration="0.58" data-track-index="6"><div class="ci" style="font-size:104px">o te obliga</div></div>
+<div id="cap21" class="clip cap" data-start="20.14" data-duration="0.92" data-track-index="6"><div class="ci" style="font-size:104px">a <span class="k">buscar</span><br>el teléfono</div></div>
+<div id="cap22" class="clip cap" data-start="21.06" data-duration="1.38" data-track-index="6"><div class="ci" style="font-size:104px">por toda<br>la pantalla</div></div>
+<div id="cap23" class="clip cap" data-start="22.44" data-duration="0.42" data-track-index="6"><div class="ci" style="font-size:104px"><span class="k">cierras</span></div></div>
+<div id="cap24" class="clip cap" data-start="22.86" data-duration="0.48" data-track-index="6"><div class="ci" style="font-size:104px">y pasas</div></div>
+<div id="cap25" class="clip cap" data-start="23.34" data-duration="0.97" data-track-index="6"><div class="ci" style="font-size:89px">a la <span class="k">siguiente</span></div></div>
+<div id="cap26" class="clip cap" data-start="24.92" data-duration="0.86" data-track-index="6"><div class="ci" style="font-size:104px">Así funciona</div></div>
+<div id="cap27" class="clip cap" data-start="25.78" data-duration="1.16" data-track-index="6"><div class="ci" style="font-size:73px">el comportamiento<br><span class="k">real</span></div></div>
+<div id="cap28" class="clip cap" data-start="26.94" data-duration="0.7" data-track-index="6"><div class="ci" style="font-size:104px">de quien<br><span class="k">compra</span></div></div>
+<div id="cap29" class="clip cap" data-start="27.64" data-duration="1.15" data-track-index="6"><div class="ci" style="font-size:89px">desde el <span class="k">móvil</span></div></div>
+<div id="cap30" class="clip cap" data-start="29.16" data-duration="0.8" data-track-index="6"><div class="ci" style="font-size:104px">Otro <span class="k">fallo</span></div></div>
+<div id="cap31" class="clip cap" data-start="29.96" data-duration="0.46" data-track-index="6"><div class="ci" style="font-size:104px">muy <span class="k">común</span></div></div>
+<div id="cap32" class="clip cap" data-start="30.42" data-duration="0.88" data-track-index="6"><div class="ci" style="font-size:104px">es tener<br>una ficha</div></div>
+<div id="cap33" class="clip cap" data-start="31.3" data-duration="0.66" data-track-index="6"><div class="ci" style="font-size:89px">de <span class="k">Google Maps</span></div></div>
+<div id="cap34" class="clip cap" data-start="31.96" data-duration="1.1" data-track-index="6"><div class="ci" style="font-size:89px">bien <span class="k">trabajada</span></div></div>
+<div id="cap35" class="clip cap" data-start="33.06" data-duration="1.26" data-track-index="6"><div class="ci" style="font-size:73px">pero <span class="k">sin</span><br>información clara</div></div>
+<div id="cap36" class="clip cap" data-start="34.32" data-duration="0.88" data-track-index="6"><div class="ci" style="font-size:104px">de qué <span class="k">haces</span></div></div>
+<div id="cap37" class="clip cap" data-start="35.2" data-duration="0.78" data-track-index="6"><div class="ci" style="font-size:83px">cómo pedir <span class="k">cita</span></div></div>
+<div id="cap38" class="clip cap" data-start="35.98" data-duration="0.56" data-track-index="6"><div class="ci" style="font-size:96px">o cómo hablar</div></div>
+<div id="cap39" class="clip cap" data-start="36.54" data-duration="1.37" data-track-index="6"><div class="ci" style="font-size:89px"><span class="k">rápido</span> contigo</div></div>
+<div id="cap40" class="clip cap" data-start="38.44" data-duration="0.7" data-track-index="6"><div class="ci" style="font-size:104px">Al cliente</div></div>
+<div id="cap41" class="clip cap" data-start="39.14" data-duration="1.04" data-track-index="6"><div class="ci" style="font-size:89px">le genera <span class="k">duda</span></div></div>
+<div id="cap42" class="clip cap" data-start="40.18" data-duration="0.4" data-track-index="6"><div class="ci" style="font-size:104px">y la duda</div></div>
+<div id="cap43" class="clip cap" data-start="40.58" data-duration="0.94" data-track-index="6"><div class="ci" style="font-size:104px"><span class="k">mata</span><br>la decisión</div></div>
+<div id="cap44" class="clip cap" data-start="41.52" data-duration="1.49" data-track-index="6"><div class="ci" style="font-size:104px">en ese mismo<br><span class="k">momento</span></div></div>
+<div id="cap45" class="clip cap" data-start="43.64" data-duration="0.62" data-track-index="6"><div class="ci" style="font-size:104px">Lo que marca</div></div>
+<div id="cap46" class="clip cap" data-start="44.26" data-duration="0.64" data-track-index="6"><div class="ci" style="font-size:96px">la <span class="k">diferencia</span></div></div>
+<div id="cap47" class="clip cap" data-start="44.9" data-duration="0.88" data-track-index="6"><div class="ci" style="font-size:104px">en una<br><span class="k">web local</span></div></div>
+<div id="cap48" class="clip cap" data-start="45.78" data-duration="1.15" data-track-index="6"><div class="ci" style="font-size:104px">es muy<br><span class="k">sencillo</span></div></div>
+<div id="cap49" class="clip cap" data-start="47.8" data-duration="1.3" data-track-index="6"><div class="ci" style="font-size:104px">Que cargue<br><span class="k">rápido</span></div></div>
+<div id="cap50" class="clip cap" data-start="49.1" data-duration="0.58" data-track-index="6"><div class="ci" style="font-size:83px">que se <span class="k">entienda</span></div></div>
+<div id="cap51" class="clip cap" data-start="49.68" data-duration="0.8" data-track-index="6"><div class="ci" style="font-size:104px">a los<br><span class="k">3 segundos</span></div></div>
+<div id="cap52" class="clip cap" data-start="50.48" data-duration="0.54" data-track-index="6"><div class="ci" style="font-size:104px">qué <span class="k">ofrece</span></div></div>
+<div id="cap53" class="clip cap" data-start="51.02" data-duration="0.96" data-track-index="6"><div class="ci" style="font-size:104px">y que el<br><span class="k">contacto</span></div></div>
+<div id="cap54" class="clip cap" data-start="51.98" data-duration="0.52" data-track-index="6"><div class="ci" style="font-size:104px">esté <span class="k">visible</span></div></div>
+<div id="cap55" class="clip cap" data-start="52.5" data-duration="1.55" data-track-index="6"><div class="ci" style="font-size:104px">sin tener<br>que <span class="k">pensar</span></div></div>
+<div id="cap56" class="clip cap" data-start="54.62" data-duration="1.08" data-track-index="6"><div class="ci" style="font-size:104px"><span class="k">Guárdate</span><br>este vídeo</div></div>
+<div id="cap57" class="clip cap" data-start="55.7" data-duration="0.94" data-track-index="6"><div class="ci" style="font-size:104px">si tienes<br><span class="k">negocio</span></div></div>
+<div id="cap58" class="clip cap" data-start="56.64" data-duration="1.2" data-track-index="6"><div class="ci" style="font-size:83px">o gestionas uno</div></div>
+<div id="cap59" class="clip cap" data-start="57.84" data-duration="0.5" data-track-index="6"><div class="ci" style="font-size:96px">porque <span class="k">mañana</span></div></div>
+<div id="cap60" class="clip cap" data-start="58.34" data-duration="1.18" data-track-index="6"><div class="ci" style="font-size:104px">veremos cómo<br><span class="k">revisar</span></div></div>
+<div id="cap61" class="clip cap" data-start="59.52" data-duration="1.08" data-track-index="6"><div class="ci" style="font-size:104px">una ficha de<br><span class="k">Google Maps</span></div></div>
+<div id="cap62" class="clip cap" data-start="60.6" data-duration="0.68" data-track-index="6"><div class="ci" style="font-size:104px">en <span class="k">2 minutos</span></div></div>
+<div id="cap63" class="clip cap" data-start="61.28" data-duration="0.76" data-track-index="6"><div class="ci" style="font-size:96px">para <span class="k">detectar</span></div></div>
+<div id="cap64" class="clip cap" data-start="62.04" data-duration="1.56" data-track-index="6"><div class="ci" style="font-size:104px">estos <span class="k">fallos</span></div></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- utilidades ----------
+      const pop = (s, t, o = {}) => tl.fromTo(s, { opacity: 0, scale: o.from ?? 0.3, y: o.y ?? 40, rotation: o.r ?? 0 },
+        { opacity: 1, scale: o.to ?? 1, y: 0, rotation: o.r2 ?? 0, duration: o.d ?? 0.45, ease: o.ease ?? "back.out(2.2)" }, t);
+      const out = (s, t, o = {}) => tl.to(s, { opacity: 0, scale: o.scale ?? 0.6, y: o.y ?? 0, x: o.x ?? 0, rotation: o.r ?? 0,
+        duration: o.d ?? 0.25, ease: "power2.in" }, t);
+      const punch = (t, s = 1.06, d = 0.5) => { tl.to("#stage", { scale: s, duration: 0.14, ease: "power2.out" }, t);
+        tl.to("#stage", { scale: 1, duration: d, ease: "power2.inOut" }, t + 0.14); };
+      const shake = (t, a = 12) => { tl.to("#stage", { x: a, duration: 0.045, ease: "sine.inOut", yoyo: true, repeat: 5 }, t);
+        tl.set("#stage", { x: 0 }, t + 0.3); };
+      const flash = (t, o = 0.8) => { tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t); };
+      const bot = (t, x, s, d = 0.6, y = 0, ease = "power3.inOut") => tl.to("#botPos", { x, y, scale: s, duration: d, ease }, t);
+      const pose = (t, lap) => { tl.to("#imgWave", { opacity: lap ? 0 : 1, duration: 0.18 }, t);
+        tl.to("#imgLap", { opacity: lap ? 1 : 0, duration: 0.18 }, t); };
+      const hop = (t, h = 40) => { tl.to("#botTilt", { y: -h, scaleY: 1.05, scaleX: 0.96, duration: 0.16, ease: "power2.out" }, t);
+        tl.to("#botTilt", { y: 0, scaleY: 1, scaleX: 1, duration: 0.32, ease: "bounce.out" }, t + 0.16); };
+      const squash = (t) => { tl.to("#botTilt", { scaleY: 0.9, scaleX: 1.07, duration: 0.1, ease: "power2.out" }, t);
+        tl.to("#botTilt", { scaleY: 1, scaleX: 1, duration: 0.45, ease: "elastic.out(1,0.4)" }, t + 0.1); };
+      const tilt = (t, r, d = 0.35) => tl.to("#botTilt", { rotation: r, duration: d, ease: "back.out(2)" }, t);
+      const noShake = (t) => { tl.to("#botTilt", { rotation: -7, duration: 0.12, ease: "sine.inOut" }, t);
+        tl.to("#botTilt", { rotation: 7, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + 0.12);
+        tl.to("#botTilt", { rotation: 0, duration: 0.15 }, t + 0.84); };
+      const qs = (t, end) => { ["#q3", "#q1", "#q2"].forEach((q, i) => { tl.fromTo(q, { opacity: 0, scale: 0.2, y: 30, rotation: -30 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(2.2)", immediateRender: false }, t + i * 0.12);
+        tl.to(q, { y: -16, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + 0.5 + i * 0.12);
+        tl.to(q, { opacity: 0, scale: 0.4, duration: 0.2 }, end); }); };
+      const sweat = (t, end) => { tl.fromTo("#fxSweat", { opacity: 0, y: -10, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+        tl.to("#fxSweat", { y: 60, duration: end - t - 0.2, ease: "power1.in" }, t + 0.25);
+        tl.to("#fxSweat", { opacity: 0, duration: 0.2 }, end - 0.2); };
+      const sparks = (t) => { ["#sp1", "#sp2", "#sp3", "#sp4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0, rotation: 0 }, { opacity: 1, scale: 1.2, rotation: 90, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t + i * 0.07);
+        tl.to(s, { opacity: 0, scale: 0.2, rotation: 180, duration: 0.35, ease: "power2.in" }, t + 0.45 + i * 0.07); }); };
+
+      // ---------- estados iniciales ----------
+
+      // ---------- fondo vivo ----------
+      tl.fromTo("#glowA", { x: 0, y: 0 }, { x: 160, y: -120, duration: 7, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.fromTo("#glowB", { x: 0, y: 0 }, { x: -180, y: 90, duration: 8, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      tl.fromTo("#floor", { y: 0, rotationX: 72 }, { y: 120, rotationX: 72, duration: 2.4, ease: "none", repeat: 26 }, 0);
+      tl.fromTo("#pt0",{y:0,x:0},{y:-166,x:29,duration:5.56,ease:"sine.inOut",yoyo:true,repeat:12},0.17);
+tl.fromTo("#pt1",{y:0,x:0},{y:-294,x:-37,duration:5.93,ease:"sine.inOut",yoyo:true,repeat:11},1.12);
+tl.fromTo("#pt2",{y:0,x:0},{y:-141,x:-20,duration:8.24,ease:"sine.inOut",yoyo:true,repeat:8},1.4);
+tl.fromTo("#pt3",{y:0,x:0},{y:-166,x:-29,duration:8.05,ease:"sine.inOut",yoyo:true,repeat:8},0.76);
+tl.fromTo("#pt4",{y:0,x:0},{y:-257,x:28,duration:5.17,ease:"sine.inOut",yoyo:true,repeat:13},0.25);
+tl.fromTo("#pt5",{y:0,x:0},{y:-232,x:33,duration:7.51,ease:"sine.inOut",yoyo:true,repeat:9},0.38);
+tl.fromTo("#pt6",{y:0,x:0},{y:-199,x:-28,duration:8.94,ease:"sine.inOut",yoyo:true,repeat:8},0.76);
+tl.fromTo("#pt7",{y:0,x:0},{y:-208,x:-31,duration:5.84,ease:"sine.inOut",yoyo:true,repeat:11},1.22);
+tl.fromTo("#pt8",{y:0,x:0},{y:-303,x:31,duration:6.52,ease:"sine.inOut",yoyo:true,repeat:10},0.44);
+tl.fromTo("#pt9",{y:0,x:0},{y:-242,x:-6,duration:8.22,ease:"sine.inOut",yoyo:true,repeat:8},0.13);
+tl.fromTo("#pt10",{y:0,x:0},{y:-257,x:-22,duration:8.66,ease:"sine.inOut",yoyo:true,repeat:8},0.53);
+tl.fromTo("#pt11",{y:0,x:0},{y:-289,x:11,duration:7.34,ease:"sine.inOut",yoyo:true,repeat:9},0.72);
+tl.fromTo("#pt12",{y:0,x:0},{y:-168,x:-21,duration:5.19,ease:"sine.inOut",yoyo:true,repeat:13},1.25);
+tl.fromTo("#pt13",{y:0,x:0},{y:-259,x:27,duration:7.38,ease:"sine.inOut",yoyo:true,repeat:9},0.5);
+tl.fromTo("#pt14",{y:0,x:0},{y:-227,x:-26,duration:8.07,ease:"sine.inOut",yoyo:true,repeat:8},0.59);
+tl.fromTo("#pt15",{y:0,x:0},{y:-207,x:24,duration:8.5,ease:"sine.inOut",yoyo:true,repeat:8},1.52);
+tl.fromTo("#pt16",{y:0,x:0},{y:-190,x:-21,duration:7.03,ease:"sine.inOut",yoyo:true,repeat:10},0.75);
+tl.fromTo("#pt17",{y:0,x:0},{y:-265,x:-38,duration:7.4,ease:"sine.inOut",yoyo:true,repeat:9},0.22);
+tl.fromTo("#pt18",{y:0,x:0},{y:-160,x:-30,duration:8.51,ease:"sine.inOut",yoyo:true,repeat:8},1.46);
+tl.fromTo("#pt19",{y:0,x:0},{y:-280,x:-19,duration:6.9,ease:"sine.inOut",yoyo:true,repeat:10},0.53);
+tl.fromTo("#pt20",{y:0,x:0},{y:-219,x:11,duration:7.76,ease:"sine.inOut",yoyo:true,repeat:9},1.99);
+tl.fromTo("#pt21",{y:0,x:0},{y:-156,x:3,duration:5.99,ease:"sine.inOut",yoyo:true,repeat:11},0.04);
+tl.fromTo("#pt22",{y:0,x:0},{y:-155,x:-11,duration:7.83,ease:"sine.inOut",yoyo:true,repeat:9},0.13);
+tl.fromTo("#pt23",{y:0,x:0},{y:-264,x:-13,duration:6.11,ease:"sine.inOut",yoyo:true,repeat:11},1.08);
+tl.fromTo("#pt24",{y:0,x:0},{y:-164,x:15,duration:5.76,ease:"sine.inOut",yoyo:true,repeat:12},0.71);
+tl.fromTo("#pt25",{y:0,x:0},{y:-165,x:-33,duration:8.94,ease:"sine.inOut",yoyo:true,repeat:8},0.81);
+      tl.fromTo("#botBob", { y: 0 }, { y: -12, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 67 }, 0);
+
+      // ====== S1 · Gancho (0 – 5.9) ======
+      tl.fromTo("#botPos", { scale: 1.6, y: 260, x: 0 }, { scale: 1.0, y: 0, x: 0, duration: 0.75, ease: "power4.out" }, 0);
+      flash(0.08, 0.35);
+      tl.fromTo("#stage", { scale: 1.08 }, { scale: 1, duration: 0.8, ease: "power3.out" }, 0);
+      tilt(0.5, -4); tilt(0.9, 0);
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => pop(s, 1.0 + i * 0.09, { from: 0.2, y: 60, r: i % 2 ? 25 : -25 }));
+      ["#cu1", "#cu2", "#cu3", "#cu4"].forEach((s, i) => pop(s, 1.3 + i * 0.06, { from: 0.4, y: 20 }));
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => tl.to(s, { y: -18, rotation: i % 2 ? 6 : -6, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.5 + i * 0.1));
+      // pierden clientes
+      ["#cu1", "#cu2", "#cu3", "#cu4"].forEach((s, i) => tl.to(s, { y: -260 - i * 30, x: i % 2 ? 140 : -140, opacity: 0, scale: 0.5, rotation: i % 2 ? 40 : -40, duration: 0.7, ease: "power2.in" }, 1.98 + i * 0.07));
+      squash(1.98); tilt(2.1, 6); tilt(2.6, 0);
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => tl.to(s, { filter: "grayscale(1) brightness(.6)", duration: 0.4 }, 2.2 + i * 0.05));
+      // Google Maps
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => out(s, 2.85 + i * 0.03, { y: 120 }));
+      bot(2.9, 320, 0.5, 0.6, 0);
+      tl.fromTo("#mapPlane", { opacity: 0, rotationX: 75, y: 400, scale: 0.7 }, { opacity: 1, rotationX: 48, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 2.95);
+      ["#pinA", "#pinB", "#pinD", "#pinE"].forEach((p, i) => tl.fromTo(p, { opacity: 0, rotationX: -48, y: -220 }, { opacity: 1, rotationX: -48, y: 0, duration: 0.5, ease: "bounce.out" }, 3.15 + i * 0.08));
+      tl.fromTo("#pinC", { opacity: 0, rotationX: -48, y: -260, scale: 1 }, { opacity: 1, rotationX: -48, y: 0, scale: 1, duration: 0.55, ease: "bounce.out" }, 3.4);
+      tl.to("#mapPlane", { rotationZ: -6, duration: 2.4, ease: "sine.inOut" }, 3.6);
+      // detalle: lupa
+      tl.fromTo("#mag1", { opacity: 0, x: -260, y: 260, scale: 0.5, rotation: -30 }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, 3.82);
+      tl.to("#pinC", { scale: 1.45, duration: 0.35, ease: "back.out(3)" }, 3.96);
+      punch(3.86, 1.08, 0.9);
+      // nadie les explica
+      tilt(4.4, -10); qs(4.45, 5.7); tilt(5.5, 0);
+      tl.to(["#mapPlane", "#mag1"], { opacity: 0, y: -160, scale: 0.8, duration: 0.35, ease: "power2.in" }, 5.75);
+
+      // ====== S2 · Precio / Reseñas (5.9 – 9.3) ======
+      bot(5.85, 0, 0.62, 0.55);
+      tl.fromTo("#cPrice", { opacity: 0, x: -420, rotationY: 70 }, { opacity: 1, x: 0, rotationY: 16, duration: 0.55, ease: "power3.out" }, 6.2);
+      tl.fromTo("#cRev", { opacity: 0, x: 420, rotationY: -70 }, { opacity: 1, x: 0, rotationY: -16, duration: 0.55, ease: "power3.out" }, 6.3);
+      noShake(6.42);
+      tl.fromTo("#xA", { opacity: 0, scale: 2.4, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "power4.in" }, 7.0);
+      tl.to("#cPrice", { opacity: 0.4, scale: 0.94, filter: "grayscale(1)", duration: 0.3 }, 7.2);
+      shake(7.22, 10);
+      tl.fromTo("#xB", { opacity: 0, scale: 2.4, rotation: 25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "power4.in" }, 7.76);
+      tl.to("#cRev", { opacity: 0.4, scale: 0.94, filter: "grayscale(1)", duration: 0.3 }, 7.98);
+      shake(7.98, 10);
+      tl.fromTo("#ex1", { opacity: 0, scale: 0.2, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 8.1);
+      tl.to("#ex1", { opacity: 0, duration: 0.2 }, 9.0);
+      tl.to(["#cPrice", "#cRev", "#xA", "#xB"], { opacity: 0, y: -200, duration: 0.35, ease: "power2.in", stagger: 0.04 }, 8.95);
+
+      // ====== S3 · Móvil con prisa (9.0 – 15.7) ======
+      bot(9.1, 345, 0.42, 0.6);
+      tl.fromTo("#ph1", { opacity: 0, y: 700, rotationY: 45, rotationX: 10 }, { opacity: 1, y: 0, rotationY: 14, rotationX: 4, duration: 0.7, ease: "power3.out" }, 9.35);
+      tl.fromTo("#typed", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "steps(16)" }, 10.54);
+      tl.to("#ph1", { rotationY: 4, duration: 1.4, ease: "sine.inOut" }, 10.3);
+      pop("#sw1", 11.68, { from: 0.2, r: -40 });
+      tl.to("#sw1", { rotation: 8, duration: 0.07, yoyo: true, repeat: 9, ease: "sine.inOut" }, 11.95);
+      tl.fromTo("#speed1", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 11.72);
+      tl.to("#speed1", { x: -40, duration: 0.6, ease: "none" }, 11.97);
+      tl.to("#ph1", { x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "sine.inOut" }, 11.75);
+      punch(12.22, 1.05, 0.5);
+      out("#speed1", 12.6, { x: -60 }); out("#sw1", 12.7);
+      [["#fc1", 13.12], ["#fc2", 13.32], ["#fc3", 13.5]].forEach(([s, t]) =>
+        tl.fromTo(s, { opacity: 0, x: -300, scale: 0.4, rotationY: 60 }, { opacity: 1, x: 0, scale: 1, rotationY: -14, duration: 0.45, ease: "back.out(1.6)" }, t));
+      tl.to("#fc2", { scale: 1.06, duration: 0.3, ease: "power2.out" }, 13.9);
+      tl.to(["#ph1", "#fc1", "#fc2", "#fc3"], { opacity: 0.25, filter: "blur(3px)", duration: 0.3 }, 14.15);
+      tl.fromTo("#ring10", { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 14.12);
+      tl.fromTo("#ring10c", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 330 }, duration: 1.4, ease: "none" }, 14.3);
+      const c10 = { v: 10 };
+      tl.fromTo(c10, { v: 10 }, { v: 7, duration: 1.4, ease: "none", onUpdate: () => { document.getElementById("n10").textContent = Math.max(7, Math.ceil(c10.v - 0.001)); } }, 14.3);
+      tl.to("#n10", { scale: 1.12, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 14.3);
+      tl.to(["#ring10", "#ph1", "#fc1", "#fc2", "#fc3"], { opacity: 0, scale: 0.7, duration: 0.3, ease: "power2.in" }, 15.45);
+
+      // ====== S4 · Web lenta (15.6 – 24.8) ======
+      bot(15.6, -355, 0.42, 0.6);
+      tl.set(["#mess .mb", "#closeX", "#mag2", "#telQ", "#tap1", "#nextCard"], { opacity: 0 }, 15.6);
+      tl.fromTo("#ph2", { opacity: 0, scale: 0.5, y: 500, rotationX: 30 }, { opacity: 1, scale: 1, y: 0, rotationX: 6, duration: 0.65, ease: "power3.out" }, 15.8);
+      tl.to("#ph2", { rotationY: -10, duration: 1.4, ease: "sine.inOut" }, 16.4);
+      tl.fromTo("#spin", { rotation: 0 }, { rotation: 1440, duration: 2.9, ease: "none" }, 15.9);
+      tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 0.18, duration: 0.6, ease: "power2.out" }, 16.6);
+      tl.to("#prog", { scaleX: 0.27, duration: 1.4, ease: "power1.out" }, 17.2);
+      punch(17.38, 1.05, 0.6);
+      sweat(17.45, 19.3); tilt(17.5, 8); tl.to("#botTilt", { rotation: 4, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 17.85);
+      // texto amontonado
+      tl.to("#load", { opacity: 0, duration: 0.15 }, 18.35);
+      tl.fromTo("#mess .mb", { opacity: 0, y: -120, rotation: (i) => (i % 2 ? 9 : -7) }, { opacity: 1, y: 0, rotation: (i) => [-3, 2, -1, 4, -2, 1, 3, -4, 2, -1, 1, -3, 2, -2, 3, -1, 2, -3, 1, -2, 0][i % 21], duration: 0.3, ease: "bounce.out", stagger: 0.03 }, 18.4);
+      shake(19.0, 8); tilt(19.3, 0);
+      // buscar el teléfono
+      tl.fromTo("#mag2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 19.8);
+      tl.to("#mag2", { keyframes: [{ x: -120, y: -110, duration: 0.45 }, { x: 70, y: -60, duration: 0.45 }, { x: -90, y: 140, duration: 0.5 }, { x: 80, y: 230, duration: 0.45 }, { x: -60, y: 320, duration: 0.45 }], ease: "sine.inOut" }, 20.05);
+      pop("#telQ", 20.7, { from: 0.3, r: 20 });
+      tl.to("#telQ", { rotation: -6, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 21.0);
+      qs(20.5, 22.3);
+      // cierras
+      out("#mag2", 22.3); out("#telQ", 22.3);
+      pop("#closeX", 22.3, { from: 0.2, d: 0.22 });
+      tl.fromTo("#tap1", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.6, duration: 0.4, ease: "power2.out" }, 22.48);
+      tl.fromTo("#redFlash", { opacity: 0.9 }, { opacity: 0, duration: 0.5, immediateRender: false }, 22.5);
+      noShake(22.5);
+      tl.to("#ph2", { x: -900, rotation: -35, opacity: 0, duration: 0.5, ease: "power3.in" }, 22.6);
+      // siguiente
+      tl.fromTo("#nextCard", { opacity: 0, x: 900, rotationY: -40 }, { opacity: 1, x: 0, rotationY: -6, duration: 0.5, ease: "power3.out" }, 23.05);
+      hop(23.3); bot(23.2, -330, 0.48, 0.4);
+      tl.to("#nextCard", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 23.6);
+      tl.to("#nextCard", { opacity: 0, x: -600, duration: 0.35, ease: "power2.in" }, 24.45);
+
+      // ====== S5 · Comportamiento real (24.6 – 29.2) ======
+      pose(24.7, true); bot(24.7, 330, 0.46, 0.6);
+      tl.fromTo("#ph3", { opacity: 0, y: 600, rotationY: -40 }, { opacity: 1, y: 0, rotationY: 12, duration: 0.6, ease: "power3.out" }, 24.85);
+      tl.set(["#row1", "#row2", "#row3", "#cartB"], { opacity: 0 }, 24.6);
+      [["#row1", 25.35], ["#row2", 25.8], ["#row3", 26.2]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: 140, scale: 0.8 }, { opacity: 1, x: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, t));
+      [["#row1", 26.6], ["#row2", 26.8], ["#row3", 27.0]].forEach(([s, t]) => { tl.to(s, { scale: 1.06, duration: 0.12, ease: "power2.out" }, t); tl.to(s, { scale: 1, duration: 0.25 }, t + 0.12); });
+      tl.to("#row3", { boxShadow: "0 0 0 3px rgba(255,122,26,.9), 0 0 50px rgba(255,122,26,.55)", duration: 0.25 }, 27.3);
+      pop("#cartB", 27.3, { from: 0.2, r: -30 }); squash(27.32);
+      tl.to("#ph3", { rotationY: -8, duration: 1.2, ease: "sine.inOut" }, 27.4);
+      punch(28.06, 1.05, 0.6);
+      tl.to(["#ph3", "#cartB"], { opacity: 0, y: -200, duration: 0.3, ease: "power2.in" }, 28.85);
+
+      // ====== S6 · Ficha sin información (28.9 – 38.3) ======
+      pose(28.95, false); bot(28.95, -360, 0.42, 0.5);
+      tl.set(["#gmb", "#okB", ".iq", ".iqb"], { opacity: 0 }, 28.9);
+      tl.fromTo("#warn", { opacity: 0, scale: 3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: "power4.in" }, 29.0);
+      shake(29.25, 16); tl.fromTo("#redFlash", { opacity: 0.6 }, { opacity: 0, duration: 0.5, immediateRender: false }, 29.25);
+      tl.fromTo("#ex1", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 29.35);
+      tl.to("#warn", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 30.0);
+      tl.to("#ex1", { opacity: 0, duration: 0.2 }, 30.5);
+      tl.to("#warn", { opacity: 0, y: -500, scale: 0.3, duration: 0.35, ease: "power3.in" }, 30.6);
+      tl.fromTo("#gmb", { opacity: 0, rotationY: -75, x: 300 }, { opacity: 1, rotationY: -10, x: 0, duration: 0.6, ease: "power3.out" }, 30.7);
+      tl.to("#gmb", { rotationY: 6, duration: 2.2, ease: "sine.inOut" }, 31.4);
+      tl.to("#gStars .gs", { color: "#ff7a1a", scale: 1.25, duration: 0.15, stagger: 0.09, ease: "power2.out" }, 31.6);
+      tl.to("#gStars .gs", { scale: 1, duration: 0.2, stagger: 0.09 }, 31.78);
+      pop("#okB", 32.2, { from: 0.2, r: -60 }); sparks(32.25); hop(32.25, 30);
+      // pero sin información clara
+      out("#okB", 33.05);
+      tl.to("#gmb", { x: 8, duration: 0.05, yoyo: true, repeat: 5 }, 33.12);
+      tl.to(".ib", { opacity: 0.2, duration: 0.1, yoyo: true, repeat: 5 }, 33.12);
+      tl.to(["#ir1", "#ir2", "#ir3"], { borderColor: "rgba(255,74,61,.6)", duration: 0.2 }, 33.3);
+      tilt(33.3, -9); qs(33.35, 37.9);
+      [["#ir1", 34.5], ["#ir2", 35.24], ["#ir3", 36.16]].forEach(([r, t]) => {
+        tl.to(r + " .ib", { opacity: 0, duration: 0.1 }, t);
+        tl.fromTo(r + " .iq", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, t);
+        tl.fromTo(r + " .iqb", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, t + 0.05);
+        tl.to(r, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, t); });
+      punch(36.6, 1.04, 0.5);
+      tilt(37.6, 0);
+      tl.to("#gmb", { opacity: 0, rotationY: 70, x: 300, duration: 0.4, ease: "power2.in" }, 37.85);
+
+      // ====== S7 · La duda mata la decisión (38.2 – 43.5) ======
+      bot(38.25, 350, 0.42, 0.55);
+      tl.set(["#thought", "#decWrap"], { opacity: 0 }, 38.2);
+      tl.fromTo("#cust", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 38.4);
+      tl.fromTo("#decWrap", { opacity: 0, y: 80, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 38.9);
+      tl.to("#decWrap", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 39.32);
+      tl.fromTo("#thought", { opacity: 0, scale: 0.2, x: -120, y: 120 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 39.62);
+      tl.fromTo("#bigQ", { rotation: -20 }, { rotation: 12, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 39.9);
+      sweat(39.7, 42.6);
+      tl.to("#bigQ", { scale: 1.45, duration: 0.25, ease: "back.out(3)" }, 40.42);
+      // mata
+      tl.to("#decL", { x: -90, y: 260, rotation: -35, opacity: 0, duration: 0.7, ease: "power2.in" }, 40.66);
+      tl.to("#decR", { x: 90, y: 260, rotation: 35, opacity: 0, duration: 0.7, ease: "power2.in" }, 40.66);
+      shake(40.64, 20); punch(40.64, 1.07, 0.6);
+      tl.fromTo("#redFlash", { opacity: 0.8 }, { opacity: 0, duration: 0.6, immediateRender: false }, 40.64);
+      noShake(40.8);
+      // en ese mismo momento
+      tl.to("#darkVeil", { opacity: 1, duration: 0.4 }, 41.55);
+      tl.to("#cust", { filter: "grayscale(1) brightness(.6)", duration: 0.4 }, 41.6);
+      tl.to("#stage", { scale: 1.06, duration: 1.4, ease: "power1.inOut" }, 41.6);
+      tl.to(["#cust", "#thought"], { opacity: 0, duration: 0.3 }, 43.1);
+      tl.to("#darkVeil", { opacity: 0, duration: 0.3 }, 43.2);
+      tl.to("#stage", { scale: 1, duration: 0.4, ease: "power2.out" }, 43.2);
+
+      // ====== S8 · La diferencia (43.3 – 47.7) ======
+      pose(43.5, true);
+      bot(43.45, 0, 0.98, 0.6, 0, "back.out(1.4)");
+      flash(43.66, 0.85);
+      tl.set(["#w1", "#w2", "#simpleB"], { opacity: 0 }, 43.3);
+      tl.to(["#glowA", "#glowB"], { scale: 1.35, duration: 0.8, ease: "power2.out" }, 43.7);
+      tl.fromTo("#ringBurst", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.4, duration: 1.1, ease: "power2.out" }, 43.7);
+      sparks(43.8);
+      punch(44.5, 1.06, 0.6); hop(44.5, 34);
+      tl.fromTo("#w1", { opacity: 0, x: -300, rotationY: 50 }, { opacity: 1, x: 0, rotationY: 18, duration: 0.5, ease: "back.out(1.5)" }, 45.3);
+      tl.fromTo("#w2", { opacity: 0, x: 300, rotationY: -50 }, { opacity: 1, x: 0, rotationY: -18, duration: 0.5, ease: "back.out(1.5)" }, 45.45);
+      tl.to(["#w1", "#w2"], { y: -16, duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }, 45.9);
+      pop("#simpleB", 46.2, { from: 0.2, r: -60 }); sparks(46.25);
+      tl.to(["#w1", "#w2", "#simpleB"], { opacity: 0, scale: 0.6, duration: 0.3, ease: "power2.in" }, 47.35);
+      tl.to(["#glowA", "#glowB"], { scale: 1, duration: 0.8 }, 47.4);
+
+      // ====== S9 · Las 3 claves (47.6 – 54.6) ======
+      bot(47.55, -370, 0.4, 0.5);
+      tl.set(["#web4", "#t3s", "#bolt4", "#tap4", "#hand4", "#cl1", "#cl2", "#cl3", ".ck", "#sticky"], { opacity: 0 }, 47.6);
+      tl.fromTo("#ph4", { opacity: 0, y: 600, rotationY: -40 }, { opacity: 1, y: 0, rotationY: -12, duration: 0.45, ease: "power3.out" }, 47.6);
+      tl.fromTo("#prog4", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power4.in" }, 47.9);
+      tl.fromTo("#bolt4", { opacity: 0, scale: 0.2, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, 48.15);
+      tl.to("#bolt4", { opacity: 0, scale: 1.4, duration: 0.3 }, 48.9);
+      tl.to("#ld4", { opacity: 0, duration: 0.1 }, 48.25);
+      tl.fromTo("#web4", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 48.28);
+      tl.fromTo("#cl1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, 47.95);
+      pop("#cl1 .ck", 48.5, { from: 0.2 });
+      // se entiende en 3 s
+      tl.fromTo("#cl2", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, 49.15);
+      pop("#t3s", 49.4, { from: 0.2, r: -40 });
+      tl.fromTo("#t3c", { attr: { "stroke-dashoffset": 377 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "power1.inOut" }, 49.9);
+      tl.to("#ph4", { rotationY: 0, scale: 1.04, duration: 0.5, ease: "power2.out" }, 49.9);
+      pop("#cl2 .ck", 50.3, { from: 0.2 });
+      out("#t3s", 51.0);
+      // contacto visible
+      tl.fromTo("#cl3", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, 51.3);
+      tl.fromTo("#sticky", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, 51.32);
+      tl.to("#callBtn", { scale: 1.07, duration: 0.22, yoyo: true, repeat: 3, ease: "sine.inOut" }, 51.7);
+      pop("#cl3 .ck", 52.15, { from: 0.2 });
+      // sin pensar: toque
+      tl.fromTo("#hand4", { opacity: 0, x: 120, y: 120 }, { opacity: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 52.3);
+      tl.to("#hand4", { scale: 0.88, duration: 0.1, yoyo: true, repeat: 1 }, 52.6);
+      tl.fromTo("#tap4", { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 1.8, duration: 0.5, ease: "power2.out" }, 52.62);
+      sparks(52.7); hop(52.7, 30);
+      punch(53.26, 1.05, 0.5);
+      tl.to(["#ph4", "#cl1", "#cl2", "#cl3", "#hand4"], { opacity: 0, y: -160, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 54.1);
+
+      // ====== S10 · CTA (54.3 – fin) ======
+      pose(54.4, true); bot(54.4, -270, 0.56, 0.5);
+      tl.set(["#bmFill", "#tB1", "#tB2", "#cal", "#gmb2", "#mag3", "#sw2", "#fl1", "#fl2", "#fl3", "#endLogo", "#bmLbl"], { opacity: 0 }, 54.3);
+      tl.fromTo("#bm", { opacity: 0, y: -300, scale: 0.4, rotation: 20 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 54.6);
+      tl.fromTo("#bmLbl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 54.8);
+      tl.fromTo("#bmFill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 55.2);
+      sparks(55.25); squash(55.2);
+      tl.to("#bm", { y: -14, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 55.6);
+      pop("#tB1", 55.94, { from: 0.2, r: -30 });
+      pop("#tB2", 56.8, { from: 0.2, r: 30 });
+      tl.to(["#bm", "#bmLbl", "#tB1", "#tB2"], { opacity: 0, scale: 0.5, y: -100, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 57.65);
+      // mañana
+      tl.fromTo("#cal", { opacity: 0, rotationX: -95, y: -60 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 57.88);
+      hop(58.1, 36);
+      // revisar ficha
+      tl.to("#cal", { x: 330, y: -10, scale: 0.42, duration: 0.5, ease: "power3.inOut" }, 58.85);
+      bot(58.85, -360, 0.42, 0.5);
+      tl.fromTo("#gmb2", { opacity: 0, scale: 0.6, rotationY: -40 }, { opacity: 1, scale: 1, rotationY: -8, duration: 0.5, ease: "back.out(1.4)" }, 59.0);
+      tl.fromTo("#mag3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 59.2);
+      tl.to("#mag3", { keyframes: [{ x: 220, y: -150, duration: 0.5 }, { x: 40, y: -60, duration: 0.45 }, { x: 260, y: 20, duration: 0.45 }, { x: 60, y: 110, duration: 0.45 }], ease: "sine.inOut" }, 59.45);
+      pop("#sw2", 60.75, { from: 0.2, r: -40 });
+      tl.fromTo("#sw2c", { attr: { "stroke-dashoffset": 503 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "power1.inOut" }, 60.9);
+      [["#fl1", 61.58], ["#fl2", 61.88], ["#fl3", 62.18]].forEach(([s, t]) => pop(s, t, { from: 0.2, y: -40, r: -30 }));
+      punch(61.6, 1.04, 0.4);
+      // cierre de marca
+      tl.to(["#gmb2", "#mag3", "#sw2", "#cal"], { opacity: 0, scale: 0.6, duration: 0.3, ease: "power2.in" }, 62.6);
+      bot(62.65, 0, 0.62, 0.5, 0, "back.out(1.5)");
+      flash(62.85, 0.6);
+      tl.fromTo("#endLogo", { opacity: 0, scale: 0.7, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 62.85);
+      sparks(62.95); hop(63.05, 30);
+
+      // ---------- chips y subtítulos ----------
+      tl.fromTo("#chip0 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},0);
+tl.fromTo("#chip1 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},5.92);
+tl.fromTo("#chip2 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},9.02);
+tl.fromTo("#chip3 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},15.62);
+tl.fromTo("#chip4 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},24.62);
+tl.fromTo("#chip5 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},28.919999999999998);
+tl.fromTo("#chip6 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},38.220000000000006);
+tl.fromTo("#chip7 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},43.32);
+tl.fromTo("#chip8 .chipIn",{opacity:0,y:-16,scale:.9},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},54.32);
+      tl.fromTo("#cap0 .ci",{opacity:1,scale:1.18,y:0},{opacity:1,scale:1,y:0,duration:.35,ease:"back.out(2)"},0);
+tl.fromTo("#cap1 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},0.94);
+tl.fromTo("#cap1 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},1.36);
+tl.fromTo("#cap2 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},1.92);
+tl.fromTo("#cap2 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},1.96);
+tl.fromTo("#cap3 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},2.76);
+tl.fromTo("#cap3 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},2.98);
+tl.fromTo("#cap4 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},3.42);
+tl.fromTo("#cap4 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},3.84);
+tl.fromTo("#cap5 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},4.14);
+tl.fromTo("#cap5 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},4.38);
+tl.to("#cap5 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},5.64);
+tl.fromTo("#cap6 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},6.36);
+tl.fromTo("#cap6 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},7.06);
+tl.fromTo("#cap7 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},7.3);
+tl.fromTo("#cap7 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},7.82);
+tl.to("#cap7 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},8.62);
+tl.fromTo("#cap8 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},9.38);
+tl.fromTo("#cap9 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},10.12);
+tl.fromTo("#cap9 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},10.52);
+tl.fromTo("#cap10 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},10.76);
+tl.fromTo("#cap11 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},11.3);
+tl.fromTo("#cap11 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},11.70);
+tl.fromTo("#cap12 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},11.9);
+tl.fromTo("#cap12 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},12.20);
+tl.fromTo("#cap13 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},12.74);
+tl.fromTo("#cap13 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},13.14);
+tl.fromTo("#cap14 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},14.0);
+tl.fromTo("#cap14 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},14.20);
+tl.to("#cap14 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},15.08);
+tl.fromTo("#cap15 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},15.82);
+tl.fromTo("#cap16 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},16.44);
+tl.fromTo("#cap16 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},16.74);
+tl.fromTo("#cap17 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},17.02);
+tl.fromTo("#cap17 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},17.36);
+tl.fromTo("#cap18 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},18.34);
+tl.fromTo("#cap19 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},18.94);
+tl.fromTo("#cap19 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},18.98);
+tl.fromTo("#cap20 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},19.56);
+tl.fromTo("#cap21 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},20.14);
+tl.fromTo("#cap21 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},20.24);
+tl.fromTo("#cap22 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},21.06);
+tl.fromTo("#cap23 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},22.44);
+tl.fromTo("#cap23 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},22.48);
+tl.fromTo("#cap24 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},22.86);
+tl.fromTo("#cap25 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},23.34);
+tl.fromTo("#cap25 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},23.56);
+tl.to("#cap25 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},24.16);
+tl.fromTo("#cap26 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},24.92);
+tl.fromTo("#cap27 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},25.78);
+tl.fromTo("#cap27 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},26.64);
+tl.fromTo("#cap28 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},26.94);
+tl.fromTo("#cap28 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},27.30);
+tl.fromTo("#cap29 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},27.64);
+tl.fromTo("#cap29 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},28.04);
+tl.to("#cap29 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},28.64);
+tl.fromTo("#cap30 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},29.16);
+tl.fromTo("#cap30 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},29.68);
+tl.fromTo("#cap31 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},29.96);
+tl.fromTo("#cap31 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},30.20);
+tl.fromTo("#cap32 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},30.42);
+tl.fromTo("#cap33 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},31.3);
+tl.fromTo("#cap33 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},31.50);
+tl.fromTo("#cap34 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},31.96);
+tl.fromTo("#cap34 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},32.22);
+tl.fromTo("#cap35 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},33.06);
+tl.fromTo("#cap35 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},33.28);
+tl.fromTo("#cap36 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},34.32);
+tl.fromTo("#cap36 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},34.60);
+tl.fromTo("#cap37 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},35.2);
+tl.fromTo("#cap37 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},35.68);
+tl.fromTo("#cap38 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},35.98);
+tl.fromTo("#cap39 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},36.54);
+tl.fromTo("#cap39 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},36.58);
+tl.to("#cap39 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},37.76);
+tl.fromTo("#cap40 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},38.44);
+tl.fromTo("#cap41 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},39.14);
+tl.fromTo("#cap41 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},39.66);
+tl.fromTo("#cap42 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},40.18);
+tl.fromTo("#cap43 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},40.58);
+tl.fromTo("#cap43 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},40.62);
+tl.fromTo("#cap44 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},41.52);
+tl.fromTo("#cap44 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},42.18);
+tl.to("#cap44 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},42.86);
+tl.fromTo("#cap45 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},43.64);
+tl.fromTo("#cap46 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},44.26);
+tl.fromTo("#cap46 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},44.48);
+tl.fromTo("#cap47 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},44.9);
+tl.fromTo("#cap47 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},45.34);
+tl.fromTo("#cap48 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},45.78);
+tl.fromTo("#cap48 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},46.22);
+tl.to("#cap48 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},46.78);
+tl.fromTo("#cap49 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},47.8);
+tl.fromTo("#cap49 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},48.36);
+tl.fromTo("#cap50 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},49.1);
+tl.fromTo("#cap50 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},49.36);
+tl.fromTo("#cap51 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},49.68);
+tl.fromTo("#cap51 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},49.98);
+tl.fromTo("#cap52 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},50.48);
+tl.fromTo("#cap52 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},50.78);
+tl.fromTo("#cap53 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},51.02);
+tl.fromTo("#cap53 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},51.54);
+tl.fromTo("#cap54 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},51.98);
+tl.fromTo("#cap54 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},52.16);
+tl.fromTo("#cap55 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},52.5);
+tl.fromTo("#cap55 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},53.24);
+tl.to("#cap55 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},53.90);
+tl.fromTo("#cap56 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},54.62);
+tl.fromTo("#cap56 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},54.66);
+tl.fromTo("#cap57 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},55.7);
+tl.fromTo("#cap57 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},56.20);
+tl.fromTo("#cap58 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},56.64);
+tl.fromTo("#cap59 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},57.84);
+tl.fromTo("#cap59 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},58.10);
+tl.fromTo("#cap60 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},58.34);
+tl.fromTo("#cap60 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},59.06);
+tl.fromTo("#cap61 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},59.52);
+tl.fromTo("#cap61 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},60.12);
+tl.fromTo("#cap62 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},60.6);
+tl.fromTo("#cap62 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},60.80);
+tl.fromTo("#cap63 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},61.28);
+tl.fromTo("#cap63 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},61.58);
+tl.fromTo("#cap64 .ci",{opacity:0,y:28,scale:.84},{opacity:1,y:0,scale:1,duration:.17,ease:"back.out(2.4)"},62.04);
+tl.fromTo("#cap64 .k",{scale:1.08,y:-6},{scale:1,y:0,duration:.32,ease:"power2.out",immediateRender:false},62.24);
+tl.to("#cap64 .ci",{opacity:0,y:-14,duration:.14,ease:"power2.in"},63.45);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
