@@ -99,6 +99,38 @@ create table if not exists public.centro_docs (
   primary key (slug, kind)
 );
 
+-- Compatibilidad con una versión anterior desplegada (mensajes con columnas de/texto/leido y
+-- avisos con titulo/texto/nivel): se renombran a *_v6 conservando todos sus datos, se
+-- renombran también sus índices para liberar los nombres y más abajo se copian al nuevo formato.
+do $$
+declare r record; t text; col text;
+begin
+  foreach t in array array['as_mensajes','as_avisos'] loop
+    col := case t when 'as_mensajes' then 'from_admin' else 'title' end;
+    if to_regclass('public.' || t) is not null
+       and to_regclass('public.' || t || '_v6') is null
+       and not exists (select 1 from information_schema.columns
+                        where table_schema = 'public' and table_name = t and column_name = col) then
+      execute format('alter table public.%I rename to %I', t, t || '_v6');
+      for r in select i.relname from pg_index x join pg_class i on i.oid = x.indexrelid
+                where x.indrelid = ('public.' || t || '_v6')::regclass loop
+        execute format('alter index public.%I rename to %I', r.relname, r.relname || '_v6');
+      end loop;
+      execute format('revoke all on public.%I from anon, authenticated', t || '_v6');
+    end if;
+  end loop;
+  -- Contraseña temporal de la versión anterior (temp_pw) → must_change
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'centros' and column_name = 'temp_pw') then
+    execute 'update public.centros set must_change = true where temp_pw and not must_change';
+  end if;
+  -- Sesiones de suplantación de la versión anterior (imp = true)
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'as_sesiones' and column_name = 'imp') then
+    execute 'update public.as_sesiones set impersonated_by = ''websize130@gmail.com'' where imp and impersonated_by is null';
+  end if;
+end $$;
+
 -- Mensajería interna bidireccional centro ⇄ Master Admin
 create table if not exists public.as_mensajes (
   id         bigserial primary key,
@@ -130,6 +162,34 @@ create table if not exists public.as_free_emails (
 insert into public.as_free_emails(email, note) values ('aurabeuty2026@gmail.com', 'Aura Beauty Studio · clienta principal')
   on conflict (email) do nothing;
 
+-- Copia de datos de la versión anterior (solo si existen y la tabla nueva está vacía)
+do $$
+begin
+  if to_regclass('public.as_vip_emails') is not null then
+    execute $q$insert into public.as_free_emails(email, note)
+               select lower(trim(email)), coalesce(nota, 'Importado de as_vip_emails') from public.as_vip_emails
+                where email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+               on conflict (email) do nothing$q$;
+  end if;
+  if to_regclass('public.as_mensajes_v6') is not null and not exists (select 1 from public.as_mensajes) then
+    execute $q$insert into public.as_mensajes(slug, from_admin, body, created_at, read_at)
+               select m.slug, m.de = 'admin', left(m.texto, 2000), m.created_at,
+                      case when m.leido then m.created_at end
+                 from public.as_mensajes_v6 m join public.centros c on c.slug = m.slug
+                where char_length(m.texto) >= 1 order by m.id$q$;
+  end if;
+  if to_regclass('public.as_avisos_v6') is not null and not exists (select 1 from public.as_avisos) then
+    execute $q$insert into public.as_avisos(title, body, level, active, created_at, expires_at)
+               select left(coalesce(nullif(trim(a.titulo), ''), 'Aviso'), 120), left(a.texto, 1000),
+                      case a.nivel when 'alerta' then 'aviso' when 'aviso' then 'aviso' else 'info' end,
+                      a.activo, a.created_at, a.expira_en
+                 from public.as_avisos_v6 a order by a.id$q$;
+  end if;
+end $$;
+
+-- La versión anterior forzaba plan 'vip' al insertar; ahora as_register decide (gratis / prueba / master)
+drop trigger if exists as_centros_free_bi on public.centros;
+
 -- Datos: cuentas gratuitas existentes
 update public.centros set is_free = true, plan = 'gratis', promo = null
  where (plan = 'vip' or user_email in (select email from public.as_free_emails)) and not is_free;
@@ -146,10 +206,19 @@ alter table public.as_avisos        enable row level security;
 alter table public.as_free_emails   enable row level security;
 
 -- ¿El usuario de Supabase Auth es el Master Admin?
+--   Exige que el JWT sea del correo maestro Y que ese correo esté confirmado en auth.users,
+--   para que nadie obtenga permisos globales registrándose en Auth con el correo sin verificarlo.
 create or replace function public._as_jwt_master() returns boolean
-language sql stable as $$
-  select coalesce(lower(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'email'), '') = 'websize130@gmail.com';
-$$;
+language plpgsql stable security definer set search_path = public, auth as $$
+declare c jsonb := coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb);
+begin
+  if lower(coalesce(c ->> 'email', '')) <> 'websize130@gmail.com' or to_regclass('auth.users') is null then
+    return false;
+  end if;
+  return exists (select 1 from auth.users u
+                  where u.id::text = c ->> 'sub' and lower(u.email) = 'websize130@gmail.com'
+                    and u.email_confirmed_at is not null);
+end $$;
 
 do $$
 declare t text;
@@ -164,6 +233,27 @@ revoke all on public.centros, public.centro_datos, public.centro_operativa, publ
               public.centro_docs, public.as_mensajes, public.as_avisos, public.as_free_emails from anon;
 
 -- ---------------------------------------------------------------- 3. Funciones internas
+-- Funciones RPC de la versión anterior: se eliminan (todas sus sobrecargas) porque cambian de
+-- firma o ya no se usan; las que siguen existiendo se recrean justo debajo.
+do $$
+declare r record;
+begin
+  for r in select p.oid::regprocedure as f from pg_proc p
+            where p.pronamespace = 'public'::regnamespace and p.proname = any (array[
+              '_as_account','_as_admin','_as_arr','_as_auth','_as_json','_as_new_token','_as_centros_free_bi',
+              '_as_imp_token','_as_log','_as_proj_datos','_as_proj_oper','_as_tok_imp',
+              'as_account_status','as_admin_impersonate','as_admin_list','as_admin_msg_send','as_admin_reset_password',
+              'as_admin_set_free','as_admin_set_status','as_change_password','as_change_plan','as_load','as_login',
+              'as_msg_list','as_msg_send','as_promo_uses','as_register','as_save','as_update_account','as_user_salt',
+              'as_ack_inbox','as_admin_aviso_clear','as_admin_aviso_set','as_admin_free_email','as_admin_msg_list',
+              'as_admin_msg_threads','as_admin_stats','as_handle_vip_signup','as_poll','as_recover','as_rq',
+              'as_set_recovery','as_wipe'])
+              and not exists (select 1 from pg_trigger t where t.tgfoid = p.oid)
+              and not exists (select 1 from pg_depend d where d.refobjid = p.oid
+                                 and d.classid = 'pg_rewrite'::regclass) loop
+    execute 'drop function ' || r.f;
+  end loop;
+end $$;
 create or replace function public._as_json(v jsonb, d jsonb) returns jsonb
 language sql immutable as $$ select case when v is null or v = 'null'::jsonb then d else v end $$;
 
