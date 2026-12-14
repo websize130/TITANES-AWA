@@ -7,6 +7,9 @@
 --  · Mensajería interna centro ⇄ Master Admin, avisos globales (broadcast) e impersonación.
 --  · Agenda, bloqueos, horarios ampliados, clientas y cobros en documentos JSON versionados
 --    (centro_docs) con control de concurrencia, más vistas SQL de consulta.
+--  · Archivo permanente de citas (as_citas_archivo): cada vez que la agenda se sincroniza, el
+--    servidor guarda una copia de cada cita; las citas borradas desde la app quedan marcadas como
+--    eliminadas (nunca se pierden) para poder revisarlas o recuperarlas.
 --  · RLS activado en todas las tablas: el público (anon) solo accede mediante funciones RPC
 --    SECURITY DEFINER que validan el token de sesión; websize130@gmail.com tiene acceso total
 --    vía RPC de administración y vía políticas RLS si entra con Supabase Auth.
@@ -98,6 +101,32 @@ create table if not exists public.centro_docs (
   updated_at timestamptz not null default now(),
   primary key (slug, kind)
 );
+
+-- Archivo permanente de citas: una fila por cita, se rellena sola desde el documento de agenda (age).
+-- No se borra nada: si la cita se elimina en la app, queda con eliminada = true y su último contenido.
+create table if not exists public.as_citas_archivo (
+  slug          text not null references public.centros(slug) on delete cascade,
+  id            text not null,
+  fecha         date,
+  inicio_min    int,
+  duracion_min  int,
+  profesional   text,
+  clienta_id    text,
+  clienta       text,
+  telefono      text,
+  servicios     text,
+  precio        numeric(10,2),
+  estado        text,
+  notas         text,
+  data          jsonb not null default '{}'::jsonb,
+  u             bigint not null default 0,
+  eliminada     boolean not null default false,
+  eliminada_at  timestamptz,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  primary key (slug, id)
+);
+create index if not exists as_citas_archivo_fecha_idx on public.as_citas_archivo(slug, fecha);
 
 -- Compatibilidad con una versión anterior desplegada (mensajes con columnas de/texto/leido y
 -- avisos con titulo/texto/nivel): se renombran a *_v6 conservando todos sus datos, se
@@ -204,6 +233,7 @@ alter table public.centro_docs      enable row level security;
 alter table public.as_mensajes      enable row level security;
 alter table public.as_avisos        enable row level security;
 alter table public.as_free_emails   enable row level security;
+alter table public.as_citas_archivo enable row level security;
 
 -- ¿El usuario de Supabase Auth es el Master Admin?
 --   Exige que el JWT sea del correo maestro Y que ese correo esté confirmado en auth.users,
@@ -223,14 +253,15 @@ end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['centros','centro_datos','centro_operativa','as_sesiones','centro_docs','as_mensajes','as_avisos','as_free_emails'] loop
+  foreach t in array array['centros','centro_datos','centro_operativa','as_sesiones','centro_docs','as_mensajes','as_avisos','as_free_emails','as_citas_archivo'] loop
     execute format('drop policy if exists as_master_all on public.%I', t);
     execute format('create policy as_master_all on public.%I for all to authenticated using (public._as_jwt_master()) with check (public._as_jwt_master())', t);
   end loop;
 end $$;
 -- Sin políticas para anon: el acceso anónimo directo a las tablas queda denegado.
 revoke all on public.centros, public.centro_datos, public.centro_operativa, public.as_sesiones,
-              public.centro_docs, public.as_mensajes, public.as_avisos, public.as_free_emails from anon;
+              public.centro_docs, public.as_mensajes, public.as_avisos, public.as_free_emails,
+              public.as_citas_archivo from anon;
 
 -- ---------------------------------------------------------------- 3. Funciones internas
 -- Funciones RPC de la versión anterior: se eliminan (todas sus sobrecargas) porque cambian de
@@ -265,6 +296,74 @@ language sql immutable as $$ select case when t ~ '^-?[0-9]+(\.[0-9]+)?$' then t
 
 create or replace function public._as_alive(e jsonb) returns boolean
 language sql immutable as $$ select coalesce(e->>'del', '') not in ('1', 'true') $$;
+
+-- Fecha 'YYYY-MM-DD' segura: devuelve null si no es válida (nunca lanza error)
+create or replace function public._as_date(t text) returns date
+language plpgsql immutable as $$
+begin
+  if t is null or t !~ '^\d{4}-\d{2}-\d{2}$' then return null; end if;
+  return t::date;
+exception when others then return null;
+end $$;
+
+-- Copia las citas de un documento de agenda al archivo permanente.
+--  · Inserta las nuevas y actualiza las que han cambiado (solo si la versión recibida es igual o más nueva).
+--  · Las borradas en la app (del = 1) se marcan como eliminadas conservando su último contenido.
+--  · Las que no vienen en el documento no se tocan: el archivo nunca pierde citas.
+create or replace function public._as_archivar_citas(p_slug text, p_data jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare pr jsonb;
+begin
+  select coalesce(jsonb_object_agg(p->>'id', p->>'name'), '{}'::jsonb) into pr
+    from centro_docs d, jsonb_array_elements(_as_arr(d.data->'pros')) p
+   where d.slug = p_slug and d.kind = 'cat' and coalesce(p->>'id', '') <> '' and coalesce(p->>'name', '') <> '';
+
+  insert into as_citas_archivo as a (slug, id, fecha, inicio_min, duracion_min, profesional, clienta_id, clienta, telefono,
+                                     servicios, precio, estado, notas, data, u, eliminada, eliminada_at, updated_at)
+  select p_slug, e->>'id', _as_date(e->>'date'), _as_num(e->>'start')::int, _as_num(e->>'dur')::int,
+         coalesce(pr->>(e->>'pro'), nullif(e->>'pro', '')), nullif(e->>'cid', ''), left(e->>'cname', 120), left(e->>'tel', 30),
+         left((select string_agg(i->>'name', ' + ') from jsonb_array_elements(_as_arr(e->'items')) i), 500),
+         _as_num(e->>'price'), coalesce(nullif(e->>'estado', ''), 'confirmada'), left(e->>'notes', 2000),
+         e, coalesce(_as_num(e->>'u'), 0)::bigint, false, null, now()
+    from (select distinct on (x->>'id') x as e
+            from jsonb_array_elements(_as_arr(p_data->'citas')) x
+           where jsonb_typeof(x) = 'object' and coalesce(x->>'id', '') <> '' and _as_alive(x)
+           order by x->>'id', coalesce(_as_num(x->>'u'), 0) desc) s
+  on conflict (slug, id) do update set
+         fecha = excluded.fecha, inicio_min = excluded.inicio_min, duracion_min = excluded.duracion_min,
+         profesional = excluded.profesional, clienta_id = excluded.clienta_id, clienta = excluded.clienta,
+         telefono = excluded.telefono, servicios = excluded.servicios, precio = excluded.precio, estado = excluded.estado,
+         notas = excluded.notas, data = excluded.data, u = excluded.u, eliminada = false, eliminada_at = null, updated_at = now()
+   where a.u <= excluded.u and (a.data is distinct from excluded.data or a.eliminada);
+
+  update as_citas_archivo a set eliminada = true, eliminada_at = now(), u = s.u, updated_at = now()
+    from (select x->>'id' as id, max(coalesce(_as_num(x->>'u'), 0))::bigint as u
+            from jsonb_array_elements(_as_arr(p_data->'citas')) x
+           where jsonb_typeof(x) = 'object' and coalesce(x->>'id', '') <> '' and not _as_alive(x)
+           group by 1) s
+   where a.slug = p_slug and a.id = s.id and not a.eliminada and a.u <= s.u;
+end $$;
+
+-- Disparador: cada vez que se guarda la agenda de un centro, se actualiza su archivo de citas.
+-- Si algo fallara al archivar, la agenda se guarda igualmente (solo se registra un aviso).
+create or replace function public._as_archivar_citas_trg() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.kind = 'age' then
+    begin
+      perform _as_archivar_citas(new.slug, new.data);
+    exception when others then
+      raise warning 'as_citas_archivo: %', sqlerrm;
+    end;
+  end if;
+  return new;
+end $$;
+drop trigger if exists as_citas_archivo_trg on public.centro_docs;
+create trigger as_citas_archivo_trg after insert or update of data on public.centro_docs
+  for each row execute function public._as_archivar_citas_trg();
+
+-- Rellena el archivo con las agendas que ya existan
+select public._as_archivar_citas(slug, data) from public.centro_docs where kind = 'age';
 
 create or replace function public._as_new_token(p_slug text) returns text
 language plpgsql security definer set search_path = public, extensions as $$
@@ -510,6 +609,22 @@ begin
   return jsonb_build_object('ok', true, 'ts', t::text);
 end $$;
 
+-- Archivo de citas del centro (para revisarlas y recuperar las que falten en el dispositivo)
+create or replace function public.as_citas_archivo(p_slug text, p_token text, p_desde date, p_hasta date) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare s text := _as_sess(p_slug, p_token);
+begin
+  if s is null then return jsonb_build_object('error', 'unauthorized'); end if;
+  if s = 'own' and (select status from centros where slug = p_slug) = 'bloqueado' then return jsonb_build_object('error', 'blocked'); end if;
+  return jsonb_build_object('ok', true,
+    'total', (select count(*) from as_citas_archivo where slug = p_slug and not eliminada),
+    'citas', coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'data', x.data, 'eliminada', x.eliminada,
+                                                          'eliminada_at', x.eliminada_at, 'at', x.updated_at) order by x.fecha, x.inicio_min)
+                         from (select * from as_citas_archivo
+                                where slug = p_slug and (p_desde is null or fecha >= p_desde) and (p_hasta is null or fecha <= p_hasta)
+                                order by fecha desc nulls last, inicio_min limit 5000) x), '[]'::jsonb));
+end $$;
+
 -- ---------------------------------------------------------------- 6. Mensajería (lado del centro)
 create or replace function public.as_msg_list(p_slug text, p_token text) returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -722,7 +837,8 @@ revoke all on public.v_as_citas, public.v_as_bloqueos, public.v_as_horario_extra
 
 -- ---------------------------------------------------------------- 9. Permisos de las funciones
 revoke all on function public._as_new_token(text), public._as_sess(text, text), public._as_auth(text, text), public._as_admin(text),
-                       public._as_account(public.centros), public._as_json(jsonb, jsonb)
+                       public._as_account(public.centros), public._as_json(jsonb, jsonb),
+                       public._as_archivar_citas(text, jsonb), public._as_archivar_citas_trg()
   from public, anon, authenticated;
 grant execute on function public._as_arr(jsonb), public._as_num(text), public._as_alive(jsonb), public._as_jwt_master() to anon, authenticated;
 
@@ -734,7 +850,8 @@ begin
     'as_change_password(text, text, text, text)', 'as_update_account(text, text, text, text)',
     'as_change_plan(text, text, text, text)', 'as_me(text, text)', 'as_account_status(text, text)', 'as_promo_uses(text[])',
     'as_doc_pull(text, text, jsonb)', 'as_doc_push(text, text, text, jsonb, bigint)', 'as_load(text, text)',
-    'as_save(text, text, text, jsonb)', 'as_msg_list(text, text)', 'as_msg_send(text, text, text)',
+    'as_save(text, text, text, jsonb)', 'as_citas_archivo(text, text, date, date)',
+    'as_msg_list(text, text)', 'as_msg_send(text, text, text)',
     'as_admin_list(text)', 'as_admin_set_status(text, text, text)', 'as_admin_set_free(text, text, boolean)',
     'as_admin_reset_password(text, text, text, text)', 'as_admin_impersonate(text, text)', 'as_admin_msgs(text, text)',
     'as_admin_msg_send(text, text, text)', 'as_admin_avisos(text)',

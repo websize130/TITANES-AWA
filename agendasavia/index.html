@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="7.0.0">
+<meta name="app-version" content="7.1.0">
 <meta name="theme-color" content="#111827">
 <title>AgendaSavia</title>
 <script>
@@ -15,7 +15,7 @@
    cachés de versiones anteriores; además la app comprueba periódicamente si Netlify sirve una versión
    más nueva y, si es así, se recarga (o lo ofrece si hay trabajo abierto). */
 (function(){
-  var V='7.0.0';window.AS_VERSION=V;
+  var V='7.1.0';window.AS_VERSION=V;
   try{if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}}catch(e){}
   try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}}catch(e){}
   try{var old=localStorage.getItem('as_app_version');if(old!==V){localStorage.setItem('as_app_version',V);window.AS_UPGRADED_FROM=old||''}}catch(e){}
@@ -444,7 +444,9 @@ async function refreshMe(){
    ===================================================================================== */
 const svcs=()=>live(D.cat.services).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'','es')||a.name.localeCompare(b.name,'es'));
 const svc=id=>live(D.cat.services).find(s=>s.id===id);
-const pros=()=>live(D.cat.pros).sort((a,b)=>(a.ord||0)-(b.ord||0));
+const pros=()=>live(D.cat.pros).filter(p=>!p.off).sort((a,b)=>(a.ord||0)-(b.ord||0));
+const prosOff=()=>live(D.cat.pros).filter(p=>p.off);
+const proName=id=>{const p=pro(id);return p?p.name:'Sin profesional'};
 const pro=id=>live(D.cat.pros).find(p=>p.id===id);
 const tagsAll=()=>live(D.cat.tags);
 const tag=id=>live(D.cat.tags).find(t=>t.id===id);
@@ -519,7 +521,7 @@ function cliStats(id){
 /* =====================================================================================
    Interfaz: estado, navegación, modal, avisos
    ===================================================================================== */
-const state={view:'agenda',role:LS.raw('as7_role')==='staff'?'staff':'admin',date:today(),zoom:+(LS.raw('as7_zoom')||2.4),cid:null,cajaP:'dia',cajaD:today(),cq:'',ctag:'',sq:'',hq:'',ha:null};
+const state={view:'agenda',role:LS.raw('as7_role')==='staff'?'staff':'admin',date:today(),zoom:+(LS.raw('as7_zoom')||2.4),cid:null,hist:null,cajaP:'dia',cajaD:today(),cq:'',ctag:'',sq:'',hq:'',ha:null};
 const btn='inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#111827] text-white px-4 py-2.5 text-sm font-semibold active:scale-[.98] transition disabled:opacity-40';
 const btnGold='inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#D4AF37] text-[#111827] px-4 py-2.5 text-sm font-bold active:scale-[.98] transition';
 const btnLt='inline-flex items-center justify-center gap-1.5 rounded-xl bg-white border border-gray-300 text-gray-800 px-4 py-2.5 text-sm font-medium hover:bg-gray-50 active:scale-[.98] transition';
@@ -554,6 +556,7 @@ function confirmBox(title,msg,okTxt,cb,danger){
 
 const NAV=[
   {id:'agenda',label:'Agenda',icon:'📅'},
+  {id:'historial',label:'Historial de citas',icon:'🗂️'},
   {id:'clientas',label:'Clientas',icon:'👥'},
   {id:'servicios',label:'Servicios',icon:'✂️'},
   {id:'caja',label:'Cobros y caja',icon:'💶',admin:true},
@@ -586,9 +589,10 @@ function closeSide(){if(window.innerWidth<768){$('#side').classList.add('-transl
 function render(){
   if(!D.cat)return;
   const a=me();$('#hdrName').textContent=(a&&a.center)||'';$('#sideName').textContent=(a&&a.center)||'';
-  const V={agenda:vAgenda,clientas:vClientas,servicios:vServicios,caja:vCaja,mensajes:vMensajes,suscripcion:vSuscripcion,guia:vGuia,ajustes:vAjustes};
+  const V={agenda:vAgenda,historial:vHistorial,clientas:vClientas,servicios:vServicios,caja:vCaja,mensajes:vMensajes,suscripcion:vSuscripcion,guia:vGuia,ajustes:vAjustes};
   $('#view').innerHTML=(V[state.view]||vAgenda)();
   if(state.view==='agenda')afterAgenda();
+  if(state.view==='historial')afterHistorial();
   if(state.view==='mensajes')afterMensajes();
 }
 
@@ -663,17 +667,21 @@ function vAgenda(){
   const bl=blocksOn(d);
   const axis=[];for(let m=rs;m<=re;m+=30)axis.push(`<div class="absolute right-2 -translate-y-1/2 text-[11px] ${m%60?'text-gray-400':'text-gray-700 font-semibold'}" style="top:${(m-rs)*ppm}px">${fmt(m)}</div>`);
   const bgOff=((60-rs%60)%60)*ppm;
-  const cols=P.map(p=>{
+  // Citas cuyo profesional ya no está en la agenda: se muestran en una columna propia para que nunca «desaparezcan».
+  const known=new Set(P.map(p=>p.id)),orph=act.filter(c=>!known.has(c.pro));
+  const colsDef=P.map(p=>({p,list:act.filter(c=>c.pro===p.id)}));
+  if(orph.length)colsDef.push({p:{id:'',name:'Sin profesional',color:'#9CA3AF'},list:orph,orph:true});
+  const cols=colsDef.map(({p,list,orph:isO})=>{
     const off=[];
     if(!H.on)off.push(`<div class="offh" style="top:0;height:${hgt}px"></div>`);
     else{if(H.a>rs)off.push(`<div class="offh" style="top:0;height:${(H.a-rs)*ppm}px"></div>`);if(H.b<re)off.push(`<div class="offh" style="top:${(H.b-rs)*ppm}px;height:${(re-H.b)*ppm}px"></div>`)}
-    const bls=bl.filter(b=>!b.pro||b.pro===p.id).map(b=>{const s=b.allDay?rs:Math.max(rs,b.start),e=b.allDay?re:Math.min(re,b.end);if(e<=s)return'';const h=(e-s)*ppm;
+    const bls=(isO?[]:bl.filter(b=>!b.pro||b.pro===p.id)).map(b=>{const s=b.allDay?rs:Math.max(rs,b.start),e=b.allDay?re:Math.min(re,b.end);if(e<=s)return'';const h=(e-s)*ppm;
       return `<div class="blk" data-a="editBlock" data-id="${b.id}" style="top:${(s-rs)*ppm}px;height:${h}px" title="${esc(b.reason)}">⛔ ${esc(b.reason)}${h>26?`<div class="font-normal">${b.allDay?'Día completo':fmt(b.start)+'–'+fmt(b.end)}</div>`:''}</div>`}).join('');
-    const cs=layoutLanes(act.filter(c=>c.pro===p.id)).map(o=>citaCard(o.c,(o.c.start-rs)*ppm,o.c.dur*ppm,o.lane,o.n)).join('');
+    const cs=layoutLanes(list).map(o=>citaCard(o.c,(o.c.start-rs)*ppm,o.c.dur*ppm,o.lane,o.n)).join('');
     const now=isT&&nowMin()>=rs&&nowMin()<=re?`<div class="nowline" style="top:${(nowMin()-rs)*ppm}px"></div>`:'';
-    const n=act.filter(c=>c.pro===p.id).length;
-    return `<div class="ag-col"><div class="h-11 px-2 flex items-center gap-2 border-b border-l border-gray-200 bg-white"><span class="w-3 h-3 rounded-full shrink-0" style="background:${p.color||'#D4AF37'}"></span><span class="font-semibold text-sm truncate">${esc(p.name)}</span><span class="ml-auto text-xs text-gray-400">${n}</span></div>
-      <div class="colb" data-pro="${p.id}" data-rs="${rs}" style="height:${hgt}px;background-image:linear-gradient(to bottom,#d1d5db 1px,transparent 1px),linear-gradient(to bottom,#eef0f3 1px,transparent 1px);background-size:100% ${60*ppm}px,100% ${15*ppm}px;background-position:0 ${bgOff}px,0 0">${off.join('')}${bls}${cs}${now}<div class="ghost"></div></div></div>`;
+    const n=list.length;
+    return `<div class="ag-col"><div class="h-11 px-2 flex items-center gap-2 border-b border-l border-gray-200 bg-white"><span class="w-3 h-3 rounded-full shrink-0" style="background:${p.color||'#D4AF37'}"></span><span class="font-semibold text-sm truncate ${isO?'text-gray-500 italic':''}" ${isO?'title="Citas de profesionales que ya no están en la agenda. Ábrelas para reasignarlas."':''}>${esc(p.name)}</span><span class="ml-auto text-xs text-gray-400">${n}</span></div>
+      <div class="colb" data-pro="${p.id}" ${isO?'data-orph="1"':''} data-rs="${rs}" style="height:${hgt}px;background-image:linear-gradient(to bottom,#d1d5db 1px,transparent 1px),linear-gradient(to bottom,#eef0f3 1px,transparent 1px);background-size:100% ${60*ppm}px,100% ${15*ppm}px;background-position:0 ${bgOff}px,0 0">${off.join('')}${bls}${cs}${now}<div class="ghost"></div></div></div>`;
   }).join('');
   const hTxt=H.on?`${fmt(H.a)}–${fmt(H.b)}`:'Cerrado';
   return `
@@ -682,6 +690,7 @@ function vAgenda(){
       <button data-a="dprev" class="${btnLt} !px-3" aria-label="Día anterior">‹</button>
       <input id="aday" type="date" value="${d}" class="rounded-xl border border-gray-300 px-3 py-2 text-[15px] bg-white">
       <button data-a="dnext" class="${btnLt} !px-3" aria-label="Día siguiente">›</button>
+      <button data-a="month" class="${btnLt} !px-3" title="Calendario del mes">📅 Mes</button>
       ${isT?'':`<button data-a="dtoday" class="${btnLt}">Hoy</button>`}
     </div>
     <div class="text-lg font-bold capitalize">${fdate(d)}${isT?' <span class="text-sm font-semibold text-[#8a6d12]">· hoy</span>':''}</div>
@@ -723,6 +732,7 @@ function afterAgenda(){
     col.onmousemove=e=>{if(e.target!==col&&!e.target.classList.contains('offh')){g.style.display='none';return}
       const y=e.clientY-col.getBoundingClientRect().top,m=rs+Math.floor(y/ppm/5)*5;g.style.display='block';g.style.top=((m-rs)*ppm)+'px';g.style.height=(30*ppm)+'px';g.textContent='＋ '+fmt(m)};
     col.onmouseleave=()=>{g.style.display='none'};
+    if(col.dataset.orph){col.onmousemove=null;col.onclick=e=>{if(e.target===col)toast('Esta columna guarda citas de profesionales quitados. Ábrelas para reasignarlas.')};return}
     col.onclick=e=>{if(e.target!==col&&!e.target.classList.contains('offh')&&!e.target.classList.contains('ghost'))return;
       const y=e.clientY-col.getBoundingClientRect().top,m=rs+Math.floor(y/ppm/5)*5;openCitaForm({date:state.date,pro:col.dataset.pro,start:m})};
   });
@@ -782,7 +792,7 @@ function openCitaForm(o){
       <div><label class="${lbl}">Día</label><input id="cfDate" type="date" value="${CF.date}" class="${inp}"></div>
       <div><label class="${lbl}">Hora (cada 5 min)</label><div class="flex gap-1"><button type="button" data-x="tm" data-v="-5" class="${btnSm} !px-2">−5</button>${timeSel('start',CF.start,0,1435,'cfStart')}<button type="button" data-x="tm" data-v="5" class="${btnSm} !px-2">+5</button></div></div>
     </div>
-    <div><label class="${lbl}">Profesional</label><select id="cfPro" class="${inp}">${P.map(p=>`<option value="${p.id}" ${p.id===CF.pro?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+    <div><label class="${lbl}">Profesional</label><select id="cfPro" class="${inp}">${P.find(p=>p.id===CF.pro)?'':`<option value="${esc(CF.pro||'')}" selected>⚠ ${esc(proName(CF.pro))} (ya no está en la agenda): elige otro</option>`}${P.map(p=>`<option value="${p.id}" ${p.id===CF.pro?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
     <div>
       <label class="${lbl}">Servicios</label>
       <div id="cfItems" class="space-y-2"></div>
@@ -902,6 +912,7 @@ function cfCheck(){
 }
 function cfSave(thenPay){
   if(!CF.items.length){toast('Añade al menos un servicio');return}
+  if(!pros().find(p=>p.id===CF.pro)){toast('Elige un profesional de la agenda para esta cita');$('#cfPro')&&$('#cfPro').focus();return}
   if(!CF.cid){
     const t=clean(CF.cname,80);if(!t){toast('Busca o crea la clienta');return}
     const s=splitName(t),d=dupCheck(s.name,s.last,s.tel,null);
@@ -995,6 +1006,169 @@ function remindModal(){
     <p class="text-xs text-gray-500 mt-3">Mensaje: «${esc(waText(l[0]))}»</p>`:'<p class="text-gray-600">Mañana no hay citas.</p>');
   $$('#mBody [data-rem]').forEach(a=>a.onclick=()=>{const c=cita(a.dataset.rem);c.rem=Date.now();upsert(D.age.citas,c);put('age');a.closest('div.flex').className='flex items-center gap-3 rounded-xl border border-green-300 bg-green-50 p-3';a.lastChild.textContent=' Reenviar';pendingRender=true});
   $$('#mBody [data-nt]').forEach(b=>b.onclick=()=>{closeModal();sendWa(b.dataset.nt)});
+}
+</script>
+<script>
+/* =====================================================================================
+   Calendario del mes e historial de citas
+   Todas las citas se conservan (pasadas, canceladas y «no vino»): aquí se pueden revisar,
+   buscar, exportar y comparar con la copia permanente que guarda el servidor.
+   ===================================================================================== */
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ymAdd=(ym,n)=>{const x=new Date(ym+'-15T12:00');x.setMonth(x.getMonth()+n);return iso(x).slice(0,7)};
+const monthEnd=ym=>{const x=new Date(ym+'-15T12:00');x.setMonth(x.getMonth()+1,0);return iso(x)};
+const citaSort=(a,b)=>(a.date+fmt(a.start)).localeCompare(b.date+fmt(b.start));
+
+/* ---------- Calendario del mes ---------- */
+function monthModal(ym){
+  const first=ym+'-01',last=monthEnd(ym),t=today();
+  const cs=citas().filter(c=>c.date>=first&&c.date<=last);
+  const by={};cs.forEach(c=>{const o=by[c.date]||(by[c.date]={n:0,canc:0,pend:0,eur:0});if(c.estado==='cancelada')o.canc++;else{o.n++;o.eur+=(+c.price||0);if(c.estado==='pendiente')o.pend++}});
+  const lead=(new Date(first+'T12:00').getDay()+6)%7,days=+last.slice(8,10),cells=[];
+  for(let i=0;i<lead;i++)cells.push('<div></div>');
+  for(let i=1;i<=days;i++){
+    const d=ym+'-'+pad(i),o=by[d],H=dayHours(d),full=blocksOn(d).some(b=>b.allDay&&!b.pro),sel=d===state.date,isT=d===t;
+    const bg=sel?'bg-[#111827] text-white border-[#111827]':isT?'border-[#D4AF37] bg-amber-50':(!H.on||full)?'bg-gray-50 text-gray-400 border-gray-100':'bg-white border-gray-200 hover:border-[#D4AF37]';
+    cells.push(`<button type="button" data-day="${d}" class="relative rounded-xl border ${bg} p-1.5 text-left flex flex-col transition" style="min-height:60px">
+      <span class="text-sm font-bold ${isT&&!sel?'text-[#8a6d12]':''}">${i}</span>
+      ${o&&o.n?`<span class="mt-auto inline-flex items-center justify-center rounded-full ${sel?'bg-[#D4AF37] text-[#111827]':'bg-[#111827] text-white'} text-[11px] font-bold px-1.5 min-w-[22px] h-[20px] self-start">${o.n}</span>`:''}
+      ${o&&o.pend?`<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-500" title="Citas por confirmar"></span>`:''}
+      ${full?`<span class="mt-auto text-[10px] font-semibold">⛔</span>`:''}</button>`)}
+  const tot=cs.filter(c=>c.estado!=='cancelada');
+  const mName=MONTHS[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+  modal('📅 Calendario',`
+    <div class="flex items-center gap-2 mb-3">
+      <button type="button" data-m="${ymAdd(ym,-1)}" class="${btnLt} !px-3" aria-label="Mes anterior">‹</button>
+      <div class="flex-1 text-center text-lg font-bold capitalize">${mName}</div>
+      <button type="button" data-m="${ymAdd(ym,1)}" class="${btnLt} !px-3" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="text-center text-xs font-semibold text-gray-500 mb-1" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">${['L','M','X','J','V','S','D'].map(x=>`<div>${x}</div>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">${cells.join('')}</div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 mt-3">
+      <span><span class="inline-block w-3 h-3 rounded-full bg-[#111827] align-middle"></span> nº de citas</span>
+      <span><span class="inline-block w-2 h-2 rounded-full bg-amber-500 align-middle"></span> por confirmar</span><span>⛔ día bloqueado</span><span class="text-gray-400">Gris: cerrado</span>
+    </div>
+    <div class="rounded-xl bg-gray-50 border border-gray-200 p-3 mt-3 text-sm flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span><b>${tot.length}</b> citas en ${esc(MONTHS[+ym.slice(5,7)-1])}</span>
+      <span>Previsto <b>${eur(tot.filter(c=>c.estado!=='noshow').reduce((s,c)=>s+(+c.price||0),0))}</b></span>
+      ${cs.length-tot.length?`<span class="text-gray-500">${cs.length-tot.length} cancelada(s)</span>`:''}
+    </div>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button type="button" data-x="today" class="${btnLt}">Hoy</button>
+      <button type="button" data-x="list" class="${btn} flex-1">🗂️ Ver todas las citas del mes</button>
+    </div>`,{mid:true});
+  const b=$('#mBody');
+  b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>monthModal(x.dataset.m));
+  b.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{state.date=x.dataset.day;closeModal();if(state.view!=='agenda')go('agenda');else render();window.scrollTo(0,0)});
+  b.querySelector('[data-x="today"]').onclick=()=>{state.date=today();closeModal();if(state.view!=='agenda')go('agenda');else render()};
+  b.querySelector('[data-x="list"]').onclick=()=>{closeModal();state.hist=Object.assign(histState(),{a:first,b:last,k:'mes'});go('historial')};
+}
+
+/* ---------- Historial de citas ---------- */
+function histState(){
+  if(!state.hist){const t=today();state.hist={a:addDays(t,-30),b:addDays(t,30),k:'60',q:'',e:'',p:''}}
+  return state.hist;
+}
+function histRange(k){
+  const H=histState(),t=today(),ym=t.slice(0,7);H.k=k;
+  if(k==='hoy'){H.a=H.b=t}
+  else if(k==='semana'){const w=(new Date(t+'T12:00').getDay()+6)%7;H.a=addDays(t,-w);H.b=addDays(H.a,6)}
+  else if(k==='mes'){H.a=ym+'-01';H.b=monthEnd(ym)}
+  else if(k==='mesant'){const p=ymAdd(ym,-1);H.a=p+'-01';H.b=monthEnd(p)}
+  else if(k==='prox'){H.a=t;H.b=addDays(t,90)}
+  else if(k==='90'){H.a=addDays(t,-90);H.b=t}
+  else if(k==='todo'){const l=citas().map(c=>c.date).filter(Boolean).sort();H.a=l[0]||t;H.b=l[l.length-1]||t}
+}
+function histFiltered(){
+  const H=histState(),q=norm(H.q);
+  return citas().filter(c=>c.date>=H.a&&c.date<=H.b)
+    .filter(c=>!H.e||c.estado===H.e)
+    .filter(c=>!H.p||(H.p==='-'?!pros().find(p=>p.id===c.pro):c.pro===H.p))
+    .filter(c=>{if(!q)return true;const k=cliById(c.cid);return norm([citaName(c),citaSvcTxt(c),c.tel,k&&k.tel,k&&k.last,c.notes,proName(c.pro)].join(' ')).includes(q)})
+    .sort(citaSort);
+}
+function vHistorial(){
+  const H=histState(),L=histFiltered(),t=today();
+  const act=L.filter(c=>c.estado!=='cancelada'),done=L.filter(c=>c.estado==='completada'||(c.date<t&&c.estado==='confirmada'));
+  const lost=L.filter(c=>c.estado==='cancelada'||c.estado==='noshow');
+  const prev=r2(act.filter(c=>c.estado!=='noshow').reduce((s,c)=>s+(+c.price||0),0));
+  const byDay=[];L.forEach(c=>{const g=byDay[byDay.length-1];if(g&&g.d===c.date)g.l.push(c);else byDay.push({d:c.date,l:[c]})});
+  const R=[['hoy','Hoy'],['semana','Esta semana'],['mes','Este mes'],['mesant','Mes anterior'],['prox','Próximas'],['90','Últimos 90 días'],['todo','Todo']];
+  const proOpts=pros().concat(prosOff());
+  const row=c=>{const e=ESTADOS[c.estado]||ESTADOS.confirmada,pi=citaPayInfo(c),orph=!pros().find(p=>p.id===c.pro),k=cliById(c.cid);
+    return `<button data-a="openCita" data-id="${c.id}" class="w-full text-left px-3 sm:px-4 py-3 flex items-center gap-3 hover:bg-gray-50 ${c.estado==='cancelada'?'opacity-60':''}">
+      <div class="w-14 shrink-0 font-bold text-[15px]">${fmt(c.start)}<div class="text-[11px] font-normal text-gray-500">${durTxt(c.dur)}</div></div>
+      <div class="flex-1 min-w-0"><div class="font-semibold truncate ${c.estado==='cancelada'?'line-through':''}">${esc(citaName(c))}${k&&(k.allergy||k.contra)?' ⚠️':''}</div>
+        <div class="text-sm text-gray-600 truncate">${esc(citaSvcTxt(c))}</div>
+        <div class="text-xs ${orph?'text-amber-700 font-semibold':'text-gray-400'}">${esc(proName(c.pro))}${orph?' · reasignar':''}${c.notes?' · 📝 '+esc(c.notes.slice(0,60)):''}</div></div>
+      <div class="text-right shrink-0"><span class="chip ${e[1]}">${e[0]}</span><div class="text-sm font-semibold mt-1">${eur(c.price)}</div>${pi.state==='pagado'?'<div class="text-[11px] text-green-700">cobrada</div>':pi.state!=='none'?'<div class="text-[11px] text-amber-700">pago pendiente</div>':''}</div></button>`};
+  return `
+  <div class="flex flex-wrap gap-1.5 mb-3">${R.map(([k,l])=>`<button data-a="hRange" data-v="${k}" class="chip !text-sm !py-1.5 !px-3 ${H.k===k?'bg-[#111827] text-white':'bg-white border border-gray-300 text-gray-700'}">${l}</button>`).join('')}</div>
+  ${card(`<div class="grid grid-cols-2 lg:grid-cols-5 gap-2">
+    <div><label class="${lbl}">Desde</label><input id="hA" type="date" value="${H.a}" class="${inp}"></div>
+    <div><label class="${lbl}">Hasta</label><input id="hB" type="date" value="${H.b}" class="${inp}"></div>
+    <div><label class="${lbl}">Estado</label><select id="hE" class="${inp}"><option value="">Todos</option>${Object.keys(ESTADOS).map(k=>`<option value="${k}" ${H.e===k?'selected':''}>${ESTADOS[k][0]}</option>`).join('')}</select></div>
+    <div><label class="${lbl}">Profesional</label><select id="hP" class="${inp}"><option value="">Todos</option>${proOpts.map(p=>`<option value="${p.id}" ${H.p===p.id?'selected':''}>${esc(p.name)}${p.off?' (quitado)':''}</option>`).join('')}<option value="-" ${H.p==='-'?'selected':''}>Sin profesional en la agenda</option></select></div>
+    <div class="col-span-2 lg:col-span-1"><label class="${lbl}">Buscar</label><input id="hQ" value="${esc(H.q)}" placeholder="Clienta, servicio, tel…" class="${inp}" autocomplete="off"></div>
+  </div>`,'mb-3')}
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+    ${kpi('Citas',act.length,L.length-act.length?(L.length-act.length)+' cancelada(s)':'')}
+    ${kpi('Realizadas',done.length,'')}
+    ${kpi('No vino / canceladas',lost.length,'')}
+    ${kpi('Previsto',eur(prev),'')}
+  </div>
+  <div class="flex flex-wrap gap-2 mb-3">
+    <button data-a="month" class="${btnLt}">📅 Calendario del mes</button>
+    <button data-a="histCsv" class="${btnLt}">⬇ Exportar (CSV)</button>
+    <button data-a="histCloud" class="${btnLt}">☁️ Copia guardada en la nube</button>
+  </div>
+  ${byDay.length?byDay.map(g=>`<div class="mb-3"><div class="flex items-baseline gap-2 px-1 mb-1"><button data-a="hDay" data-v="${g.d}" class="font-bold capitalize hover:underline">${fdate(g.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</button>${g.d===t?'<span class="text-xs font-semibold text-[#8a6d12]">hoy</span>':''}<span class="ml-auto text-xs text-gray-500">${g.l.filter(c=>c.estado!=='cancelada').length} cita(s)</span></div>
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm divide-y overflow-hidden">${g.l.map(row).join('')}</div></div>`).join('')
+  :card(`<p class="text-gray-600">No hay citas con estos filtros.</p><p class="text-sm text-gray-500 mt-1">Todas las citas quedan guardadas: prueba con «Todo» o amplía las fechas.</p>`)}
+  <p class="text-xs text-gray-500 mt-2">Las citas nunca se borran al pasar el día: quedan aquí para revisarlas, junto con su estado y su cobro. Pulsa una cita para ver su ficha completa.</p>`;
+}
+function afterHistorial(){
+  const H=histState();
+  const set=(k,v)=>{H[k]=v;if(k==='a'||k==='b')H.k='';if(H.a>H.b){if(k==='a')H.b=H.a;else H.a=H.b}render()};
+  const a=$('#hA'),b=$('#hB'),e=$('#hE'),p=$('#hP'),q=$('#hQ');
+  if(a)a.onchange=()=>a.value&&set('a',a.value);
+  if(b)b.onchange=()=>b.value&&set('b',b.value);
+  if(e)e.onchange=()=>set('e',e.value);
+  if(p)p.onchange=()=>set('p',p.value);
+  if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{H.q=q.value;render();const n=$('#hQ');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)}}
+}
+function histCsv(){
+  const H=histState(),L=histFiltered(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',n=v=>String(r2(v)).replace('.',',');
+  const rows=[['Fecha','Hora','Duración (min)','Clienta','Teléfono','Servicios','Profesional','Estado','Precio','Cobrado','Estado del cobro','Notas']];
+  L.forEach(c=>{const pi=citaPayInfo(c),k=cliById(c.cid);rows.push([c.date,fmt(c.start),c.dur,citaName(c),c.tel||(k&&k.tel)||'',citaSvcTxt(c),proName(c.pro),(ESTADOS[c.estado]||ESTADOS.confirmada)[0],n(c.price),n(pi.paid||0),pi.state==='pagado'?'Cobrada':pi.state==='none'?'Sin cobrar':'Pendiente',c.notes||''])});
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),x=document.createElement('a');
+  x.href=URL.createObjectURL(blob);x.download='citas_'+H.a+'_'+H.b+'.csv';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(x.href);x.remove()},500);
+  toast(L.length+' cita(s) exportadas');
+}
+
+/* ---------- Copia permanente en la nube (tabla as_citas_archivo) ---------- */
+async function histCloud(){
+  const H=histState();
+  modal('☁️ Copia de las citas en la nube','<p class="text-gray-600">Consultando la copia guardada en el servidor…</p>');
+  await syncNow().catch(()=>{});
+  const r=await rpc('as_citas_archivo',{p_slug:SLUG,p_token:token(),p_desde:H.a,p_hasta:H.b},15000);
+  if(!r.data||r.data.error){
+    modal('☁️ Copia de las citas en la nube',`<p class="text-gray-700">${r.data&&r.data.error==='unauthorized'?'Tu sesión ha caducado: vuelve a entrar.':'No se ha podido consultar la nube (¿sin conexión?). Tus citas siguen guardadas en este dispositivo y se subirán al volver la conexión.'}</p>`);return}
+  const rows=r.data.citas||[],loc={};D.age.citas.forEach(c=>{if(c&&c.id)loc[c.id]=c});
+  const missing=rows.filter(x=>!x.eliminada&&(!loc[x.id]||loc[x.id].del)&&x.data),removed=rows.filter(x=>x.eliminada&&x.data&&x.data.date);
+  const line=(x,btnTxt)=>{const c=x.data;return `<div class="flex items-center gap-3 py-2"><div class="flex-1 min-w-0 text-sm"><div class="font-semibold truncate">${esc(fdate(c.date,{day:'2-digit',month:'short',year:'numeric'}))} · ${fmt(+c.start||0)} · ${esc(citaName(c))}</div><div class="text-gray-500 truncate">${esc(citaSvcTxt(c))}</div></div><button type="button" data-rs="${esc(x.id)}" class="${btnSm}">${btnTxt}</button></div>`};
+  modal('☁️ Copia de las citas en la nube',`
+    <div class="rounded-xl ${missing.length?'bg-amber-50 border-amber-200 text-amber-900':'bg-green-50 border-green-200 text-green-900'} border p-3 text-sm">
+      ${missing.length?`⚠ Hay <b>${missing.length}</b> cita(s) en la copia de la nube que no están en tu agenda. Puedes restaurarlas.`:`✓ Las <b>${rows.filter(x=>!x.eliminada).length}</b> citas de este periodo están guardadas en la nube y en tu agenda.`}
+    </div>
+    <p class="text-xs text-gray-500 mt-2">Periodo: ${esc(fdate(H.a,{day:'numeric',month:'short',year:'numeric'}))} – ${esc(fdate(H.b,{day:'numeric',month:'short',year:'numeric'}))}. En total hay ${r.data.total||0} citas guardadas en la nube para tu centro.</p>
+    ${missing.length?`<div class="mt-3"><div class="flex items-center"><b class="text-sm">No están en la agenda</b><button type="button" data-x="all" class="${btnSm} ml-auto">Restaurar todas</button></div><div class="divide-y">${missing.map(x=>line(x,'Restaurar')).join('')}</div></div>`:''}
+    ${removed.length?`<details class="mt-3"><summary class="cursor-pointer text-sm font-semibold text-gray-600">Citas eliminadas en este periodo (${removed.length})</summary><p class="text-xs text-gray-500 mt-1">Se borraron desde la app, pero la nube guarda una copia por si necesitas revisarlas o recuperarlas.</p><div class="divide-y">${removed.map(x=>line(x,'Recuperar')).join('')}</div></details>`:''}`,{mid:true});
+  const restore=ids=>{let n=0;ids.forEach(id=>{const x=rows.find(y=>y.id===id);if(!x||!x.data)return;const c=JSON.parse(JSON.stringify(x.data));delete c.del;c.id=x.id;if(!c.items)c.items=[];upsert(D.age.citas,c);n++});
+    if(n){put('age');closeModal();render();toast(n+' cita(s) restaurada(s) en la agenda')}};
+  const b=$('#mBody');
+  b.querySelectorAll('[data-rs]').forEach(x=>x.onclick=()=>restore([x.dataset.rs]));
+  const all=b.querySelector('[data-x="all"]');if(all)all.onclick=()=>restore(missing.map(x=>x.id));
 }
 </script>
 <script>
@@ -1359,7 +1533,7 @@ function vAjustes(){
   return `<div class="grid lg:grid-cols-2 gap-4">
   ${card(`<div class="font-semibold mb-3">🏪 Datos del centro</div><div class="space-y-3"><div><label class="${lbl}">Nombre del centro</label><input id="ajN" value="${esc(a.center||'')}" class="${inp}"></div><div><label class="${lbl}">Teléfono</label><input id="ajT" type="tel" value="${esc(a.phone||'')}" class="${inp}"></div><div class="text-sm text-gray-500">Correo de acceso: <b>${esc(a.user||'')}</b></div><button data-a="ajSave" class="${btn}">Guardar</button></div>`)}
   ${card(`<div class="font-semibold mb-1">🕘 Horario base semanal</div><p class="text-sm text-gray-500 mb-3">Para ampliar un día concreto usa <b>Agenda → Horario</b> o los botones «＋30 min».</p><div class="space-y-2">${[1,2,3,4,5,6,0].map(i=>`<div class="flex items-center gap-2"><label class="flex items-center gap-2 w-28 text-sm font-medium"><input type="checkbox" data-wd="${i}" class="w-4 h-4 accent-[#111827]" ${W[i].on?'checked':''}>${DAYN[i]}</label><select data-wa="${i}" class="rounded-lg border border-gray-300 px-2 py-1.5 text-sm bg-white">${TIMES(0,1435).map(m=>`<option value="${m}" ${m===+W[i].a?'selected':''}>${fmt(m)}</option>`).join('')}</select><span class="text-gray-400">–</span><select data-wb="${i}" class="rounded-lg border border-gray-300 px-2 py-1.5 text-sm bg-white">${TIMES(5,1440).map(m=>`<option value="${m}" ${m===+W[i].b?'selected':''}>${fmt(m)}</option>`).join('')}</select></div>`).join('')}</div><button data-a="weekSave" class="${btn} mt-3">Guardar horario</button>`)}
-  ${card(`<div class="font-semibold mb-3">👩‍🎨 Profesionales (columnas de la agenda)</div><div class="space-y-2">${pros().map((p,i)=>`<div class="flex items-center gap-2"><input type="color" data-pc="${p.id}" value="${p.color||'#D4AF37'}" class="w-10 h-10 rounded-lg border"><input data-pn="${p.id}" value="${esc(p.name)}" class="${inp} !py-2 flex-1"><button data-a="proUp" data-id="${p.id}" class="${btnSm}" ${i?'':'disabled'}>↑</button><button data-a="proDel" data-id="${p.id}" class="w-9 h-9 rounded-lg text-red-600 hover:bg-red-50">✕</button></div>`).join('')}</div><div class="flex gap-2 mt-3"><input id="ajPN" class="${inp}" placeholder="Nombre del profesional"><button data-a="proAdd" class="${btn}">Añadir</button></div>`)}
+  ${card(`<div class="font-semibold mb-3">👩‍🎨 Profesionales (columnas de la agenda)</div><div class="space-y-2">${pros().map((p,i)=>`<div class="flex items-center gap-2"><input type="color" data-pc="${p.id}" value="${p.color||'#D4AF37'}" class="w-10 h-10 rounded-lg border"><input data-pn="${p.id}" value="${esc(p.name)}" class="${inp} !py-2 flex-1"><button data-a="proUp" data-id="${p.id}" class="${btnSm}" ${i?'':'disabled'}>↑</button><button data-a="proDel" data-id="${p.id}" class="w-9 h-9 rounded-lg text-red-600 hover:bg-red-50">✕</button></div>`).join('')}</div><div class="flex gap-2 mt-3"><input id="ajPN" class="${inp}" placeholder="Nombre del profesional"><button data-a="proAdd" class="${btn}">Añadir</button></div>${prosOff().length?`<div class="mt-4 pt-3 border-t border-gray-100"><div class="text-sm font-semibold text-gray-600 mb-2">Quitados de la agenda (sus citas siguen en el historial)</div><div class="flex flex-wrap gap-2">${prosOff().map(p=>`<button data-a="proBack" data-id="${p.id}" class="${btnSm}">↺ ${esc(p.name)}</button>`).join('')}</div></div>`:''}`)}
   ${card(`<div class="font-semibold mb-3">🏷 Etiquetas de clientas</div><div class="flex flex-wrap gap-1.5 mb-3">${tagsAll().map(t=>tagChip(t)).join('')||'<span class="text-sm text-gray-400">Sin etiquetas</span>'}</div><button data-a="tagsMgr" class="${btnLt}">Gestionar etiquetas</button>`)}
   ${card(`<div class="font-semibold mb-1">📲 Mensaje de recordatorio (WhatsApp)</div><p class="text-sm text-gray-500 mb-2">Variables: {nombre} {servicio} {dia} {hora} {salon}</p><textarea id="ajWa" rows="4" class="${inp}">${esc(D.cat.cfg.wa||DEF_WA)}</textarea><div class="flex gap-2 mt-2"><button data-a="waSave" class="${btn}">Guardar</button><button data-a="waReset" class="${btnLt}">Restaurar</button></div>`)}
   ${card(`<div class="font-semibold mb-3">🔑 Cambiar contraseña</div><div class="space-y-3"><input id="ajP1" type="password" autocomplete="new-password" class="${inp}" placeholder="Nueva contraseña (mín. 8)"><input id="ajP2" type="password" autocomplete="new-password" class="${inp}" placeholder="Repite la contraseña"><button data-a="pwSave" class="${btn}">Cambiar contraseña</button></div>`)}
@@ -1408,6 +1582,13 @@ const GUIA=[
   ['Configura tu centro en 5 minutos','1) <b>Ajustes → Horario base semanal</b>: marca los días que abres y la hora de apertura y cierre (de 5 en 5 minutos).<br>2) <b>Ajustes → Profesionales</b>: cada profesional es una columna de la agenda; ponle nombre y color.<br>3) <b>Servicios</b>: crea tu catálogo con duración (5, 10, 15… minutos), precio, categoría y color.<br>4) <b>Clientas</b>: créalas al vuelo desde la propia cita o desde la sección Clientas.'],
   ['Dueño y Empleado','Arriba a la derecha cambias entre <b>Dueño</b> (acceso completo) y <b>Empleado</b> (agenda, clientas, servicios, mensajes y cobrar citas; sin Caja, Ajustes ni Suscripción).'],
   ['Varios dispositivos','Entra con el mismo correo en el móvil, la tablet y el ordenador: todo se sincroniza con la nube cada pocos segundos. Si te quedas sin internet sigues trabajando; los cambios se suben solos al volver la conexión. El punto junto a la versión (menú lateral) indica el estado: verde sincronizado, ámbar sin conexión.']]},
+ {i:'🗂️',t:'Calendario e historial de citas',a:[
+  ['Ver el mes completo','En la Agenda pulsa <b>📅 Mes</b>: verás el calendario del mes con el número de citas de cada día, un punto naranja si hay citas por confirmar y ⛔ en los días bloqueados. Pulsa un día para abrirlo en la agenda.'],
+  ['Revisar citas pasadas','Las citas <b>nunca se borran al pasar el día</b>. En <b>Historial de citas</b> puedes ver cualquier periodo (hoy, semana, mes, mes anterior, próximas, últimos 90 días o todo), buscar por clienta, servicio o teléfono y filtrar por estado o profesional. Pulsa una cita para ver su ficha y su cobro.'],
+  ['Exportar las citas','En <b>Historial de citas → Exportar (CSV)</b> descargas las citas filtradas para abrirlas en Excel: fecha, hora, clienta, servicios, profesional, estado, precio y cobro.'],
+  ['Copia en la nube','Cada vez que la agenda se sincroniza, el servidor guarda una <b>copia permanente</b> de cada cita. En <b>Historial → Copia guardada en la nube</b> compruebas que todo está a salvo y, si falta alguna cita en este dispositivo o se borró por error, la <b>restauras</b> con un toque.'],
+  ['Si quitas a un profesional','Sus citas se conservan: las futuras aparecen en la columna <b>«Sin profesional»</b> hasta que las abras y elijas otro profesional. Puedes devolverlo a la agenda en <b>Ajustes → Profesionales → Quitados de la agenda</b>.']
+ ]},
  {i:'📅',t:'Agenda y citas',a:[
   ['Crear una cita pulsando en la agenda','Pulsa un hueco libre en la columna del profesional: la cita se abre ya con ese día, profesional y la hora exacta (precisión de 5 minutos). En ordenador, al pasar el ratón verás una guía dorada con la hora.'],
   ['Leer la agenda','Cada cita ocupa una altura proporcional a su duración real. Verás hora, nombre de la clienta, servicios, etiquetas y si está cobrada. Si la cita es muy corta se muestra abreviada (por ejemplo «Ana P. · Cejas»); pasa el ratón o púlsala para ver todo. Usa <b>A− / A＋</b> para hacer la agenda más compacta o más grande.'],
@@ -1542,7 +1723,10 @@ document.addEventListener('click',e=>{
     proAdd:()=>{const n=clean($('#ajPN').value,40);if(!n)return;upsert(D.cat.pros,{id:uid('p'),name:n,color:PCOL[pros().length%PCOL.length],ord:pros().length});put('cat');render();toast(n+' añadido a la agenda')},
     proUp:()=>{const l=pros(),i=l.findIndex(p=>p.id===id);if(i>0){l.forEach((p,j)=>p.ord=j);l[i].ord=i-1;l[i-1].ord=i;upsert(D.cat.pros,l[i]);upsert(D.cat.pros,l[i-1]);put('cat');render()}},
     proDel:()=>{const p=pro(id),n=citas().filter(c=>c.pro===id&&c.date>=today()&&c.estado!=='cancelada').length;if(pros().length<=1){toast('Debe quedar al menos un profesional');return}
-      confirmBox('Quitar profesional','¿Quitar a <b>'+esc(p.name)+'</b> de la agenda?'+(n?' Tiene <b>'+n+'</b> cita(s) futuras que dejarán de verse hasta que las reasignes.':''),'Quitar',()=>{tomb(D.cat.pros,id);put('cat');render()},true)},
+      confirmBox('Quitar profesional','¿Quitar a <b>'+esc(p.name)+'</b> de la agenda? Todas sus citas se conservan en el historial.'+(n?' Tiene <b>'+n+'</b> cita(s) futuras: aparecerán en la columna «Sin profesional» hasta que las reasignes.':''),'Quitar',()=>{p.off=1;upsert(D.cat.pros,p);put('cat');render();toast(p.name+' quitado de la agenda')},true)},
+    proBack:()=>{const p=pro(id);if(!p)return;delete p.off;p.ord=pros().length;upsert(D.cat.pros,p);put('cat');render();toast(p.name+' vuelve a la agenda')},
+    month:()=>monthModal(state.date.slice(0,7)),
+    hRange:()=>{histRange(val);render()},hDay:()=>{state.date=val;go('agenda')},histCloud:histCloud,histCsv:histCsv,
     waSave:()=>{D.cat.cfg.wa=cleanML($('#ajWa').value,600)||DEF_WA;touch(D.cat.cfg);put('cat');toast('Mensaje guardado')},waReset:()=>{D.cat.cfg.wa=DEF_WA;touch(D.cat.cfg);put('cat');render()},
     pwSave:async()=>{const a=$('#ajP1').value;if(a.length<8){toast('Mínimo 8 caracteres');return}if(a!==$('#ajP2').value){toast('No coinciden');return}if(await changePassword(a)){$('#ajP1').value='';$('#ajP2').value='';toast('Contraseña cambiada')}},
     syncNow:async()=>{toast('Sincronizando…');await syncNow();toast(syncState==='ok'?'✓ Todo sincronizado':'Sin conexión: se reintentará');if(state.view==='ajustes')render()},
