@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="7.1.0">
+<meta name="app-version" content="7.2.0">
 <meta name="theme-color" content="#111827">
 <title>AgendaSavia</title>
 <script>
@@ -15,7 +15,7 @@
    cachés de versiones anteriores; además la app comprueba periódicamente si Netlify sirve una versión
    más nueva y, si es así, se recarga (o lo ofrece si hay trabajo abierto). */
 (function(){
-  var V='7.1.0';window.AS_VERSION=V;
+  var V='7.2.0';window.AS_VERSION=V;
   try{if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}}catch(e){}
   try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}}catch(e){}
   try{var old=localStorage.getItem('as_app_version');if(old!==V){localStorage.setItem('as_app_version',V);window.AS_UPGRADED_FROM=old||''}}catch(e){}
@@ -632,7 +632,8 @@ function agendaRange(d){
   if(!H.on){const w=D.cat.week.d,open=[0,1,2,3,4,5,6].map(i=>w[i]).filter(x=>x&&x.on);if(open.length){a=Math.min.apply(null,open.map(x=>+x.a));b=Math.max.apply(null,open.map(x=>+x.b))}}
   citas().filter(c=>c.date===d&&c.estado!=='cancelada').forEach(c=>{a=Math.min(a,c.start);b=Math.max(b,c.start+c.dur)});
   blocksOn(d).filter(x=>!x.allDay).forEach(x=>{if(x.start<b&&x.end>a){}});
-  return{H,rs:Math.max(0,Math.floor(a/30)*30),re:Math.min(1440,Math.ceil(b/30)*30)};
+  // 1 h visible tras el cierre (zona rayada): pulsando ahí se crea una cita de última hora y el horario se amplía solo
+  return{H,rs:Math.max(0,Math.floor(a/30)*30),re:Math.min(1440,Math.ceil(b/30)*30+(H.on?60:0))};
 }
 function layoutLanes(list){
   const s=list.slice().sort((x,y)=>x.start-y.start||y.dur-x.dur);let cl=[],end=-1;const out=[];
@@ -707,12 +708,8 @@ function vAgenda(){
     ${state.role==='admin'?kpi('Cobrado',eur(cob),'',' text-green-700'):kpi('Por confirmar',act.filter(c=>c.estado==='pendiente').length,'')}
     ${kpi('Horario',`${hTxt}`,H.ext?'<span class="text-[#8a6d12] font-semibold">Ampliado / modificado</span>':'Horario base')}
   </div>
+  ${hoursBar(d,H)}
   <div class="flex flex-wrap items-center gap-2 mb-2 text-sm">
-    <span class="text-gray-500">Horas extra:</span>
-    <button data-a="ext" data-k="a" data-v="-30" class="${btnSm}">＋30 min antes</button>
-    <button data-a="ext" data-k="b" data-v="30" class="${btnSm}">＋30 min después</button>
-    <button data-a="ext" data-k="b" data-v="60" class="${btnSm}">＋1 h después</button>
-    ${H.ext?`<button data-a="extReset" class="${btnSm} !text-gray-500">↺ Volver al horario base</button>`:''}
     <span class="ml-auto flex items-center gap-1"><span class="text-gray-500 hidden sm:inline">Zoom</span><button data-a="zoom" data-v="-1" class="${btnSm}" aria-label="Reducir">A−</button><button data-a="zoom" data-v="1" class="${btnSm}" aria-label="Ampliar">A＋</button></span>
   </div>
   ${bl.length?`<div class="flex flex-wrap gap-2 mb-2">${bl.map(b=>`<button data-a="editBlock" data-id="${b.id}" class="chip !text-xs !py-1 bg-gray-200 text-gray-800">⛔ ${esc(b.reason)} · ${b.allDay?'día completo':fmt(b.start)+'–'+fmt(b.end)}${b.pro?' · '+esc((pro(b.pro)||{}).name||''):' · todo el equipo'} ✎</button>`).join('')}</div>`:''}
@@ -962,25 +959,119 @@ function openBlock(id,pre){
 }
 
 /* ---------- Horario del día (ampliar/modificar puntualmente) ---------- */
-function openDayHours(){
-  const d=state.date,H=dayHours(d);
-  modal('Horario del '+fdate(d,{weekday:'long',day:'numeric',month:'short'}),`
-  <div class="space-y-4">
-    <p class="text-sm text-gray-600">Cambia el horario solo para este día (por ejemplo, para atender a más clientas). El horario base de cada semana se configura en <b>Ajustes → Horario</b>.</p>
-    <label class="flex items-center gap-3 rounded-xl border border-gray-200 p-3"><input id="dhOn" type="checkbox" class="w-5 h-5 accent-[#111827]" ${H.on?'checked':''}><b>Abierto este día</b></label>
-    <div class="grid grid-cols-2 gap-3"><div><label class="${lbl}">Apertura</label>${timeSel('a',H.on?H.a:600,0,1435,'dhA')}</div><div><label class="${lbl}">Cierre</label>${timeSel('b',H.on?H.b:1140,5,1440,'dhB')}</div></div>
-    <div class="flex flex-wrap gap-1.5"><button type="button" data-q="a" data-v="-60" class="${btnSm}">Abrir 1 h antes</button><button type="button" data-q="a" data-v="-30" class="${btnSm}">30 min antes</button><button type="button" data-q="b" data-v="30" class="${btnSm}">Cerrar 30 min después</button><button type="button" data-q="b" data-v="60" class="${btnSm}">1 h después</button><button type="button" data-q="b" data-v="120" class="${btnSm}">2 h después</button></div>
-    <p class="text-xs text-gray-500">Horario base de este día de la semana: ${H.base&&H.base.on?fmt(H.base.a)+'–'+fmt(H.base.b):'cerrado'}.</p>
-    <div class="flex gap-2"><button id="dhSave" class="${btn} flex-1 !py-3">Guardar horario del día</button>${H.ext?`<button id="dhReset" class="${btnLt}">↺ Horario base</button>`:''}</div>
-  </div>`);
-  $$('#mBody [data-q]').forEach(b=>b.onclick=()=>{const s=b.dataset.q==='a'?$('#dhA'):$('#dhB');s.value=Math.max(0,Math.min(1440,+s.value+(+b.dataset.v)));$('#dhOn').checked=true});
-  $('#dhSave').onclick=()=>{const a=+$('#dhA').value,b=+$('#dhB').value;if(b<=a){toast('El cierre debe ser posterior a la apertura');return}setDayHours(d,$('#dhOn').checked,a,b);closeModal();render();toast('Horario del día guardado')};
-  const r=$('#dhReset');if(r)r.onclick=()=>{resetDayHours(d);closeModal();render();toast('Horario base restaurado')};
+/* ---------- Horario del día: añadir o quitar horas cuando se quiera ---------- */
+// Horario efectivo del día (si está cerrado, parte del horario base o de 10:00–19:00)
+function curHours(d){const H=dayHours(d);return{H,a:(H.on||H.ext)?H.a:(H.base&&H.base.on?+H.base.a:600),b:(H.on||H.ext)?H.b:(H.base&&H.base.on?+H.base.b:1140)}}
+// Abre un día cerrado con su último horario, ampliado para incluir las citas que ya tenga
+function openDayNow(d){let {a,b}=curHours(d);citas().filter(c=>c.date===d&&c.estado!=='cancelada').forEach(c=>{a=Math.min(a,Math.floor(c.start/5)*5);b=Math.max(b,Math.ceil((c.start+c.dur)/5)*5)});applyHours(d,a,b,'Día abierto · '+fmt(Math.max(0,a))+'–'+fmt(Math.min(1440,b)))}
+// Citas que quedarían fuera de un horario a–b
+const outOf=(d,a,b)=>citas().filter(c=>c.date===d&&c.estado!=='cancelada'&&(c.start<a||c.start+c.dur>b)).sort((x,y)=>x.start-y.start);
+// Aplica el horario a–b a un día. Si alguna cita queda fuera, avisa antes (las citas nunca se borran).
+function applyHours(d,a,b,msg){
+  a=Math.max(0,Math.min(1435,Math.round(a/5)*5));b=Math.max(5,Math.min(1440,Math.round(b/5)*5));
+  if(b-a<15){toast('El horario debe durar al menos 15 minutos');return}
+  const go=()=>{setDayHours(d,1,a,b);render();toast(msg||('Horario de este día: '+fmt(a)+'–'+fmt(b)))};
+  // Solo avisa si el cambio deja fuera citas que ahora sí caben (añadir horas nunca molesta)
+  const cur=curHours(d),was=dayHours(d).on?new Set(outOf(d,cur.a,cur.b).map(c=>c.id)):new Set(),out=outOf(d,a,b).filter(c=>!was.has(c.id));
+  if(out.length)confirmBox('Hay citas fuera del nuevo horario',`Con el horario <b>${fmt(a)}–${fmt(b)}</b> quedarían fuera ${out.length} cita(s): ${out.slice(0,4).map(c=>'<b>'+fmt(c.start)+'</b> '+esc(citaName(c))).join(', ')}${out.length>4?'…':''}.<br><br>Las citas no se borran: seguirán en la agenda (en la zona rayada) y podrás moverlas. ¿Cambiar el horario igualmente?`,'Cambiar horario',go);
+  else go();
+}
+function hoursBar(d,H){
+  const {a,b}=curHours(d),st=state.hstep||30,stp=durTxt(st);
+  const chip=(v,t)=>`<button data-a="hstep" data-v="${v}" class="chip !text-xs !py-1 !px-2 ${st===v?'bg-[#111827] text-white':'bg-white border border-gray-300 text-gray-700'}">${t}</button>`;
+  const stepper=(k,label,val,minus,plus)=>`<div class="flex items-center gap-1 rounded-xl border border-gray-200 bg-white px-1.5 py-1"><span class="text-xs text-gray-500 px-1">${label}</span>
+    <button data-a="ext" data-k="${k}" data-v="${-st}" class="${btnSm} !px-2" title="${minus}">−</button><b class="w-12 text-center text-[15px]">${fmt(val)}</b><button data-a="ext" data-k="${k}" data-v="${st}" class="${btnSm} !px-2" title="${plus}">＋</button></div>`;
+  return `<div class="rounded-2xl border ${H.ext?'border-[#D4AF37] bg-amber-50/50':'border-gray-200 bg-gray-50'} p-2 sm:p-2.5 mb-2">
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="font-semibold text-gray-700">🕘 Horario de este día</span>
+      ${H.on?`${stepper('a','Abre',a,'Abrir '+stp+' antes (añadir)','Abrir '+stp+' más tarde (quitar)')}${stepper('b','Cierra',b,'Cerrar '+stp+' antes (quitar)','Cerrar '+stp+' más tarde (añadir)')}`
+        :`<span class="chip bg-gray-200 text-gray-700">Cerrado</span><button data-a="openDay" class="${btnSm}">Abrir este día</button>`}
+      <span class="flex items-center gap-1"><span class="text-xs text-gray-500">de</span>${chip(5,'5 min')}${chip(15,'15 min')}${chip(30,'30 min')}${chip(60,'1 h')}</span>
+      <button data-a="addHours" class="${btnSm} !border-[#D4AF37] !text-[#8a6d12] font-bold">＋ Añadir o quitar horas</button>
+      ${H.ext?`<button data-a="extReset" class="${btnSm} !text-gray-500">↺ Horario base</button>`:''}
+    </div>
+    ${H.on?`<div class="text-xs text-gray-500 mt-1">Con − y ＋ ajustas apertura y cierre de ${stp} en ${stp}. ¿Una clienta de última hora? Pulsa en la zona rayada tras el cierre y el horario se amplía solo.</div>`:''}
+  </div>`;
 }
 function quickExt(k,v){
-  const d=state.date,H=dayHours(d);let a=H.on?H.a:(H.base&&H.base.on?H.base.a:600),b=H.on?H.b:(H.base&&H.base.on?H.base.b:1140);
+  const d=state.date,{H,a:a0,b:b0}=curHours(d);let a=a0,b=b0;
   if(k==='a')a=Math.max(0,a+v);else b=Math.min(1440,b+v);
-  setDayHours(d,1,a,b);render();toast('Horario de este día: '+fmt(a)+'–'+fmt(b));
+  if(b-a<15){toast('No se puede reducir más el horario de este día');return}
+  const t=(k==='a'?(v<0?'Abre '+durTxt(-v)+' antes':'Abre '+durTxt(v)+' más tarde'):(v>0?'Cierra '+durTxt(v)+' más tarde':'Cierra '+durTxt(-v)+' antes'))+' · '+fmt(a)+'–'+fmt(b);
+  applyHours(d,a,b,t);
+}
+// Ventana para añadir o quitar las horas que se quieran (antes de abrir o después de cerrar)
+function openAddHours(){
+  const d=state.date,{a,b}=curHours(d);
+  modal('Añadir o quitar horas · '+fdate(d,{weekday:'long',day:'numeric',month:'short'}),`
+  <div class="space-y-4">
+    <div class="rounded-xl bg-gray-50 border border-gray-200 p-3 text-sm">Horario actual: <b>${fmt(a)}–${fmt(b)}</b>${dayHours(d).on?'':' (día cerrado)'}</div>
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" data-m="add" class="ahM rounded-xl border-2 p-3 font-bold">＋ Añadir horas</button>
+      <button type="button" data-m="del" class="ahM rounded-xl border-2 p-3 font-bold">− Quitar horas</button>
+    </div>
+    <div><label class="${lbl}">¿Cuánto tiempo?</label>
+      <div class="flex gap-2"><select id="ahH" class="${inp}">${[0,1,2,3,4,5,6,8,10,12].map(h=>`<option value="${h}" ${h===1?'selected':''}>${h} h</option>`).join('')}</select>
+      <select id="ahM" class="${inp}">${[0,5,10,15,20,30,45].map(m=>`<option value="${m}">${m} min</option>`).join('')}</select></div>
+      <div class="flex flex-wrap gap-1.5 mt-2">${[[15,'15 min'],[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h']].map(([m,t])=>`<button type="button" data-qm="${m}" class="${btnSm}">${t}</button>`).join('')}</div></div>
+    <div><label class="${lbl}">¿Dónde?</label>
+      <div class="grid grid-cols-2 gap-2">
+        <label class="flex items-center gap-2 rounded-xl border border-gray-200 p-3"><input type="radio" name="ahW" value="b" checked class="w-4 h-4 accent-[#111827]"><span id="ahWb">Después del cierre</span></label>
+        <label class="flex items-center gap-2 rounded-xl border border-gray-200 p-3"><input type="radio" name="ahW" value="a" class="w-4 h-4 accent-[#111827]"><span id="ahWa">Antes de la apertura</span></label>
+      </div></div>
+    <div id="ahPrev" class="rounded-xl p-3 text-sm"></div>
+    <button id="ahOk" class="${btn} w-full !py-3.5 !text-base">Aplicar</button>
+    <p class="text-xs text-gray-500">Solo cambia este día. Para cambiar varios días o el horario de cada semana usa <b>Horario</b> (arriba) o <b>Ajustes → Horario base</b>.</p>
+  </div>`);
+  let mode='add';
+  const calc=()=>{const m=(+$('#ahH').value)*60+(+$('#ahM').value),w=($('#mBody input[name=ahW]:checked')||{}).value||'b',s=mode==='add'?1:-1;
+    let na=a,nb=b;if(w==='a')na=a-s*m;else nb=b+s*m;return{m,na:Math.max(0,na),nb:Math.min(1440,nb)}};
+  const upd=()=>{
+    $$('#mBody .ahM').forEach(x=>x.className='ahM rounded-xl border-2 p-3 font-bold '+(x.dataset.m===mode?(mode==='add'?'border-green-600 bg-green-50 text-green-800':'border-red-500 bg-red-50 text-red-700'):'border-gray-200 text-gray-600'));
+    $('#ahWb').textContent=mode==='add'?'Después del cierre':'Cerrar antes';$('#ahWa').textContent=mode==='add'?'Antes de la apertura':'Abrir más tarde';
+    const r=calc(),bad=r.nb-r.na<15,out=bad?[]:outOf(d,r.na,r.nb);
+    $('#ahPrev').className='rounded-xl p-3 text-sm '+(bad?'bg-red-50 text-red-800 border border-red-200':out.length?'bg-amber-50 text-amber-900 border border-amber-200':'bg-green-50 text-green-900 border border-green-200');
+    $('#ahPrev').innerHTML=!r.m?'Elige cuánto tiempo.':bad?'El horario quedaría demasiado corto.':`Nuevo horario: <b>${fmt(r.na)}–${fmt(r.nb)}</b>${out.length?`<br>⚠ ${out.length} cita(s) quedarían fuera (no se borran).`:''}`;
+    $('#ahOk').disabled=!r.m||bad;
+  };
+  $$('#mBody .ahM').forEach(x=>x.onclick=()=>{mode=x.dataset.m;upd()});
+  $$('#mBody [data-qm]').forEach(x=>x.onclick=()=>{const m=+x.dataset.qm;$('#ahH').value=String(Math.floor(m/60));$('#ahM').value=String(m%60);upd()});
+  ['#ahH','#ahM'].forEach(s=>$(s).onchange=upd);$$('#mBody input[name=ahW]').forEach(x=>x.onchange=upd);
+  $('#ahOk').onclick=()=>{const r=calc();closeModal();applyHours(d,r.na,r.nb,(mode==='add'?'Horas añadidas':'Horas quitadas')+' · '+fmt(r.na)+'–'+fmt(r.nb))};
+  upd();
+}
+// Horario de un día (o de varios días seguidos)
+function openDayHours(){
+  const d=state.date,H=dayHours(d),{a,b}=curHours(d);
+  modal('Horario del '+fdate(d,{weekday:'long',day:'numeric',month:'short'}),`
+  <div class="space-y-4">
+    <p class="text-sm text-gray-600">Cambia el horario cuando lo necesites: abre antes, cierra más tarde o acorta el día. El horario base de cada semana se configura en <b>Ajustes → Horario</b>.</p>
+    <label class="flex items-center gap-3 rounded-xl border border-gray-200 p-3"><input id="dhOn" type="checkbox" class="w-5 h-5 accent-[#111827]" ${H.on?'checked':''}><b>Abierto este día</b></label>
+    <div class="grid grid-cols-2 gap-3"><div><label class="${lbl}">Apertura</label>${timeSel('a',a,0,1435,'dhA')}</div><div><label class="${lbl}">Cierre</label>${timeSel('b',b,5,1440,'dhB')}</div></div>
+    <div class="grid grid-cols-2 gap-3 text-sm">
+      <div><div class="text-xs font-semibold text-green-700 mb-1">＋ Añadir</div><div class="flex flex-wrap gap-1.5">
+        <button type="button" data-q="a" data-v="-60" class="${btnSm}">Abrir 1 h antes</button><button type="button" data-q="a" data-v="-30" class="${btnSm}">30 min antes</button>
+        <button type="button" data-q="b" data-v="30" class="${btnSm}">Cerrar 30 min después</button><button type="button" data-q="b" data-v="60" class="${btnSm}">1 h después</button><button type="button" data-q="b" data-v="120" class="${btnSm}">2 h después</button></div></div>
+      <div><div class="text-xs font-semibold text-red-700 mb-1">− Quitar</div><div class="flex flex-wrap gap-1.5">
+        <button type="button" data-q="a" data-v="30" class="${btnSm}">Abrir 30 min más tarde</button><button type="button" data-q="a" data-v="60" class="${btnSm}">1 h más tarde</button>
+        <button type="button" data-q="b" data-v="-30" class="${btnSm}">Cerrar 30 min antes</button><button type="button" data-q="b" data-v="-60" class="${btnSm}">1 h antes</button></div></div>
+    </div>
+    <div><label class="${lbl}">Aplicar también a los días siguientes, hasta (opcional)</label><input id="dhTo" type="date" min="${d}" class="${inp}"><p class="text-xs text-gray-500 mt-1">Útil para semanas especiales (Navidad, rebajas, bodas…).</p></div>
+    <div id="dhW"></div>
+    <p class="text-xs text-gray-500">Horario base de este día de la semana: ${H.base&&H.base.on?fmt(H.base.a)+'–'+fmt(H.base.b):'cerrado'}.</p>
+    <div class="flex gap-2"><button id="dhSave" class="${btn} flex-1 !py-3">Guardar horario</button>${H.ext?`<button id="dhReset" class="${btnLt}">↺ Horario base</button>`:''}</div>
+  </div>`);
+  const days=()=>{const to=$('#dhTo').value,l=[d];if(to&&to>d){let x=d;while(x<to&&l.length<92){x=addDays(x,1);l.push(x)}}return l};
+  const warn=()=>{const on=$('#dhOn').checked,na=+$('#dhA').value,nb=+$('#dhB').value;
+    const out=days().reduce((n,x)=>n+(on?outOf(x,na,nb):citas().filter(c=>c.date===x&&c.estado!=='cancelada')).length,0);
+    $('#dhW').innerHTML=out?`<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">⚠ ${out} cita(s) quedarían fuera del horario${days().length>1?' en esos días':''}. No se borran: seguirán en la agenda para que las muevas.</div>`:''};
+  $$('#mBody [data-q]').forEach(x=>x.onclick=()=>{const s=x.dataset.q==='a'?$('#dhA'):$('#dhB');const v=Math.max(x.dataset.q==='a'?0:5,Math.min(x.dataset.q==='a'?1435:1440,+s.value+(+x.dataset.v)));s.value=String(v);$('#dhOn').checked=true;warn()});
+  ['#dhA','#dhB','#dhTo'].forEach(s=>$(s).onchange=warn);$('#dhOn').onchange=warn;
+  $('#dhSave').onclick=()=>{const na=+$('#dhA').value,nb=+$('#dhB').value,on=$('#dhOn').checked;if(on&&nb-na<15){toast('El cierre debe ser al menos 15 min posterior a la apertura');return}
+    const l=days();l.forEach(x=>upsert(D.cat.hext,{id:'h'+x,date:x,on:on?1:0,a:na,b:nb}));put('cat');closeModal();render();
+    toast(l.length>1?'Horario guardado para '+l.length+' días':'Horario del día guardado')};
+  const r=$('#dhReset');if(r)r.onclick=()=>{resetDayHours(d);closeModal();render();toast('Horario base restaurado')};
+  warn();
 }
 
 /* ---------- WhatsApp (wa.me) ---------- */
@@ -1595,10 +1686,13 @@ const GUIA=[
   ['Ficha de la cita','Al pulsar una cita se abre su ficha completa: datos y etiquetas de la clienta, alergias y contraindicaciones en rojo, servicios con minutos y precio, estado de pago y botones para <b>COBRAR</b>, editar, WhatsApp, ver la ficha de la clienta o eliminar.'],
   ['Estados de la cita','Confirmada, Por confirmar, Completada, No vino y Cancelada. Las canceladas desaparecen de la cuadrícula y quedan en «Citas canceladas» al final del día. Al cobrar del todo una cita pasa a Completada.'],
   ['Sin solapamientos','La app no deja guardar dos citas del mismo profesional a la vez ni sobre un bloqueo. Si ocurre, te propone <b>«Mover a las hh:mm»</b> (el siguiente hueco libre) o <b>«Pasar a…»</b> otro profesional libre.']]},
- {i:'🕘',t:'Horario y horas extra',a:[
-  ['Ampliar el horario de un día','En la agenda pulsa <b>＋30 min antes</b>, <b>＋30 min después</b> o <b>＋1 h después</b>: solo cambia ese día. Para un ajuste exacto pulsa <b>🕘 Horario</b> y elige apertura y cierre de 5 en 5 minutos (también puedes abrir un día que normalmente cierras).'],
-  ['Citas fuera de horario','Puedes pulsar en la zona rayada (fuera de horario) o elegir cualquier hora en el formulario: al guardar, el horario de ese día se amplía automáticamente para incluir la cita.'],
-  ['Volver al horario base','Si un día tiene horario modificado aparece «Ampliado / modificado» y el botón <b>↺ Volver al horario base</b>. El horario base se cambia en Ajustes.']]},
+ {i:'🕘',t:'Horario: añadir o quitar horas',a:[
+  ['Añadir o quitar horas cuando quieras','Encima de la agenda tienes <b>🕘 Horario de este día</b>: con <b>−</b> y <b>＋</b> junto a <b>Abre</b> y <b>Cierra</b> abres antes o más tarde y cierras antes o más tarde. Elige de cuánto en cuánto (5 min, 15 min, 30 min o 1 h). Solo cambia ese día y lo puede hacer cualquier persona del centro, también con el perfil Empleado.'],
+  ['Añadir las horas que necesites','Pulsa <b>＋ Añadir o quitar horas</b>, elige cuánto tiempo (por ejemplo 2 h 30 min) y si es <b>después del cierre</b> o <b>antes de la apertura</b>. Verás el horario resultante antes de aplicarlo. Con <b>− Quitar horas</b> acortas el día.'],
+  ['Clienta de última hora','Tras el cierre la agenda muestra 1 hora extra rayada: pulsa ahí, crea la cita y el horario de ese día se amplía solo. También puedes elegir cualquier hora en el formulario de la cita.'],
+  ['Si quitas horas y hay citas','Si al acortar el horario alguna cita queda fuera, la app te avisa antes. Las citas <b>nunca se borran</b>: siguen en la agenda (en la zona rayada) para que las muevas.'],
+  ['Varios días o días cerrados','Pulsa <b>🕘 Horario</b> para elegir apertura y cierre exactos, abrir un día que normalmente cierras o cerrarlo, y usa <b>Aplicar también hasta</b> para dar el mismo horario a varios días seguidos (Navidad, rebajas…).'],
+  ['Volver al horario base','Un día con horario cambiado se marca en dorado y muestra <b>↺ Horario base</b> para deshacerlo. El horario base de cada semana se cambia en Ajustes.']]},
  {i:'⏱',t:'Duraciones de 5 en 5 minutos',a:[
   ['En el catálogo','Cada servicio tiene una duración por defecto que eliges de 5 en 5 minutos (5, 10, 15… hasta 8 horas).'],
   ['En una cita concreta','En el formulario de la cita cada servicio tiene sus botones <b>−5 / +5</b> y un selector de minutos, y un campo de precio. Lo que cambies afecta <b>solo a esa cita</b>; el catálogo no se modifica (verás la nota «Ajustado solo en esta cita»).'],
@@ -1726,7 +1820,7 @@ document.addEventListener('click',e=>{
       confirmBox('Quitar profesional','¿Quitar a <b>'+esc(p.name)+'</b> de la agenda? Todas sus citas se conservan en el historial.'+(n?' Tiene <b>'+n+'</b> cita(s) futuras: aparecerán en la columna «Sin profesional» hasta que las reasignes.':''),'Quitar',()=>{p.off=1;upsert(D.cat.pros,p);put('cat');render();toast(p.name+' quitado de la agenda')},true)},
     proBack:()=>{const p=pro(id);if(!p)return;delete p.off;p.ord=pros().length;upsert(D.cat.pros,p);put('cat');render();toast(p.name+' vuelve a la agenda')},
     month:()=>monthModal(state.date.slice(0,7)),
-    hRange:()=>{histRange(val);render()},hDay:()=>{state.date=val;go('agenda')},histCloud:histCloud,histCsv:histCsv,
+    hRange:()=>{histRange(val);render()},hstep:()=>{state.hstep=+val;render()},addHours:openAddHours,openDay:()=>openDayNow(state.date),hDay:()=>{state.date=val;go('agenda')},histCloud:histCloud,histCsv:histCsv,
     waSave:()=>{D.cat.cfg.wa=cleanML($('#ajWa').value,600)||DEF_WA;touch(D.cat.cfg);put('cat');toast('Mensaje guardado')},waReset:()=>{D.cat.cfg.wa=DEF_WA;touch(D.cat.cfg);put('cat');render()},
     pwSave:async()=>{const a=$('#ajP1').value;if(a.length<8){toast('Mínimo 8 caracteres');return}if(a!==$('#ajP2').value){toast('No coinciden');return}if(await changePassword(a)){$('#ajP1').value='';$('#ajP2').value='';toast('Contraseña cambiada')}},
     syncNow:async()=>{toast('Sincronizando…');await syncNow();toast(syncState==='ok'?'✓ Todo sincronizado':'Sin conexión: se reintentará');if(state.view==='ajustes')render()},
