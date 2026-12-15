@@ -1,0 +1,86 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    .tag .let { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1; color: #E9EEF4; }
+    .tag .ring { width: 26px; height: 26px; border: 3px solid #20C8E8; border-radius: 50%; box-sizing: border-box; }
+    .cap { position: absolute; left: 70px; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .14em; color: #E9EEF4; opacity: 0; }
+    .cap b { color: #20C8E8; font-weight: 700; }
+    #halfTop { top: 262px; } #halfBot { top: 862px; }
+    #sep { position: absolute; left: 70px; width: 800px; top: 870px; height: 2px; background: rgba(32,200,232,.35); }
+    #paperUI { position: absolute; inset: 0; opacity: 0; }
+    .bar { position: absolute; width: 300px; opacity: 0; font-family: "Space Grotesk", sans-serif; }
+    .bar span { display: block; font-weight: 500; font-size: 28px; letter-spacing: .14em; color: #E9EEF4; opacity: .85; margin-bottom: 12px; }
+    .bar .track { position: relative; height: 22px; width: 300px; border: 2px solid rgba(233,238,244,.35); box-sizing: border-box; }
+    .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #20C8E8; }
+    #barW { left: 70px; top: 1000px; } #barB { left: 572px; top: 1000px; }
+    .hoja { position: absolute; top: 1100px; width: 320px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .12em; color: #E9EEF4; opacity: .9; }
+    #verla { position: absolute; inset: 0; opacity: 0; }
+    .ves { position: absolute; top: 330px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .1em; color: #E7A94B; }
+    #dress { position: absolute; inset: 0; opacity: 0; }
+    #svgVestido { position: absolute; left: 120px; top: 360px; width: 700px; height: 900px; transform-origin: 350px 450px; }
+    #y2015 { position: absolute; left: 0; width: 940px; top: 262px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 104px; color: #E7A94B; opacity: 0; }
+    .lado { position: absolute; top: 1218px; width: 420px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; color: #E9EEF4; opacity: .85; }
+    #cuantas { position: absolute; left: 70px; top: 262px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 84px; color: #E7A94B; opacity: 0; }
+    #dip { position: absolute; inset: 0; background: #0B1220; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="mundo2" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="secA" class="tag"><span class="let">A</span><span class="ring"></span></div>
+    <div id="secB" class="tag"><span class="ring"></span><span class="let">B</span></div>
+    <div id="halfTop" class="cap">LA LUZ QUE <b>LLEGA</b></div>
+    <div id="halfBot" class="cap">LO QUE VE <b>TU CEREBRO</b><b style="opacity:0"> · SIN SOMBRA</b></div>
+    <div id="paperUI">
+      <div id="verla"><div class="ves" style="left:120px">LA VES BLANCA</div><div class="ves" style="left:600px">LA VES NEGRA</div></div>
+      <div id="barW" class="bar"><span>LUZ REFLEJADA</span><div class="track"><i></i></div></div>
+      <div id="barB" class="bar"><span>LUZ REFLEJADA</span><div class="track"><i></i></div></div>
+      <div class="hoja" style="left:70px">HOJA BLANCA<br>EN SOMBRA</div>
+      <div class="hoja" style="left:572px">HOJA NEGRA<br>AL SOL</div>
+    </div>
+    <div id="dress">
+      <div id="y2015">2015</div>
+      <svg id="svgVestido" viewBox="0 0 700 900" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="silueta" d="M300,110 L290,205 C250,228 236,300 250,378 L268,430 C218,560 168,700 112,846 L588,846 C532,700 482,560 432,430 L450,378 C464,300 450,228 410,205 L400,110 L386,110 L382,196 C370,214 330,214 318,196 L314,110 Z"/>
+          <clipPath id="cpVestido"><use href="#silueta"/></clipPath>
+          <clipPath id="cpIzq"><rect x="0" y="0" width="350" height="900"/></clipPath>
+          <clipPath id="cpDer"><rect x="350" y="0" width="350" height="900"/></clipPath>
+        </defs>
+        <g id="mitadIzq"><g clip-path="url(#cpIzq)"><g clip-path="url(#cpVestido)">
+          <rect class="relleno" x="0" y="0" width="700" height="900" fill="#152B42"/>
+          <rect class="relleno" x="0" y="0" width="700" height="900" fill="#20C8E8" fill-opacity=".55"/>
+          <g class="relleno" fill="#0B1220"><rect x="0" y="196" width="700" height="34"/><rect x="0" y="404" width="700" height="40"/><rect x="0" y="600" width="700" height="34"/><rect x="0" y="790" width="700" height="56"/></g>
+        </g><g clip-path="url(#cpIzq)"><path class="trazo" d="M300,110 L290,205 C250,228 236,300 250,378 L268,430 C218,560 168,700 112,846 L588,846 C532,700 482,560 432,430 L450,378 C464,300 450,228 410,205 L400,110 L386,110 L382,196 C370,214 330,214 318,196 L314,110 Z" fill="none" stroke="#E9EEF4" stroke-width="3" stroke-dasharray="2400 2400" stroke-dashoffset="2400"/></g></g></g>
+        <g id="mitadDer"><g clip-path="url(#cpDer)"><g clip-path="url(#cpVestido)">
+          <rect class="relleno" x="0" y="0" width="700" height="900" fill="#E9EEF4"/>
+          <g class="relleno" fill="#E7A94B"><rect x="0" y="196" width="700" height="34"/><rect x="0" y="404" width="700" height="40"/><rect x="0" y="600" width="700" height="34"/><rect x="0" y="790" width="700" height="56"/></g>
+        </g><g clip-path="url(#cpDer)"><path class="trazo" d="M300,110 L290,205 C250,228 236,300 250,378 L268,430 C218,560 168,700 112,846 L588,846 C532,700 482,560 432,430 L450,378 C464,300 450,228 410,205 L400,110 L386,110 L382,196 C370,214 330,214 318,196 L314,110 Z" fill="none" stroke="#E9EEF4" stroke-width="3" stroke-dasharray="2400 2400" stroke-dashoffset="2400"/></g></g></g>
+        <line id="corte" x1="350" y1="60" x2="350" y2="880" stroke="#20C8E8" stroke-width="3" style="opacity:0"/>
+      </svg>
+      <div class="lado" style="left:30px">AZUL Y NEGRO</div>
+      <div class="lado" style="left:490px">BLANCO Y DORADO</div>
+    </div>
+    <div id="cuantas">¿Cuántas?</div>
+    <div id="dip"></div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.mundo2 = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/mundo2.js", document.baseURI).href);
+        await mod.build(q("gl"), { secA: q("secA"), secB: q("secB"), halfTop: q("halfTop"), halfBot: q("halfBot"), paperUI: q("paperUI"), dress: q("dress"), cuantas: q("cuantas"), dip: q("dip") });
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mundo2"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

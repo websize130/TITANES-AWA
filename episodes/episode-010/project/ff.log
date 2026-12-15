@@ -1,0 +1,4 @@
+installed Claude Code: /root/.claude/skills/ffmpeg-skill
+  found ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+
+Done. Ask your agent things like "make this video 60 seconds and add captions".

@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "w0",
+  "text": "El",
+  "start": 0.705,
+  "end": 0.84,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w1",
+  "text": "Mediterráneo",
+  "start": 0.84,
+  "end": 1.645,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w2",
+  "text": "estuvo",
+  "start": 1.645,
+  "end": 2.048,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w3",
+  "text": "casi",
+  "start": 2.048,
+  "end": 2.316,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w4",
+  "text": "seco.",
+  "start": 2.316,
+  "end": 2.584,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w5",
+  "text": "Y",
+  "start": 3.133,
+  "end": 3.281,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w6",
+  "text": "se",
+  "start": 3.281,
+  "end": 3.429,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w7",
+  "text": "volvió",
+  "start": 3.429,
+  "end": 3.726,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w8",
+  "text": "a",
+  "start": 3.726,
+  "end": 3.875,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w9",
+  "text": "llenar",
+  "start": 3.875,
+  "end": 4.171,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w10",
+  "text": "en",
+  "start": 4.171,
+  "end": 4.32,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w11",
+  "text": "menos",
+  "start": 4.32,
+  "end": 4.617,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w12",
+  "text": "de",
+  "start": 4.617,
+  "end": 4.765,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w13",
+  "text": "2",
+  "start": 4.765,
+  "end": 4.913,
+  "num": true,
+  "sent": 1
+ },
+ {
+  "id": "w14",
+  "text": "años.",
+  "start": 4.913,
+  "end": 5.21,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w15",
+  "text": "Este",
+  "start": 5.601,
+  "end": 5.892,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w16",
+  "text": "mar",
+  "start": 5.892,
+  "end": 6.037,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w17",
+  "text": "pierde",
+  "start": 6.037,
+  "end": 6.328,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w18",
+  "text": "más",
+  "start": 6.328,
+  "end": 6.473,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w19",
+  "text": "agua",
+  "start": 6.473,
+  "end": 6.764,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w20",
+  "text": "por",
+  "start": 6.764,
+  "end": 6.909,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w21",
+  "text": "evaporación",
+  "start": 6.909,
+  "end": 7.636,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w22",
+  "text": "de",
+  "start": 7.636,
+  "end": 7.781,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w23",
+  "text": "la",
+  "start": 7.781,
+  "end": 7.926,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w24",
+  "text": "que",
+  "start": 7.926,
+  "end": 8.072,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w25",
+  "text": "le",
+  "start": 8.072,
+  "end": 8.217,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w26",
+  "text": "llega.",
+  "start": 8.217,
+  "end": 8.508,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w27",
+  "text": "Si",
+  "start": 9.07,
+  "end": 9.222,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w28",
+  "text": "hoy",
+  "start": 9.222,
+  "end": 9.373,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w29",
+  "text": "se",
+  "start": 9.373,
+  "end": 9.525,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w30",
+  "text": "cerrara",
+  "start": 9.525,
+  "end": 9.979,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w31",
+  "text": "Gibraltar,",
+  "start": 9.979,
+  "end": 10.433,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w32",
+  "text": "se",
+  "start": 10.824,
+  "end": 10.968,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w33",
+  "text": "secaría",
+  "start": 10.968,
+  "end": 11.545,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w34",
+  "text": "en",
+  "start": 11.545,
+  "end": 11.689,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w35",
+  "text": "poco",
+  "start": 11.689,
+  "end": 11.977,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w36",
+  "text": "más",
+  "start": 11.977,
+  "end": 12.121,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w37",
+  "text": "de",
+  "start": 12.121,
+  "end": 12.266,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w38",
+  "text": "1.000",
+  "start": 12.266,
+  "end": 12.41,
+  "num": true,
+  "sent": 3
+ },
+ {
+  "id": "w39",
+  "text": "años.",
+  "start": 12.41,
+  "end": 12.698,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w40",
+  "text": "Y",
+  "start": 13.109,
+  "end": 13.247,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w41",
+  "text": "hace",
+  "start": 13.247,
+  "end": 13.525,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w42",
+  "text": "unos",
+  "start": 13.525,
+  "end": 13.802,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w43",
+  "text": "5,5",
+  "start": 13.802,
+  "end": 14.08,
+  "num": true,
+  "sent": 4
+ },
+ {
+  "id": "w44",
+  "text": "millones",
+  "start": 14.08,
+  "end": 14.913,
+  "num": true,
+  "sent": 4
+ },
+ {
+  "id": "w45",
+  "text": "de",
+  "start": 14.913,
+  "end": 15.051,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w46",
+  "text": "años…",
+  "start": 15.051,
+  "end": 15.329,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w47",
+  "text": "pasó.",
+  "start": 15.762,
+  "end": 16.099,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w48",
+  "text": "El",
+  "start": 16.681,
+  "end": 16.822,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w49",
+  "text": "Mediterráneo",
+  "start": 16.822,
+  "end": 17.67,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w50",
+  "text": "se",
+  "start": 17.67,
+  "end": 17.811,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w51",
+  "text": "convirtió",
+  "start": 17.811,
+  "end": 18.234,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w52",
+  "text": "en",
+  "start": 18.234,
+  "end": 18.376,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w53",
+  "text": "un",
+  "start": 18.376,
+  "end": 18.517,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w54",
+  "text": "salar",
+  "start": 18.517,
+  "end": 18.799,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w55",
+  "text": "gigante,",
+  "start": 18.799,
+  "end": 19.223,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w56",
+  "text": "2",
+  "start": 19.463,
+  "end": 19.612,
+  "num": true,
+  "sent": 5
+ },
+ {
+  "id": "w57",
+  "text": "km",
+  "start": 19.612,
+  "end": 20.206,
+  "num": true,
+  "sent": 5
+ },
+ {
+  "id": "w58",
+  "text": "por",
+  "start": 20.206,
+  "end": 20.355,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w59",
+  "text": "debajo",
+  "start": 20.355,
+  "end": 20.801,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w60",
+  "text": "del",
+  "start": 20.801,
+  "end": 20.95,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w61",
+  "text": "nivel",
+  "start": 20.95,
+  "end": 21.247,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w62",
+  "text": "del",
+  "start": 21.247,
+  "end": 21.395,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w63",
+  "text": "mar.",
+  "start": 21.395,
+  "end": 21.544,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w64",
+  "text": "Hasta",
+  "start": 22.077,
+  "end": 22.334,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w65",
+  "text": "que",
+  "start": 22.334,
+  "end": 22.463,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w66",
+  "text": "el",
+  "start": 22.463,
+  "end": 22.591,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w67",
+  "text": "Atlántico",
+  "start": 22.591,
+  "end": 23.105,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w68",
+  "text": "encontró",
+  "start": 23.105,
+  "end": 23.49,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w69",
+  "text": "un",
+  "start": 23.49,
+  "end": 23.619,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w70",
+  "text": "camino.",
+  "start": 23.619,
+  "end": 24.004,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w71",
+  "text": "Primero",
+  "start": 24.722,
+  "end": 25.102,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w72",
+  "text": "entró",
+  "start": 25.102,
+  "end": 25.355,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w73",
+  "text": "un",
+  "start": 25.355,
+  "end": 25.482,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w74",
+  "text": "hilo",
+  "start": 25.482,
+  "end": 25.735,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w75",
+  "text": "de",
+  "start": 25.735,
+  "end": 25.862,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w76",
+  "text": "agua,",
+  "start": 25.862,
+  "end": 26.115,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w77",
+  "text": "quizá",
+  "start": 26.557,
+  "end": 26.84,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w78",
+  "text": "durante",
+  "start": 26.84,
+  "end": 27.264,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w79",
+  "text": "miles",
+  "start": 27.264,
+  "end": 27.546,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w80",
+  "text": "de",
+  "start": 27.546,
+  "end": 27.687,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w81",
+  "text": "años.",
+  "start": 27.687,
+  "end": 27.97,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w82",
+  "text": "Pero",
+  "start": 28.523,
+  "end": 28.773,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w83",
+  "text": "el",
+  "start": 28.773,
+  "end": 28.898,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w84",
+  "text": "agua",
+  "start": 28.898,
+  "end": 29.149,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w85",
+  "text": "excavaba",
+  "start": 29.149,
+  "end": 29.649,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w86",
+  "text": "el",
+  "start": 29.649,
+  "end": 29.774,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w87",
+  "text": "paso,",
+  "start": 29.774,
+  "end": 30.024,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w88",
+  "text": "y",
+  "start": 30.387,
+  "end": 30.548,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w89",
+  "text": "cuanto",
+  "start": 30.548,
+  "end": 30.87,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w90",
+  "text": "más",
+  "start": 30.87,
+  "end": 31.031,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w91",
+  "text": "excavaba,",
+  "start": 31.031,
+  "end": 31.675,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w92",
+  "text": "más",
+  "start": 32.094,
+  "end": 32.249,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w93",
+  "text": "entraba.",
+  "start": 32.249,
+  "end": 32.715,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w94",
+  "text": "Al",
+  "start": 33.279,
+  "end": 33.442,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w95",
+  "text": "final,",
+  "start": 33.442,
+  "end": 33.767,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w96",
+  "text": "por",
+  "start": 33.767,
+  "end": 33.93,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w97",
+  "text": "Gibraltar",
+  "start": 33.93,
+  "end": 34.418,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w98",
+  "text": "pasaban",
+  "start": 34.418,
+  "end": 34.906,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w99",
+  "text": "cientos",
+  "start": 34.906,
+  "end": 35.231,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w100",
+  "text": "de",
+  "start": 35.231,
+  "end": 35.394,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w101",
+  "text": "ríos",
+  "start": 35.394,
+  "end": 35.719,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w102",
+  "text": "Amazonas",
+  "start": 35.719,
+  "end": 36.37,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w103",
+  "text": "a",
+  "start": 36.37,
+  "end": 36.532,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w104",
+  "text": "la",
+  "start": 36.532,
+  "end": 36.695,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w105",
+  "text": "vez.",
+  "start": 36.695,
+  "end": 36.857,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w106",
+  "text": "En",
+  "start": 37.471,
+  "end": 37.614,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w107",
+  "text": "el",
+  "start": 37.614,
+  "end": 37.757,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w108",
+  "text": "peor",
+  "start": 37.757,
+  "end": 38.043,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w109",
+  "text": "momento,",
+  "start": 38.043,
+  "end": 38.472,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w110",
+  "text": "el",
+  "start": 38.806,
+  "end": 38.968,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w111",
+  "text": "mar",
+  "start": 38.968,
+  "end": 39.13,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w112",
+  "text": "subía",
+  "start": 39.13,
+  "end": 39.615,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w113",
+  "text": "más",
+  "start": 39.615,
+  "end": 39.776,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w114",
+  "text": "de",
+  "start": 39.776,
+  "end": 39.938,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w115",
+  "text": "10",
+  "start": 39.938,
+  "end": 40.1,
+  "num": true,
+  "sent": 10
+ },
+ {
+  "id": "w116",
+  "text": "metros",
+  "start": 40.1,
+  "end": 40.423,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w117",
+  "text": "al",
+  "start": 40.423,
+  "end": 40.584,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w118",
+  "text": "día.",
+  "start": 40.584,
+  "end": 40.908,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w119",
+  "text": "Un",
+  "start": 41.331,
+  "end": 41.498,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w120",
+  "text": "edificio",
+  "start": 41.498,
+  "end": 42.167,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w121",
+  "text": "de",
+  "start": 42.167,
+  "end": 42.334,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w122",
+  "text": "3",
+  "start": 42.334,
+  "end": 42.501,
+  "num": true,
+  "sent": 11
+ },
+ {
+  "id": "w123",
+  "text": "pisos…",
+  "start": 42.501,
+  "end": 42.835,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w124",
+  "text": "cada",
+  "start": 43.301,
+  "end": 43.549,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w125",
+  "text": "día.",
+  "start": 43.549,
+  "end": 43.798,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w126",
+  "text": "Pero",
+  "start": 44.577,
+  "end": 44.894,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w127",
+  "text": "lo",
+  "start": 44.894,
+  "end": 45.052,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w128",
+  "text": "más",
+  "start": 45.052,
+  "end": 45.21,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w129",
+  "text": "brutal",
+  "start": 45.21,
+  "end": 45.527,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w130",
+  "text": "pasó",
+  "start": 45.527,
+  "end": 45.844,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w131",
+  "text": "cerca",
+  "start": 45.844,
+  "end": 46.16,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w132",
+  "text": "de",
+  "start": 46.16,
+  "end": 46.318,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w133",
+  "text": "Sicilia:",
+  "start": 46.318,
+  "end": 46.793,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w134",
+  "text": "una",
+  "start": 47.2,
+  "end": 47.477,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w135",
+  "text": "cascada",
+  "start": 47.477,
+  "end": 47.892,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w136",
+  "text": "de",
+  "start": 47.892,
+  "end": 48.031,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w137",
+  "text": "1,5 km.",
+  "start": 48.031,
+  "end": 48.999,
+  "num": true,
+  "sent": 12
+ },
+ {
+  "id": "w138",
+  "text": "Más",
+  "start": 49.861,
+  "end": 50.021,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w139",
+  "text": "alta",
+  "start": 50.021,
+  "end": 50.342,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w140",
+  "text": "que",
+  "start": 50.342,
+  "end": 50.503,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w141",
+  "text": "4",
+  "start": 50.503,
+  "end": 50.824,
+  "num": true,
+  "sent": 12
+ },
+ {
+  "id": "w142",
+  "text": "torres",
+  "start": 50.824,
+  "end": 51.145,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w143",
+  "text": "Eiffel",
+  "start": 51.145,
+  "end": 51.466,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w144",
+  "text": "apiladas.",
+  "start": 51.466,
+  "end": 52.108,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w145",
+  "text": "Probablemente,",
+  "start": 52.485,
+  "end": 53.201,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w146",
+  "text": "la",
+  "start": 53.201,
+  "end": 53.344,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w147",
+  "text": "mayor",
+  "start": 53.344,
+  "end": 53.631,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w148",
+  "text": "inundación",
+  "start": 53.631,
+  "end": 54.203,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w149",
+  "text": "conocida",
+  "start": 54.203,
+  "end": 54.776,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w150",
+  "text": "de",
+  "start": 54.776,
+  "end": 54.919,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w151",
+  "text": "la",
+  "start": 54.919,
+  "end": 55.062,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w152",
+  "text": "Tierra.",
+  "start": 55.062,
+  "end": 55.348,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w153",
+  "text": "Y",
+  "start": 56.156,
+  "end": 56.304,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w154",
+  "text": "bajo",
+  "start": 56.304,
+  "end": 56.6,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w155",
+  "text": "ese",
+  "start": 56.6,
+  "end": 56.896,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w156",
+  "text": "mar",
+  "start": 56.896,
+  "end": 57.045,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w157",
+  "text": "de",
+  "start": 57.045,
+  "end": 57.193,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w158",
+  "text": "postal,",
+  "start": 57.193,
+  "end": 57.489,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w159",
+  "text": "aún",
+  "start": 57.829,
+  "end": 58.129,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w160",
+  "text": "quedan",
+  "start": 58.129,
+  "end": 58.43,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w161",
+  "text": "hasta",
+  "start": 58.43,
+  "end": 58.73,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w162",
+  "text": "2",
+  "start": 58.73,
+  "end": 58.881,
+  "num": true,
+  "sent": 14
+ },
+ {
+  "id": "w163",
+  "text": "km",
+  "start": 58.881,
+  "end": 59.482,
+  "num": true,
+  "sent": 14
+ },
+ {
+  "id": "w164",
+  "text": "de",
+  "start": 59.482,
+  "end": 59.632,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w165",
+  "text": "sal.",
+  "start": 59.632,
+  "end": 59.783,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w166",
+  "text": "Nada",
+  "start": 60.358,
+  "end": 60.613,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w167",
+  "text": "es",
+  "start": 60.613,
+  "end": 60.74,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w168",
+  "text": "exactamente",
+  "start": 60.74,
+  "end": 61.377,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w169",
+  "text": "como",
+  "start": 61.377,
+  "end": 61.632,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w170",
+  "text": "parece.",
+  "start": 61.632,
+  "end": 62.014,
+  "num": false,
+  "sent": 15
+ }
+]

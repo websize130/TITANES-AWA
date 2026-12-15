@@ -1,0 +1,112 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .ov { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+    .sg { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+    .sh { text-shadow: 0 4px 22px rgba(11,18,32,.95), 0 1px 3px rgba(11,18,32,1); }
+    #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 90% 75% at 50% 48%, rgba(11,18,32,0) 58%, rgba(11,18,32,.55) 100%); }
+    #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 700px; background: linear-gradient(180deg, rgba(11,18,32,.55) 0%, rgba(11,18,32,.25) 55%, rgba(11,18,32,0) 100%); }
+    #botfade { position: absolute; left: 0; top: 1140px; width: 1080px; height: 780px; background: linear-gradient(0deg, rgba(11,18,32,.6) 0%, rgba(11,18,32,.3) 55%, rgba(11,18,32,0) 100%); }
+
+    #logo { left: 60px; top: 262px; opacity: .7; visibility: visible; font-size: 30px; letter-spacing: .16em; color: #E9EEF4; white-space: nowrap; }
+    #esc { position: absolute; left: 60px; top: 1468px; opacity: 1; visibility: visible; font-family: "Inter", sans-serif; font-weight: 500; font-size: 22px; letter-spacing: .1em; color: #E9EEF4; white-space: nowrap; }
+    #esc::before { content: ""; display: inline-block; width: 26px; height: 2px; background: #20C8E8; vertical-align: middle; margin-right: 10px; }
+    #esc span { opacity: .72; }
+
+    #hook { left: 60px; top: 330px; width: 820px; text-align: center; opacity: 1; visibility: visible; }
+    #hook .l1 { font-size: 76px; line-height: 1.04; color: #E9EEF4; }
+    #hook .l2 { display: block; white-space: nowrap; font-size: 140px; line-height: 1.02; color: #E7A94B; margin-top: 6px; text-shadow: 0 0 40px rgba(231,169,75,.45), 0 4px 22px rgba(11,18,32,.95); }
+
+    #lab { left: 60px; top: 1196px; width: 820px; text-align: center; transform-origin: 50% 40%; }
+    #labPre { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .14em; color: #E9EEF4; opacity: .9; }
+    #labMain { display: block; white-space: nowrap; line-height: 1.02; color: #E7A94B; text-shadow: 0 0 36px rgba(231,169,75,.45), 0 4px 20px rgba(11,18,32,.95); }
+    #labSub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 34px; color: #E9EEF4; opacity: .92; margin-top: 4px; }
+    #como { left: 60px; top: 1380px; width: 820px; text-align: center; font-size: 46px; letter-spacing: .12em; color: #20C8E8; transform-origin: 50% 50%; text-shadow: 0 0 22px rgba(32,200,232,.5), 0 3px 14px rgba(11,18,32,.95); }
+
+    #flash { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 75% 55% at 50% 50%, rgba(32,200,232,.42), rgba(32,200,232,.10) 70%, rgba(32,200,232,0) 100%); mix-blend-mode: screen; }
+
+    #hit { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 70% 45% at 50% 52%, rgba(231,169,75,.42), rgba(231,169,75,0) 70%); mix-blend-mode: screen; }
+    #lvl { left: 64px; top: 700px; width: 150px; height: 400px; }
+    #lvl .box { position: absolute; left: 0; top: 50px; width: 56px; height: 300px; border: 2px solid rgba(233,238,244,.75); border-radius: 10px; overflow: hidden; background: rgba(11,18,32,.45); }
+    #lvlFill { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; background: linear-gradient(180deg, #20C8E8, #152B42); transform-origin: 50% 100%; }
+    #lvl .t { position: absolute; left: 0; top: 0; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 26px; letter-spacing: .12em; color: #E9EEF4; white-space: nowrap; }
+    #lvlTxt { position: absolute; left: 0; top: 362px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 26px; color: #20C8E8; white-space: nowrap; }
+
+    #gauge { left: 64px; top: 690px; width: 320px; height: 440px; }
+    #gauge .ln { position: absolute; left: 30px; top: 0; width: 4px; height: 400px; background: linear-gradient(180deg, #20C8E8, #E9EEF4); border-radius: 2px; }
+    #gauge .tk { position: absolute; left: 22px; width: 20px; height: 3px; background: #E9EEF4; }
+    #gauge .tl { position: absolute; left: 54px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 28px; color: #E9EEF4; white-space: nowrap; letter-spacing: .06em; }
+    #gMark { position: absolute; left: 0; top: -9px; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 18px solid #20C8E8; }
+
+    #cnt { left: 60px; top: 1106px; width: 820px; text-align: center; }
+    #cntV { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 54px; color: #E9EEF4; letter-spacing: .04em; }
+    #loop { left: 60px; top: 1210px; width: 820px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+    #loopIc { width: 130px; height: 130px; }
+    #loop .t { font-size: 52px; line-height: 1.05; color: #E7A94B; text-align: left; text-shadow: 0 0 26px rgba(231,169,75,.4), 0 4px 18px rgba(11,18,32,.95); }
+
+    #amz { left: 60px; top: 680px; width: 290px; height: 430px; padding: 16px 18px; border-radius: 18px; background: rgba(11,18,32,.62); border: 2px solid rgba(32,200,232,.35); }
+    #amz .h { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .1em; color: #20C8E8; }
+    #amzLines { position: relative; margin-top: 12px; width: 250px; height: 310px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px 4px; }
+    #amzLines i { display: block; width: 13px; height: 6px; border-radius: 2px; background: #20C8E8; opacity: 0; }
+    #amzN { position: absolute; left: 18px; bottom: 14px; font-size: 34px; color: #E9EEF4; }
+
+    #evl { width: 400px; text-align: center; font-size: 34px; letter-spacing: .12em; color: #E9EEF4; }
+    #eif { overflow: visible; }
+    #eif svg { width: 100%; height: 100%; overflow: visible; }
+    #eifTop { position: absolute; left: -260px; width: 560px; height: 0; border-top: 3px dashed #20C8E8; }
+    #hum { width: 12px; height: 24px; }
+    #brk { width: 50px; border: 4px solid #E7A94B; border-right: none; border-radius: 6px 0 0 6px; box-shadow: 0 0 18px rgba(231,169,75,.5); }
+    #slogan { left: 60px; top: 800px; width: 820px; text-align: center; font-size: 78px; line-height: 1.08; color: #E9EEF4; transform-origin: 50% 50%; text-shadow: 0 0 34px rgba(32,200,232,.35), 0 4px 22px rgba(11,18,32,.95); }
+  </style>
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="vig"></div>
+    <div id="topfade"></div>
+    <div id="botfade"></div>
+    <div id="flash" class="ov"></div>
+    <div id="hit" class="ov"></div>
+    <div id="hook" class="ov sg sh"><div class="l1">EL MEDITERRÁNEO<br>ESTUVO</div><span class="l2">CASI SECO</span></div>
+    <div id="lvl" class="ov"><div class="t">NIVEL</div><div class="box"><div id="lvlFill"></div></div><div id="lvlTxt">▼ se seca</div></div>
+    <div id="gauge" class="ov"><div class="ln"></div><div class="tk" style="top:0"></div><div class="tk" style="top:190px"></div><div class="tk" style="top:380px"></div>
+      <div class="tl sh" style="top:-18px">0 · NIVEL DEL MAR</div><div class="tl sh" style="top:172px">−1 KM</div><div id="gBot" class="tl sh" style="top:362px">−2 KM</div><div id="gMark"></div></div>
+    <div id="amz" class="ov"><div class="h">1 ▬ = 1 AMAZONAS</div><div id="amzLines"></div><div id="amzN" class="sg">1 AMAZONAS</div></div>
+    <div id="evl" class="ov sg sh">EVAPORACIÓN</div>
+    <div id="eif" class="ov"><svg viewBox="0 0 36 800" preserveAspectRatio="none"><g fill="none" stroke="#E9EEF4" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round">
+      <g id="tw"><path vector-effect="non-scaling-stroke" d="M1 200 C 7 160, 12 110, 15.5 40 L 17 6 L 18 0 L 19 6 L 20.5 40 C 24 110, 29 160, 35 200"/><path vector-effect="non-scaling-stroke" d="M7 200 Q 18 168 29 200 M5 150 L31 150 M10.5 100 L25.5 100 M14.5 40 L21.5 40"/></g>
+      <use href="#tw" y="200"/><use href="#tw" y="400"/><use href="#tw" y="600"/></g></svg><div id="eifTop"></div></div>
+    <svg id="hum" class="ov" viewBox="0 0 12 24"><path fill="#0B1220" stroke="#E9EEF4" stroke-width=".8" d="M6 0.6a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4zM3.3 6h5.4l1.3 7h-1.6l-.6-4v15h-1.9v-8h-.8v8h-1.9V9l-.6 4H2z"/></svg>
+    <div id="brk" class="ov"></div>
+    <div id="cnt" class="ov sh"><span id="cntV">+ 0 AÑOS</span></div>
+    <div id="loop" class="ov"><svg id="loopIc" viewBox="0 0 100 100"><g fill="none" stroke="#E7A94B" stroke-width="8" stroke-linecap="round"><path d="M20 50 A30 30 0 0 1 74 32"/><path d="M80 50 A30 30 0 0 1 26 68"/></g><path fill="#E7A94B" d="M66 20 L86 30 L68 44 Z M34 80 L14 70 L32 56 Z"/></svg><div class="t sg">MÁS EXCAVA<br>→ MÁS ENTRA</div></div>
+    <div id="lab" class="ov"><div id="labPre"></div><span id="labMain" class="sg"></span><div id="labSub"></div></div>
+    <div id="como" class="ov sg">¿CÓMO?</div>
+    <div id="slogan" class="ov sg">NADA ES<br>EXACTAMENTE<br>COMO PARECE</div>
+    <div id="esc"><span>escala vertical exagerada</span></div>
+    <div id="logo" class="ov sg">MENTE Y MUNDO</div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      var box = q("amzLines"); for (var i = 0; i < 300; i++) box.appendChild(document.createElement("i"));
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.escena = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/escena.js", document.baseURI).href);
+        var ids = ["hook", "hit", "como", "lab", "labPre", "labMain", "labSub", "flash", "lvl", "lvlFill", "lvlTxt", "gauge", "gMark", "gBot", "cnt", "cntV", "loop", "loopIc", "amz", "amzLines", "amzN", "evl", "eif", "eifTop", "hum", "brk", "slogan", "esc", "logo"];
+        var refs = {}; ids.forEach(function (k) { refs[k] = q(k); });
+        refs.amzEls = box.children;
+        await mod.build(q("gl"), refs);
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["escena"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

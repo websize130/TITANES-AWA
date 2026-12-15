@@ -1,0 +1,1090 @@
+[
+ {
+  "id": "w0",
+  "text": "Si",
+  "start": 0.532,
+  "end": 0.679,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w1",
+  "text": "encontraras",
+  "start": 0.679,
+  "end": 1.269,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w2",
+  "text": "este",
+  "start": 1.269,
+  "end": 1.564,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w3",
+  "text": "pájaro",
+  "start": 1.564,
+  "end": 2.006,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w4",
+  "text": "así,",
+  "start": 2.006,
+  "end": 2.301,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w5",
+  "text": "pensarías",
+  "start": 2.849,
+  "end": 3.42,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w6",
+  "text": "que",
+  "start": 3.42,
+  "end": 3.563,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w7",
+  "text": "está",
+  "start": 3.563,
+  "end": 3.848,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w8",
+  "text": "muerto.",
+  "start": 3.848,
+  "end": 4.133,
+  "num": false,
+  "sent": 0
+ },
+ {
+  "id": "w9",
+  "text": "Pero",
+  "start": 4.818,
+  "end": 5.045,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w10",
+  "text": "está",
+  "start": 5.045,
+  "end": 5.272,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w11",
+  "text": "vivo.",
+  "start": 5.272,
+  "end": 5.499,
+  "num": false,
+  "sent": 1
+ },
+ {
+  "id": "w12",
+  "text": "Es",
+  "start": 6.106,
+  "end": 6.251,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w13",
+  "text": "un",
+  "start": 6.251,
+  "end": 6.395,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w14",
+  "text": "colibrí",
+  "start": 6.395,
+  "end": 6.829,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w15",
+  "text": "de",
+  "start": 6.829,
+  "end": 6.974,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w16",
+  "text": "los",
+  "start": 6.974,
+  "end": 7.118,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w17",
+  "text": "Andes.",
+  "start": 7.118,
+  "end": 7.407,
+  "num": false,
+  "sent": 2
+ },
+ {
+  "id": "w18",
+  "text": "De",
+  "start": 8.008,
+  "end": 8.182,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w19",
+  "text": "noche,",
+  "start": 8.182,
+  "end": 8.532,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w20",
+  "text": "a",
+  "start": 8.814,
+  "end": 8.985,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w21",
+  "text": "casi",
+  "start": 8.985,
+  "end": 9.327,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w22",
+  "text": "4.000",
+  "start": 9.327,
+  "end": 9.839,
+  "num": true,
+  "sent": 3
+ },
+ {
+  "id": "w23",
+  "text": "metros,",
+  "start": 9.839,
+  "end": 10.18,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w24",
+  "text": "su",
+  "start": 10.533,
+  "end": 10.685,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w25",
+  "text": "temperatura",
+  "start": 10.685,
+  "end": 11.441,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w26",
+  "text": "puede",
+  "start": 11.441,
+  "end": 11.743,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w27",
+  "text": "bajar",
+  "start": 11.743,
+  "end": 12.046,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w28",
+  "text": "de",
+  "start": 12.046,
+  "end": 12.197,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w29",
+  "text": "casi",
+  "start": 12.197,
+  "end": 12.499,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w30",
+  "text": "40",
+  "start": 12.499,
+  "end": 12.953,
+  "num": true,
+  "sent": 3
+ },
+ {
+  "id": "w31",
+  "text": "grados…",
+  "start": 12.953,
+  "end": 13.255,
+  "num": false,
+  "sent": 3
+ },
+ {
+  "id": "w32",
+  "text": "a",
+  "start": 13.925,
+  "end": 14.12,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w33",
+  "text": "solo",
+  "start": 14.12,
+  "end": 14.508,
+  "num": false,
+  "sent": 4
+ },
+ {
+  "id": "w34",
+  "text": "3.",
+  "start": 14.508,
+  "end": 14.703,
+  "num": true,
+  "sent": 4
+ },
+ {
+  "id": "w35",
+  "text": "Es",
+  "start": 15.325,
+  "end": 15.474,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w36",
+  "text": "la",
+  "start": 15.474,
+  "end": 15.623,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w37",
+  "text": "temperatura",
+  "start": 15.623,
+  "end": 16.367,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w38",
+  "text": "más",
+  "start": 16.367,
+  "end": 16.515,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w39",
+  "text": "baja",
+  "start": 16.515,
+  "end": 16.813,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w40",
+  "text": "jamás",
+  "start": 16.813,
+  "end": 17.11,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w41",
+  "text": "medida",
+  "start": 17.11,
+  "end": 17.557,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w42",
+  "text": "en",
+  "start": 17.557,
+  "end": 17.706,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w43",
+  "text": "un",
+  "start": 17.706,
+  "end": 17.854,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w44",
+  "text": "ave.",
+  "start": 17.854,
+  "end": 18.152,
+  "num": false,
+  "sent": 5
+ },
+ {
+  "id": "w45",
+  "text": "Tú",
+  "start": 18.962,
+  "end": 19.125,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w46",
+  "text": "entrarías",
+  "start": 19.125,
+  "end": 19.779,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w47",
+  "text": "en",
+  "start": 19.779,
+  "end": 19.942,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w48",
+  "text": "hipotermia",
+  "start": 19.942,
+  "end": 20.596,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w49",
+  "text": "con",
+  "start": 20.596,
+  "end": 20.759,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w50",
+  "text": "solo",
+  "start": 20.759,
+  "end": 21.086,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w51",
+  "text": "2",
+  "start": 21.086,
+  "end": 21.25,
+  "num": true,
+  "sent": 6
+ },
+ {
+  "id": "w52",
+  "text": "grados",
+  "start": 21.25,
+  "end": 21.576,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w53",
+  "text": "menos.",
+  "start": 21.576,
+  "end": 21.903,
+  "num": false,
+  "sent": 6
+ },
+ {
+  "id": "w54",
+  "text": "¿Por",
+  "start": 22.399,
+  "end": 22.522,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w55",
+  "text": "qué",
+  "start": 22.522,
+  "end": 22.646,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w56",
+  "text": "lo",
+  "start": 22.646,
+  "end": 22.769,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w57",
+  "text": "hace?",
+  "start": 22.769,
+  "end": 23.015,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w58",
+  "text": "Pesa",
+  "start": 23.5,
+  "end": 23.809,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w59",
+  "text": "unos",
+  "start": 23.809,
+  "end": 24.118,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w60",
+  "text": "pocos",
+  "start": 24.118,
+  "end": 24.427,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w61",
+  "text": "gramos",
+  "start": 24.427,
+  "end": 24.736,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w62",
+  "text": "y",
+  "start": 24.736,
+  "end": 24.891,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w63",
+  "text": "vive",
+  "start": 24.891,
+  "end": 25.2,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w64",
+  "text": "de",
+  "start": 25.2,
+  "end": 25.355,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w65",
+  "text": "néctar.",
+  "start": 25.355,
+  "end": 25.664,
+  "num": false,
+  "sent": 7
+ },
+ {
+  "id": "w66",
+  "text": "No",
+  "start": 26.601,
+  "end": 26.745,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w67",
+  "text": "puede",
+  "start": 26.745,
+  "end": 27.032,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w68",
+  "text": "guardar",
+  "start": 27.032,
+  "end": 27.32,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w69",
+  "text": "suficiente",
+  "start": 27.32,
+  "end": 27.895,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w70",
+  "text": "grasa",
+  "start": 27.895,
+  "end": 28.182,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w71",
+  "text": "para",
+  "start": 28.182,
+  "end": 28.47,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w72",
+  "text": "pasar",
+  "start": 28.47,
+  "end": 28.757,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w73",
+  "text": "la",
+  "start": 28.757,
+  "end": 28.901,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w74",
+  "text": "noche.",
+  "start": 28.901,
+  "end": 29.189,
+  "num": false,
+  "sent": 8
+ },
+ {
+  "id": "w75",
+  "text": "Así",
+  "start": 29.94,
+  "end": 30.216,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w76",
+  "text": "que",
+  "start": 30.216,
+  "end": 30.355,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w77",
+  "text": "se",
+  "start": 30.355,
+  "end": 30.493,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w78",
+  "text": "apaga.",
+  "start": 30.493,
+  "end": 30.908,
+  "num": false,
+  "sent": 9
+ },
+ {
+  "id": "w79",
+  "text": "En",
+  "start": 31.559,
+  "end": 31.706,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w80",
+  "text": "los",
+  "start": 31.706,
+  "end": 31.852,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w81",
+  "text": "colibríes,",
+  "start": 31.852,
+  "end": 32.44,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w82",
+  "text": "el",
+  "start": 32.44,
+  "end": 32.587,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w83",
+  "text": "corazón",
+  "start": 32.587,
+  "end": 33.028,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w84",
+  "text": "puede",
+  "start": 33.028,
+  "end": 33.321,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w85",
+  "text": "pasar",
+  "start": 33.321,
+  "end": 33.615,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w86",
+  "text": "de",
+  "start": 33.615,
+  "end": 33.762,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w87",
+  "text": "más",
+  "start": 33.762,
+  "end": 33.909,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w88",
+  "text": "de",
+  "start": 33.909,
+  "end": 34.056,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w89",
+  "text": "1.000",
+  "start": 34.056,
+  "end": 34.203,
+  "num": true,
+  "sent": 10
+ },
+ {
+  "id": "w90",
+  "text": "latidos",
+  "start": 34.203,
+  "end": 34.643,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w91",
+  "text": "por",
+  "start": 34.643,
+  "end": 34.79,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w92",
+  "text": "minuto…",
+  "start": 34.79,
+  "end": 35.231,
+  "num": false,
+  "sent": 10
+ },
+ {
+  "id": "w93",
+  "text": "a",
+  "start": 35.759,
+  "end": 35.9,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w94",
+  "text": "menos",
+  "start": 35.9,
+  "end": 36.181,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w95",
+  "text": "de",
+  "start": 36.181,
+  "end": 36.321,
+  "num": false,
+  "sent": 11
+ },
+ {
+  "id": "w96",
+  "text": "40.",
+  "start": 36.321,
+  "end": 36.742,
+  "num": true,
+  "sent": 11
+ },
+ {
+  "id": "w97",
+  "text": "Inmóvil,",
+  "start": 37.225,
+  "end": 37.776,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w98",
+  "text": "como",
+  "start": 38.044,
+  "end": 38.298,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w99",
+  "text": "una",
+  "start": 38.298,
+  "end": 38.552,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w100",
+  "text": "piedra.",
+  "start": 38.552,
+  "end": 38.807,
+  "num": false,
+  "sent": 12
+ },
+ {
+  "id": "w101",
+  "text": "Y",
+  "start": 39.393,
+  "end": 39.526,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w102",
+  "text": "al",
+  "start": 39.526,
+  "end": 39.658,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w103",
+  "text": "amanecer,",
+  "start": 39.658,
+  "end": 40.187,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w104",
+  "text": "se",
+  "start": 40.46,
+  "end": 40.605,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w105",
+  "text": "calienta",
+  "start": 40.605,
+  "end": 41.04,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w106",
+  "text": "y",
+  "start": 41.04,
+  "end": 41.184,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w107",
+  "text": "vuelve",
+  "start": 41.409,
+  "end": 41.767,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w108",
+  "text": "a",
+  "start": 41.767,
+  "end": 41.946,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w109",
+  "text": "volar.",
+  "start": 41.946,
+  "end": 42.304,
+  "num": false,
+  "sent": 13
+ },
+ {
+  "id": "w110",
+  "text": "Y",
+  "start": 42.725,
+  "end": 42.87,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w111",
+  "text": "no",
+  "start": 42.87,
+  "end": 43.015,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w112",
+  "text": "lo",
+  "start": 43.015,
+  "end": 43.16,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w113",
+  "text": "busques",
+  "start": 43.16,
+  "end": 43.45,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w114",
+  "text": "en",
+  "start": 43.45,
+  "end": 43.595,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w115",
+  "text": "España:",
+  "start": 43.595,
+  "end": 44.03,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w116",
+  "text": "los",
+  "start": 44.395,
+  "end": 44.552,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w117",
+  "text": "colibríes",
+  "start": 44.552,
+  "end": 45.182,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w118",
+  "text": "solo",
+  "start": 45.357,
+  "end": 45.612,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w119",
+  "text": "viven",
+  "start": 45.612,
+  "end": 45.867,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w120",
+  "text": "en",
+  "start": 45.867,
+  "end": 45.994,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w121",
+  "text": "América.",
+  "start": 45.994,
+  "end": 46.504,
+  "num": false,
+  "sent": 14
+ },
+ {
+  "id": "w122",
+  "text": "Mándaselo",
+  "start": 47.328,
+  "end": 47.99,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w123",
+  "text": "a",
+  "start": 47.99,
+  "end": 48.156,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w124",
+  "text": "quien",
+  "start": 48.156,
+  "end": 48.487,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w125",
+  "text": "siempre",
+  "start": 48.487,
+  "end": 48.818,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w126",
+  "text": "tiene",
+  "start": 48.818,
+  "end": 49.149,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w127",
+  "text": "frío.",
+  "start": 49.149,
+  "end": 49.481,
+  "num": false,
+  "sent": 15
+ },
+ {
+  "id": "w128",
+  "text": "Y",
+  "start": 50.467,
+  "end": 50.64,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w129",
+  "text": "síguenos,",
+  "start": 50.64,
+  "end": 51.161,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w130",
+  "text": "porque",
+  "start": 51.325,
+  "end": 51.603,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w131",
+  "text": "nada",
+  "start": 51.603,
+  "end": 51.88,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w132",
+  "text": "es",
+  "start": 51.88,
+  "end": 52.018,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w133",
+  "text": "exactamente",
+  "start": 52.018,
+  "end": 52.712,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w134",
+  "text": "como",
+  "start": 52.712,
+  "end": 52.989,
+  "num": false,
+  "sent": 16
+ },
+ {
+  "id": "w135",
+  "text": "parece.",
+  "start": 52.989,
+  "end": 53.405,
+  "num": false,
+  "sent": 16
+ }
+]

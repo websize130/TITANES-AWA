@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .lay { position: absolute; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+    .lbl { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .2em; text-transform: uppercase; color: #E9EEF4; white-space: nowrap; }
+    .lbl::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #20C8E8; box-shadow: 0 0 12px #20C8E8; margin-right: 16px; vertical-align: 3px; }
+    .lbl.g::before { background: #E7A94B; box-shadow: 0 0 12px #E7A94B; }
+    .pill { background: rgba(11,18,32,.78); padding: 12px 22px; border-radius: 40px; }
+    .sg { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+    #q, #check { left: 0; top: 0; font-size: 160px; line-height: 1; color: #E7A94B; text-shadow: 0 0 4px #0B1220, 0 0 10px rgba(11,18,32,.9), 0 0 30px rgba(231,169,75,.45); }
+    #n700 { left: 90px; width: 760px; top: 1040px; text-align: center; font-size: 150px; color: #E7A94B; letter-spacing: -.01em; text-shadow: 0 0 40px rgba(231,169,75,.35); }
+    #cut { left: 0; top: 0; width: 1080px; height: 1920px; background: #0B1220; }
+    #cutLine { position: absolute; left: 90px; width: 760px; top: 958px; height: 4px; background: #20C8E8; box-shadow: 0 0 18px #20C8E8, 0 0 60px rgba(32,200,232,.5); transform-origin: 50% 50%; }
+    #cnt3 { left: 90px; width: 760px; top: 735px; text-align: center; transform-origin: 50% 50%; }
+    #cnt3 .num { font-size: 190px; line-height: .9; color: #E7A94B; }
+    #cnt3 .un, #cnt100 .un { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 52px; color: #E9EEF4; letter-spacing: .02em; }
+    #dots3 { display: flex; gap: 26px; justify-content: center; margin-top: 18px; }
+    #dots3 i { width: 22px; height: 22px; border-radius: 50%; background: rgba(233,238,244,.18); }
+    #cnt100 { left: 90px; width: 760px; top: 1045px; text-align: center; }
+    #cnt100 .num { font-size: 110px; line-height: 1; color: #E7A94B; }
+    #tl6, #tl8 { left: 110px; top: 760px; width: 820px; }
+    #tl8 { top: 990px; }
+    .tlt { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .14em; text-transform: uppercase; fill: #E9EEF4; }
+    #lblVes { left: 120px; top: 380px; }
+    #lblVerias { left: 120px; top: 330px; }
+    #lblCerebro { left: 120px; top: 1010px; }
+    #lblHueco { left: 120px; top: 300px; }
+    #lblTapa { left: 120px; top: 300px; }
+    #lblPerc { left: 590px; top: 470px; width: 340px; white-space: normal; line-height: 1.35; }
+    #lblReal { left: 590px; top: 975px; width: 340px; white-space: normal; line-height: 1.35; }
+    #schema { left: 70px; top: 500px; width: 860px; }
+    #prueba { left: 90px; width: 760px; top: 870px; text-align: center; font-size: 64px; color: #E9EEF4; letter-spacing: .14em; }
+    .ic { top: 965px; width: 220px; text-align: center; transform-origin: 50% 50%; }
+    .ic svg { display: block; margin: 0 auto; }
+    .ic span { display: block; margin-top: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 32px; letter-spacing: .16em; color: #E7A94B; }
+    #logo { left: 90px; width: 760px; top: 905px; text-align: center; font-size: 60px; letter-spacing: .06em; color: #E9EEF4; text-shadow: 0 0 30px rgba(32,200,232,.35); transform-origin: 50% 50%; }
+    #slogan { left: 90px; width: 760px; top: 990px; text-align: center; font-family: "Inter", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .04em; color: #E9EEF4; }
+  </style>
+  <div id="root" data-composition-id="ojo" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="lblVes" class="lay lbl">lo que tú ves</div>
+    <div id="cut" class="lay"><div id="cutLine"></div></div>
+    <div id="lblVerias" class="lay lbl">lo que verías</div>
+    <div id="lblCerebro" class="lay lbl">lo que hace tu cerebro</div>
+    <div id="n700" class="lay sg">700°/s</div>
+    <div id="cnt3" class="lay"><div class="num sg">3</div><div class="un">/ segundo</div><div id="dots3"><i></i><i></i><i></i></div></div>
+    <div id="cnt100" class="lay"><div class="num sg" id="num100">0</div><div class="un">/ día</div></div>
+    <svg id="tl6" class="lay" viewBox="0 0 820 400" width="820" height="400">
+      <text class="tlt" x="60" y="40">movimiento del ojo</text>
+      <g transform="translate(0 130)"><path d="M60,0 L740,0" stroke="rgba(233,238,244,.15)" stroke-width="4"/><path id="tlEye" d="M60,0" fill="none" stroke="#20C8E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text class="tlt" x="60" y="235">visión</text>
+      <g transform="translate(0 300)"><path d="M60,0 L740,0" stroke="rgba(233,238,244,.15)" stroke-width="4"/><path id="tlVis" d="M60,0" fill="none" stroke="#E9EEF4" stroke-width="7" stroke-linecap="round"/>
+        <g id="brk" style="opacity:0"><rect id="brkW" x="0" y="-60" width="10" height="120" fill="rgba(231,169,75,.16)"/><path d="M0,-70 L0,70" stroke="#E7A94B" stroke-width="3" stroke-dasharray="6 6"/><text x="12" y="100" font-family="Space Grotesk" font-weight="700" font-size="34" fill="#E7A94B">antes</text></g></g>
+    </svg>
+    <div id="lblHueco" class="lay lbl g pill">huecos</div>
+    <div id="lblTapa" class="lay lbl pill">el cerebro los tapa</div>
+    <div id="lblPerc" class="lay lbl g">lo que percibes</div>
+    <div id="lblReal" class="lay lbl">lo que pasa de verdad</div>
+    <svg id="schema" class="lay" viewBox="0 0 860 560" width="860" height="560">
+      <path id="pathAll" d="M100,330 L320,330 L540,330 L760,330" fill="none" stroke="none"/>
+      <path class="link" d="M160,330 L260,330" stroke="#20C8E8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path class="link" d="M380,330 L480,330" stroke="#20C8E8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path class="link" d="M600,330 L700,330" stroke="#20C8E8" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="node" data-base="translate(100 330)" style="opacity:0" fill="none" stroke="#E9EEF4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-50,0 C-25,-34 25,-34 50,0 C25,34 -25,34 -50,0 Z"/><circle r="15" stroke="#20C8E8"/><text y="95" text-anchor="middle" class="tlt" stroke="none" font-size="26">ojo</text></g>
+      <g class="node" data-base="translate(320 330)" style="opacity:0" fill="none" stroke="#E9EEF4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-42" y="-42" width="84" height="84" rx="12"/><circle r="22" stroke="#20C8E8"/><circle r="8"/><text y="95" text-anchor="middle" class="tlt" stroke="none" font-size="26">sensor</text></g>
+      <g class="node" data-base="translate(540 330)" style="opacity:0" fill="none" stroke="#E9EEF4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-36" y="-36" width="72" height="72" rx="8"/><rect x="-16" y="-16" width="32" height="32" stroke="#20C8E8"/><path d="M-50,-20 L-36,-20 M-50,0 L-36,0 M-50,20 L-36,20 M36,-20 L50,-20 M36,0 L50,0 M36,20 L50,20 M-20,-50 L-20,-36 M0,-50 L0,-36 M20,-50 L20,-36 M-20,36 L-20,50 M0,36 L0,50 M20,36 L20,50"/><text y="95" text-anchor="middle" class="tlt" stroke="none" font-size="26">procesado</text></g>
+      <g class="node" data-base="translate(760 330)" style="opacity:0" fill="none" stroke="#E9EEF4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-30" y="-52" width="60" height="104" rx="12"/><path d="M-12,-40 L12,-40" stroke="#20C8E8"/><text y="95" text-anchor="middle" class="tlt" stroke="none" font-size="26">pantalla</text></g>
+      <g id="delay" transform="translate(540 170)" style="opacity:0" fill="none" stroke="#E7A94B" stroke-width="4" stroke-linecap="round">
+        <circle r="44"/><path d="M0,-44 L0,-36 M44,0 L36,0 M0,44 L0,36 M-44,0 L-36,0"/><g id="delayHand"><path d="M0,0 L0,-28"/></g><circle r="4" fill="#E7A94B"/>
+        <text x="64" y="12" font-family="Space Grotesk" font-weight="700" font-size="34" fill="#E7A94B" stroke="none">retraso</text></g>
+      <circle id="pulse" r="10" fill="#20C8E8" style="opacity:0"/>
+    </svg>
+    <svg id="tl8" class="lay" viewBox="0 0 820 330" width="820" height="330">
+      <text class="tlt" x="60" y="40">corte del cerebro</text>
+      <rect x="60" y="66" width="680" height="34" rx="6" fill="rgba(233,238,244,.08)"/><rect id="bCut" x="60" y="66" width="0" height="34" rx="6" fill="#20C8E8"/>
+      <text class="tlt" x="60" y="190">imagen en pantalla</text>
+      <rect x="60" y="216" width="680" height="34" rx="6" fill="rgba(233,238,244,.08)"/><rect id="bImg" x="60" y="216" width="0" height="34" rx="6" fill="#E7A94B"/>
+      <g id="tlHead"><path d="M0,50 L0,270" stroke="#E9EEF4" stroke-width="2" stroke-dasharray="5 7" opacity=".6"/></g>
+    </svg>
+    <div id="prueba" class="lay sg">PRUÉBALO</div>
+    <div class="lay ic" id="ic0" style="left:110px"><svg width="150" height="150" viewBox="-75 -75 150 150" fill="none" stroke="#E7A94B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-40" y="-60" width="80" height="110" rx="40"/><path d="M-18,-30 L10,-48 M-20,-8 L22,-34"/><path d="M-26,62 L26,62"/></svg><span>ESPEJO</span></div>
+    <div class="lay ic" id="ic1" style="left:360px"><svg width="150" height="150" viewBox="-75 -75 150 150" fill="none" stroke="#E7A94B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-34" y="-62" width="68" height="124" rx="14"/><circle cx="0" cy="-46" r="5"/><path d="M-12,50 L12,50"/></svg><span>CÁMARA</span></div>
+    <div class="lay ic" id="ic2" style="left:610px"><svg width="150" height="150" viewBox="-75 -75 150 150" fill="none" stroke="#E7A94B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="56"/><path d="M0,0 L0,-36 M0,0 L26,14"/><path d="M0,-56 L0,-48 M56,0 L48,0 M0,56 L0,48 M-56,0 L-48,0"/></svg><span>RELOJ</span></div>
+    <div id="q" class="lay sg">?</div>
+    <div id="check" class="lay sg">✓</div>
+    <div id="logo" class="lay sg">MENTE Y MUNDO</div>
+    <div id="slogan" class="lay">Nada es exactamente como parece</div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.ojo = (async function () {
+        await document.fonts.load('700 80px "Space Grotesk"'); await document.fonts.load('500 30px "Inter"'); await document.fonts.ready;
+        mod = await import(new URL("assets/ojo.js", document.baseURI).href);
+        var ids = ["lblVes", "q", "check", "n700", "cut", "cutLine", "lblCerebro", "lblVerias", "cnt3", "cnt100", "num100", "tl6", "tlEye", "tlVis", "brk", "brkW", "lblPerc", "lblReal", "lblHueco", "lblTapa", "schema", "pulse", "pathAll", "delay", "delayHand", "tl8", "bCut", "bImg", "tlHead", "prueba", "logo", "slogan"];
+        var L = {}; ids.forEach(function (k) { L[k] = q(k); });
+        L.dots3 = Array.prototype.slice.call(document.querySelectorAll("#dots3 i"));
+        L.nodes = Array.prototype.slice.call(document.querySelectorAll("#schema .node"));
+        L.links = Array.prototype.slice.call(document.querySelectorAll("#schema .link"));
+        L.ic = [q("ic0"), q("ic1"), q("ic2")];
+        await mod.build(q("gl"), L);
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ojo"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

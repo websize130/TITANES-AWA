@@ -1,0 +1,123 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .ov { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; }
+    .sg { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+    .sh { text-shadow: 0 4px 22px rgba(11,18,32,.95), 0 1px 3px rgba(11,18,32,1); }
+    #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 88% 72% at 50% 50%, rgba(11,18,32,0) 55%, rgba(11,18,32,.6) 100%); }
+    #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 680px; background: linear-gradient(180deg, rgba(11,18,32,.55) 0%, rgba(11,18,32,.22) 60%, rgba(11,18,32,0) 100%); }
+    #botfade { position: absolute; left: 0; top: 1120px; width: 1080px; height: 800px; background: linear-gradient(0deg, rgba(11,18,32,.6) 0%, rgba(11,18,32,.28) 55%, rgba(11,18,32,0) 100%); }
+    #logo { left: 60px; top: 262px; opacity: .7; visibility: visible; font-size: 30px; letter-spacing: .16em; color: #E9EEF4; white-space: nowrap; }
+
+    #hook { left: 60px; top: 340px; width: 820px; text-align: center; opacity: 1; visibility: visible; }
+    #hook .l1 { font-size: 92px; line-height: 1.0; color: #E9EEF4; }
+    #hook .l2 { display: block; white-space: nowrap; font-size: 156px; line-height: 1.0; color: #E7A94B; margin-top: 4px; text-shadow: 0 0 40px rgba(231,169,75,.45), 0 4px 22px rgba(11,18,32,.95); }
+
+    #lab { left: 60px; top: 1170px; width: 820px; text-align: center; transform-origin: 50% 40%; }
+    #labPre { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .14em; color: #E9EEF4; opacity: .9; }
+    #labMain { display: block; white-space: nowrap; line-height: 1.04; color: #E7A94B; text-shadow: 0 0 36px rgba(231,169,75,.45), 0 4px 20px rgba(11,18,32,.95); }
+    #labSub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 34px; color: #E9EEF4; opacity: .92; margin-top: 4px; }
+
+    #flash { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 75% 55% at 50% 50%, rgba(32,200,232,.42), rgba(32,200,232,.10) 70%, rgba(32,200,232,0) 100%); mix-blend-mode: screen; }
+    #hit { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 70% 45% at 50% 52%, rgba(231,169,75,.4), rgba(231,169,75,0) 70%); mix-blend-mode: screen; }
+
+    #thud { left: 120px; top: 650px; width: 760px; height: 560px; }
+    #thud i { position: absolute; width: 46px; height: 46px; border: 0 solid rgba(32,200,232,.8); }
+    #thud .a { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; } #thud .b { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+    #thud .c { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; } #thud .d { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+    #thScan { position: absolute; left: 0; top: 0; width: 760px; height: 2px; background: linear-gradient(90deg, rgba(32,200,232,0), rgba(32,200,232,.45), rgba(32,200,232,0)); }
+    #thTxt { position: absolute; left: 0; top: -40px; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .16em; color: #20C8E8; white-space: nowrap; }
+    #thTxt::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #20C8E8; margin-right: 10px; vertical-align: middle; }
+
+    .th { top: 700px; width: 130px; height: 440px; }
+    .th .v { position: absolute; left: 0; top: 0; width: 130px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 40px; color: #E9EEF4; white-space: nowrap; text-shadow: 0 3px 14px rgba(11,18,32,.95); }
+    .th .tube { position: absolute; left: 47px; top: 60px; width: 36px; height: 280px; border: 3px solid rgba(233,238,244,.85); border-bottom: none; border-radius: 18px 18px 0 0; overflow: hidden; background: rgba(11,18,32,.55); }
+    .th .tube b { position: absolute; left: 4px; bottom: 0; width: 22px; height: 100%; border-radius: 11px 11px 0 0; transform-origin: 50% 100%; }
+    .th .bulb { position: absolute; left: 35px; top: 330px; width: 60px; height: 60px; border-radius: 50%; border: 3px solid rgba(233,238,244,.85); background: var(--tc, #E7A94B); box-shadow: 0 0 22px var(--tc, #E7A94B); }
+    .th .cap { position: absolute; left: 0; top: 402px; width: 130px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .12em; color: #E9EEF4; white-space: nowrap; }
+    #thH { left: 230px; }
+    #hum { left: 64px; top: 720px; width: 150px; height: 400px; --hc: #E9EEF4; }
+    #hum svg { width: 150px; height: 400px; overflow: visible; }
+
+    #rec { left: 240px; top: 1180px; width: 600px; height: 230px; transform-origin: 50% 50%; border: 4px solid #E7A94B; border-radius: 28px; background: rgba(11,18,32,.72); box-shadow: 0 0 40px rgba(231,169,75,.35); text-align: center; }
+    #rec .t { margin-top: 26px; font-size: 40px; letter-spacing: .3em; color: #E7A94B; }
+    #rec .n { font-size: 112px; line-height: 1.05; color: #E9EEF4; }
+    #recStar { position: absolute; right: -26px; top: -30px; width: 70px; height: 70px; }
+
+    #porque { left: 60px; top: 1210px; width: 820px; text-align: center; font-size: 56px; letter-spacing: .12em; color: #20C8E8; transform-origin: 50% 50%; text-shadow: 0 0 22px rgba(32,200,232,.5), 0 3px 14px rgba(11,18,32,.95); }
+
+    #drop { left: 64px; top: 680px; width: 230px; height: 440px; }
+    #drop .cap { position: absolute; left: 0; top: 0; width: 230px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 26px; letter-spacing: .14em; color: #E9EEF4; white-space: nowrap; }
+    #drop svg { position: absolute; left: 25px; top: 50px; width: 180px; height: 290px; overflow: visible; }
+    #dropPct { position: absolute; left: 0; top: 352px; width: 230px; text-align: center; font-size: 44px; color: #E7A94B; }
+
+    #pulse { left: 70px; top: 1000px; width: 940px; height: 200px; }
+    #pulse svg { width: 940px; height: 200px; overflow: visible; }
+
+    #share { left: 60px; top: 1170px; width: 820px; display: flex; align-items: center; justify-content: center; gap: 30px; }
+    #shareBox { position: relative; width: 150px; height: 150px; }
+    #shareRing { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #20C8E8; }
+    #shareIc { position: absolute; inset: 0; width: 150px; height: 150px; }
+    #share .t { font-size: 78px; color: #20C8E8; text-shadow: 0 0 26px rgba(32,200,232,.45), 0 4px 18px rgba(11,18,32,.95); }
+
+    #sigue { left: 60px; top: 1190px; width: 820px; text-align: center; font-size: 132px; color: #E7A94B; transform-origin: 50% 50%; text-shadow: 0 0 40px rgba(231,169,75,.45), 0 4px 22px rgba(11,18,32,.95); }
+    #slogan { left: 60px; top: 1160px; width: 820px; text-align: center; font-size: 74px; line-height: 1.08; color: #E9EEF4; transform-origin: 50% 50%; text-shadow: 0 0 34px rgba(32,200,232,.35), 0 4px 22px rgba(11,18,32,.95); }
+    #dot { left: 0; top: 0; width: 68px; height: 68px; border-radius: 50%; border: 3px solid #20C8E8; box-shadow: 0 0 18px rgba(32,200,232,.7); }
+    #esp { left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #E9EEF4; }
+    #esp span { position: absolute; left: 72px; top: 8px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .14em; color: #E9EEF4; white-space: nowrap; text-shadow: 0 3px 14px rgba(11,18,32,.95); }
+  </style>
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="vig"></div>
+    <div id="topfade"></div>
+    <div id="botfade"></div>
+    <div id="flash" class="ov"></div>
+    <div id="hit" class="ov"></div>
+    <div id="hook" class="ov sg sh"><div class="l1">¿ESTÁ</div><span class="l2">MUERTO?</span></div>
+    <div id="thud" class="ov"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div id="thScan"></div><div id="thTxt">VISIÓN TÉRMICA</div></div>
+    <div id="thB" class="ov th" style="left:64px"><div id="thBv" class="v">40 °C</div><div class="tube"><b id="thBf"></b></div><div class="bulb"></div><div class="cap">COLIBRÍ</div></div>
+    <div id="thH" class="ov th"><div id="thHv" class="v">37 °C</div><div class="tube"><b id="thHf"></b></div><div class="bulb"></div><div class="cap">TÚ</div></div>
+    <div id="hum" class="ov"><svg viewBox="0 0 60 160"><path fill="rgba(11,18,32,.55)" stroke="var(--hc)" stroke-width="2.2" stroke-linejoin="round" d="M30 4a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM16 31h28c5 0 8 3 9 8l5 40c.5 4-5 5-6 1l-6-34v111c0 5-9 5-9 0V95h-2v62c0 5-9 5-9 0V46l-6 34c-1 4-6.5 3-6-1l5-40c1-5 4-8 9-8z"/></svg></div>
+    <div id="rec" class="ov sg"><div class="t">RÉCORD</div><div class="n">3,26 °C</div>
+      <svg id="recStar" viewBox="-50 -50 100 100"><path fill="#E7A94B" d="M0-48L9-9L48 0L9 9L0 48L-9 9L-48 0L-9-9Z"/></svg></div>
+    <div id="porque" class="ov sg">¿POR QUÉ?</div>
+    <div id="drop" class="ov"><div class="cap sh">RESERVA</div>
+      <svg viewBox="0 0 180 290"><defs><clipPath id="dclip"><path d="M90 6C90 6 12 120 12 186a78 78 0 0 0 156 0C168 120 90 6 90 6z"/></clipPath></defs>
+        <rect id="dropFill" x="0" y="40" width="180" height="260" fill="#E7A94B" clip-path="url(#dclip)"/>
+        <path id="dropOut" d="M90 6C90 6 12 120 12 186a78 78 0 0 0 156 0C168 120 90 6 90 6z" fill="none" stroke="#E7A94B" stroke-width="6"/></svg>
+      <div id="dropPct" class="sg sh">100 %</div></div>
+    <div id="pulse" class="ov"><svg viewBox="0 0 940 200"><path d="M0 100H940" stroke="rgba(233,238,244,.18)" stroke-width="2"/><path id="pulseP" d="M0 100H940" fill="none" stroke="#20C8E8" stroke-width="5" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(32,200,232,.8))"/></svg></div>
+    <div id="share" class="ov"><div id="shareBox"><div id="shareRing"></div>
+      <svg id="shareIc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(11,18,32,.6)" stroke="#20C8E8" stroke-width="4"/><path d="M28 70 C 30 48, 44 38, 64 38" fill="none" stroke="#20C8E8" stroke-width="8" stroke-linecap="round"/><path d="M58 24 L78 38 L58 52 Z" fill="#20C8E8"/></svg></div>
+      <div class="t sg">COMPÁRTELO</div></div>
+    <div id="sigue" class="ov sg">SÍGUENOS</div>
+    <div id="slogan" class="ov sg">NADA ES<br>EXACTAMENTE<br>COMO PARECE</div>
+    <div id="dot" class="ov"></div>
+    <div id="esp" class="ov"><span>ESPAÑA</span></div>
+    <div id="lab" class="ov"><div id="labPre"></div><span id="labMain" class="sg"></span><div id="labSub"></div></div>
+    <div id="logo" class="ov sg">MENTE Y MUNDO</div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.escena = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/escena.js", document.baseURI).href);
+        var ids = ["hook", "hit", "flash", "lab", "labPre", "labMain", "labSub", "thud", "thScan", "thTxt", "thB", "thBv", "thBf", "thH", "thHv", "thHf", "hum", "rec", "recStar", "porque", "drop", "dropFill", "dropOut", "dropPct", "pulse", "pulseP", "share", "shareRing", "shareIc", "sigue", "slogan", "dot", "esp", "logo"];
+        var refs = {}; ids.forEach(function (k) { refs[k] = q(k); });
+        await mod.build(q("gl"), refs);
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["escena"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

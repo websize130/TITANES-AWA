@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "w0",
+  "text": "Nunca",
+  "start": 0.586,
+  "end": 0.868
+ },
+ {
+  "id": "w1",
+  "text": "has",
+  "start": 0.868,
+  "end": 1.009
+ },
+ {
+  "id": "w2",
+  "text": "visto",
+  "start": 1.009,
+  "end": 1.292
+ },
+ {
+  "id": "w3",
+  "text": "tus",
+  "start": 1.292,
+  "end": 1.433
+ },
+ {
+  "id": "w4",
+  "text": "ojos",
+  "start": 1.433,
+  "end": 1.715
+ },
+ {
+  "id": "w5",
+  "text": "moverse",
+  "start": 1.715,
+  "end": 2.138
+ },
+ {
+  "id": "w6",
+  "text": "en",
+  "start": 2.138,
+  "end": 2.279
+ },
+ {
+  "id": "w7",
+  "text": "un",
+  "start": 2.279,
+  "end": 2.42
+ },
+ {
+  "id": "w8",
+  "text": "espejo.",
+  "start": 2.42,
+  "end": 2.844
+ },
+ {
+  "id": "w9",
+  "text": "Y",
+  "start": 3.522,
+  "end": 3.666
+ },
+ {
+  "id": "w10",
+  "text": "no",
+  "start": 3.666,
+  "end": 3.809
+ },
+ {
+  "id": "w11",
+  "text": "es",
+  "start": 3.809,
+  "end": 3.953
+ },
+ {
+  "id": "w12",
+  "text": "casualidad.",
+  "start": 3.953,
+  "end": 4.527
+ },
+ {
+  "id": "w13",
+  "text": "Mira",
+  "start": 5.118,
+  "end": 5.395
+ },
+ {
+  "id": "w14",
+  "text": "tu",
+  "start": 5.395,
+  "end": 5.534
+ },
+ {
+  "id": "w15",
+  "text": "ojo",
+  "start": 5.534,
+  "end": 5.811
+ },
+ {
+  "id": "w16",
+  "text": "izquierdo",
+  "start": 5.811,
+  "end": 6.364
+ },
+ {
+  "id": "w17",
+  "text": "y",
+  "start": 6.364,
+  "end": 6.503
+ },
+ {
+  "id": "w18",
+  "text": "luego",
+  "start": 6.503,
+  "end": 6.78
+ },
+ {
+  "id": "w19",
+  "text": "el",
+  "start": 6.78,
+  "end": 6.918
+ },
+ {
+  "id": "w20",
+  "text": "derecho:",
+  "start": 6.918,
+  "end": 7.334
+ },
+ {
+  "id": "w21",
+  "text": "se",
+  "start": 7.85,
+  "end": 8.03
+ },
+ {
+  "id": "w22",
+  "text": "mueven…",
+  "start": 8.03,
+  "end": 8.39
+ },
+ {
+  "id": "w23",
+  "text": "pero",
+  "start": 9.043,
+  "end": 9.382
+ },
+ {
+  "id": "w24",
+  "text": "tú",
+  "start": 9.382,
+  "end": 9.552
+ },
+ {
+  "id": "w25",
+  "text": "no",
+  "start": 9.552,
+  "end": 9.721
+ },
+ {
+  "id": "w26",
+  "text": "lo",
+  "start": 9.721,
+  "end": 9.891
+ },
+ {
+  "id": "w27",
+  "text": "ves.",
+  "start": 9.891,
+  "end": 10.06
+ },
+ {
+  "id": "w28",
+  "text": "Y",
+  "start": 10.858,
+  "end": 10.989
+ },
+ {
+  "id": "w29",
+  "text": "lo",
+  "start": 10.989,
+  "end": 11.12
+ },
+ {
+  "id": "w30",
+  "text": "más",
+  "start": 11.12,
+  "end": 11.251
+ },
+ {
+  "id": "w31",
+  "text": "raro:",
+  "start": 11.251,
+  "end": 11.514
+ },
+ {
+  "id": "w32",
+  "text": "con",
+  "start": 12.092,
+  "end": 12.243
+ },
+ {
+  "id": "w33",
+  "text": "la",
+  "start": 12.243,
+  "end": 12.395
+ },
+ {
+  "id": "w34",
+  "text": "cámara",
+  "start": 12.395,
+  "end": 12.85
+ },
+ {
+  "id": "w35",
+  "text": "frontal",
+  "start": 12.85,
+  "end": 13.154
+ },
+ {
+  "id": "w36",
+  "text": "del",
+  "start": 13.154,
+  "end": 13.305
+ },
+ {
+  "id": "w37",
+  "text": "móvil,",
+  "start": 13.305,
+  "end": 13.609
+ },
+ {
+  "id": "w38",
+  "text": "también",
+  "start": 14.009,
+  "end": 14.321
+ },
+ {
+  "id": "w39",
+  "text": "se",
+  "start": 14.321,
+  "end": 14.477
+ },
+ {
+  "id": "w40",
+  "text": "ve.",
+  "start": 14.477,
+  "end": 14.633
+ },
+ {
+  "id": "w41",
+  "text": "Cada",
+  "start": 15.38,
+  "end": 15.691
+ },
+ {
+  "id": "w42",
+  "text": "vez",
+  "start": 15.691,
+  "end": 15.847
+ },
+ {
+  "id": "w43",
+  "text": "que",
+  "start": 15.847,
+  "end": 16.003
+ },
+ {
+  "id": "w44",
+  "text": "tus",
+  "start": 16.003,
+  "end": 16.158
+ },
+ {
+  "id": "w45",
+  "text": "ojos",
+  "start": 16.158,
+  "end": 16.469
+ },
+ {
+  "id": "w46",
+  "text": "saltan,",
+  "start": 16.469,
+  "end": 16.781
+ },
+ {
+  "id": "w47",
+  "text": "pueden",
+  "start": 17.151,
+  "end": 17.448
+ },
+ {
+  "id": "w48",
+  "text": "girar",
+  "start": 17.448,
+  "end": 17.746
+ },
+ {
+  "id": "w49",
+  "text": "hasta",
+  "start": 17.746,
+  "end": 18.043
+ },
+ {
+  "id": "w50",
+  "text": "700",
+  "start": 18.043,
+  "end": 18.637
+ },
+ {
+  "id": "w51",
+  "text": "grados",
+  "start": 18.637,
+  "end": 18.934
+ },
+ {
+  "id": "w52",
+  "text": "por",
+  "start": 18.934,
+  "end": 19.083
+ },
+ {
+  "id": "w53",
+  "text": "segundo.",
+  "start": 19.083,
+  "end": 19.528
+ },
+ {
+  "id": "w54",
+  "text": "Y",
+  "start": 20.319,
+  "end": 20.451
+ },
+ {
+  "id": "w55",
+  "text": "durante",
+  "start": 20.451,
+  "end": 20.844
+ },
+ {
+  "id": "w56",
+  "text": "esa",
+  "start": 20.844,
+  "end": 21.107
+ },
+ {
+  "id": "w57",
+  "text": "fracción",
+  "start": 21.107,
+  "end": 21.369
+ },
+ {
+  "id": "w58",
+  "text": "de",
+  "start": 21.369,
+  "end": 21.501
+ },
+ {
+  "id": "w59",
+  "text": "segundo,",
+  "start": 21.501,
+  "end": 21.895
+ },
+ {
+  "id": "w60",
+  "text": "tu",
+  "start": 22.195,
+  "end": 22.333
+ },
+ {
+  "id": "w61",
+  "text": "cerebro",
+  "start": 22.333,
+  "end": 22.747
+ },
+ {
+  "id": "w62",
+  "text": "bloquea",
+  "start": 22.747,
+  "end": 23.162
+ },
+ {
+  "id": "w63",
+  "text": "la",
+  "start": 23.162,
+  "end": 23.3
+ },
+ {
+  "id": "w64",
+  "text": "visión.",
+  "start": 23.3,
+  "end": 23.576
+ },
+ {
+  "id": "w65",
+  "text": "Si",
+  "start": 24.155,
+  "end": 24.333
+ },
+ {
+  "id": "w66",
+  "text": "no,",
+  "start": 24.333,
+  "end": 24.51
+ },
+ {
+  "id": "w67",
+  "text": "lo",
+  "start": 25.167,
+  "end": 25.304
+ },
+ {
+  "id": "w68",
+  "text": "verías",
+  "start": 25.304,
+  "end": 25.715
+ },
+ {
+  "id": "w69",
+  "text": "todo",
+  "start": 25.842,
+  "end": 26.155
+ },
+ {
+  "id": "w70",
+  "text": "borroso.",
+  "start": 26.155,
+  "end": 26.625
+ },
+ {
+  "id": "w71",
+  "text": "Lo",
+  "start": 27.462,
+  "end": 27.621
+ },
+ {
+  "id": "w72",
+  "text": "hace",
+  "start": 27.621,
+  "end": 27.939
+ },
+ {
+  "id": "w73",
+  "text": "unas",
+  "start": 27.939,
+  "end": 28.257
+ },
+ {
+  "id": "w74",
+  "text": "3",
+  "start": 28.257,
+  "end": 28.416
+ },
+ {
+  "id": "w75",
+  "text": "veces",
+  "start": 28.416,
+  "end": 28.734
+ },
+ {
+  "id": "w76",
+  "text": "por",
+  "start": 28.734,
+  "end": 28.893
+ },
+ {
+  "id": "w77",
+  "text": "segundo.",
+  "start": 28.893,
+  "end": 29.37
+ },
+ {
+  "id": "w78",
+  "text": "Más",
+  "start": 30.195,
+  "end": 30.409
+ },
+ {
+  "id": "w79",
+  "text": "de",
+  "start": 30.409,
+  "end": 30.622
+ },
+ {
+  "id": "w80",
+  "text": "100.000",
+  "start": 30.622,
+  "end": 31.049
+ },
+ {
+  "id": "w81",
+  "text": "veces",
+  "start": 31.049,
+  "end": 31.476
+ },
+ {
+  "id": "w82",
+  "text": "al",
+  "start": 31.476,
+  "end": 31.69
+ },
+ {
+  "id": "w83",
+  "text": "día.",
+  "start": 31.69,
+  "end": 32.116
+ },
+ {
+  "id": "w84",
+  "text": "Y",
+  "start": 32.698,
+  "end": 32.853
+ },
+ {
+  "id": "w85",
+  "text": "el",
+  "start": 32.853,
+  "end": 33.007
+ },
+ {
+  "id": "w86",
+  "text": "corte",
+  "start": 33.007,
+  "end": 33.316
+ },
+ {
+  "id": "w87",
+  "text": "empieza",
+  "start": 33.316,
+  "end": 33.78
+ },
+ {
+  "id": "w88",
+  "text": "antes",
+  "start": 33.78,
+  "end": 34.089
+ },
+ {
+  "id": "w89",
+  "text": "de",
+  "start": 34.089,
+  "end": 34.244
+ },
+ {
+  "id": "w90",
+  "text": "que",
+  "start": 34.244,
+  "end": 34.399
+ },
+ {
+  "id": "w91",
+  "text": "el",
+  "start": 34.399,
+  "end": 34.553
+ },
+ {
+  "id": "w92",
+  "text": "ojo",
+  "start": 34.553,
+  "end": 34.862
+ },
+ {
+  "id": "w93",
+  "text": "se",
+  "start": 34.862,
+  "end": 35.017
+ },
+ {
+  "id": "w94",
+  "text": "mueva.",
+  "start": 35.017,
+  "end": 35.326
+ },
+ {
+  "id": "w95",
+  "text": "Pero",
+  "start": 36.026,
+  "end": 36.355
+ },
+ {
+  "id": "w96",
+  "text": "entonces,",
+  "start": 36.355,
+  "end": 36.849
+ },
+ {
+  "id": "w97",
+  "text": "¿por",
+  "start": 37.362,
+  "end": 37.542
+ },
+ {
+  "id": "w98",
+  "text": "qué",
+  "start": 37.542,
+  "end": 37.722
+ },
+ {
+  "id": "w99",
+  "text": "no",
+  "start": 37.722,
+  "end": 37.902
+ },
+ {
+  "id": "w100",
+  "text": "notas",
+  "start": 37.902,
+  "end": 38.262
+ },
+ {
+  "id": "w101",
+  "text": "esos",
+  "start": 38.262,
+  "end": 38.622
+ },
+ {
+  "id": "w102",
+  "text": "huecos?",
+  "start": 38.622,
+  "end": 38.982
+ },
+ {
+  "id": "w103",
+  "text": "Porque",
+  "start": 39.679,
+  "end": 40.001
+ },
+ {
+  "id": "w104",
+  "text": "tu",
+  "start": 40.001,
+  "end": 40.162
+ },
+ {
+  "id": "w105",
+  "text": "cerebro",
+  "start": 40.162,
+  "end": 40.645
+ },
+ {
+  "id": "w106",
+  "text": "los",
+  "start": 40.645,
+  "end": 40.806
+ },
+ {
+  "id": "w107",
+  "text": "tapa",
+  "start": 40.806,
+  "end": 41.129
+ },
+ {
+  "id": "w108",
+  "text": "estirando",
+  "start": 41.129,
+  "end": 41.773
+ },
+ {
+  "id": "w109",
+  "text": "lo",
+  "start": 41.773,
+  "end": 41.934
+ },
+ {
+  "id": "w110",
+  "text": "que",
+  "start": 41.934,
+  "end": 42.095
+ },
+ {
+  "id": "w111",
+  "text": "ve",
+  "start": 42.095,
+  "end": 42.256
+ },
+ {
+  "id": "w112",
+  "text": "justo",
+  "start": 42.256,
+  "end": 42.578
+ },
+ {
+  "id": "w113",
+  "text": "después.",
+  "start": 42.578,
+  "end": 42.9
+ },
+ {
+  "id": "w114",
+  "text": "Por",
+  "start": 43.507,
+  "end": 43.663
+ },
+ {
+  "id": "w115",
+  "text": "eso,",
+  "start": 43.663,
+  "end": 43.975
+ },
+ {
+  "id": "w116",
+  "text": "cuando",
+  "start": 43.975,
+  "end": 44.286
+ },
+ {
+  "id": "w117",
+  "text": "miras",
+  "start": 44.286,
+  "end": 44.598
+ },
+ {
+  "id": "w118",
+  "text": "de",
+  "start": 44.598,
+  "end": 44.753
+ },
+ {
+  "id": "w119",
+  "text": "golpe",
+  "start": 44.753,
+  "end": 45.065
+ },
+ {
+  "id": "w120",
+  "text": "un",
+  "start": 45.065,
+  "end": 45.221
+ },
+ {
+  "id": "w121",
+  "text": "reloj",
+  "start": 45.221,
+  "end": 45.532
+ },
+ {
+  "id": "w122",
+  "text": "de",
+  "start": 45.532,
+  "end": 45.688
+ },
+ {
+  "id": "w123",
+  "text": "agujas,",
+  "start": 45.688,
+  "end": 46.155
+ },
+ {
+  "id": "w124",
+  "text": "el",
+  "start": 46.679,
+  "end": 46.844
+ },
+ {
+  "id": "w125",
+  "text": "primer",
+  "start": 46.844,
+  "end": 47.172
+ },
+ {
+  "id": "w126",
+  "text": "segundo",
+  "start": 47.172,
+  "end": 47.665
+ },
+ {
+  "id": "w127",
+  "text": "parece",
+  "start": 47.665,
+  "end": 48.158
+ },
+ {
+  "id": "w128",
+  "text": "durar",
+  "start": 48.158,
+  "end": 48.487
+ },
+ {
+  "id": "w129",
+  "text": "más",
+  "start": 48.487,
+  "end": 48.651
+ },
+ {
+  "id": "w130",
+  "text": "que",
+  "start": 48.651,
+  "end": 48.815
+ },
+ {
+  "id": "w131",
+  "text": "los",
+  "start": 48.815,
+  "end": 48.98
+ },
+ {
+  "id": "w132",
+  "text": "demás.",
+  "start": 48.98,
+  "end": 49.308
+ },
+ {
+  "id": "w133",
+  "text": "¿Y",
+  "start": 50.256,
+  "end": 50.373
+ },
+ {
+  "id": "w134",
+  "text": "la",
+  "start": 50.373,
+  "end": 50.49
+ },
+ {
+  "id": "w135",
+  "text": "cámara?",
+  "start": 50.49,
+  "end": 50.842
+ },
+ {
+  "id": "w136",
+  "text": "Muestra",
+  "start": 51.376,
+  "end": 51.683
+ },
+ {
+  "id": "w137",
+  "text": "la",
+  "start": 51.683,
+  "end": 51.837
+ },
+ {
+  "id": "w138",
+  "text": "imagen",
+  "start": 51.837,
+  "end": 52.298
+ },
+ {
+  "id": "w139",
+  "text": "con",
+  "start": 52.298,
+  "end": 52.451
+ },
+ {
+  "id": "w140",
+  "text": "un",
+  "start": 52.451,
+  "end": 52.605
+ },
+ {
+  "id": "w141",
+  "text": "pequeño",
+  "start": 52.605,
+  "end": 53.066
+ },
+ {
+  "id": "w142",
+  "text": "retraso.",
+  "start": 53.066,
+  "end": 53.526
+ },
+ {
+  "id": "w143",
+  "text": "Cuando",
+  "start": 54.524,
+  "end": 54.787
+ },
+ {
+  "id": "w144",
+  "text": "tu",
+  "start": 54.787,
+  "end": 54.918
+ },
+ {
+  "id": "w145",
+  "text": "movimiento",
+  "start": 54.918,
+  "end": 55.444
+ },
+ {
+  "id": "w146",
+  "text": "llega",
+  "start": 55.444,
+  "end": 55.707
+ },
+ {
+  "id": "w147",
+  "text": "a",
+  "start": 55.707,
+  "end": 55.838
+ },
+ {
+  "id": "w148",
+  "text": "la",
+  "start": 55.838,
+  "end": 55.97
+ },
+ {
+  "id": "w149",
+  "text": "pantalla,",
+  "start": 55.97,
+  "end": 56.364
+ },
+ {
+  "id": "w150",
+  "text": "tu",
+  "start": 56.644,
+  "end": 56.783
+ },
+ {
+  "id": "w151",
+  "text": "cerebro",
+  "start": 56.783,
+  "end": 57.201
+ },
+ {
+  "id": "w152",
+  "text": "ya",
+  "start": 57.201,
+  "end": 57.34
+ },
+ {
+  "id": "w153",
+  "text": "ha",
+  "start": 57.34,
+  "end": 57.479
+ },
+ {
+  "id": "w154",
+  "text": "vuelto",
+  "start": 57.479,
+  "end": 57.757
+ },
+ {
+  "id": "w155",
+  "text": "a",
+  "start": 57.757,
+  "end": 57.896
+ },
+ {
+  "id": "w156",
+  "text": "ver.",
+  "start": 57.896,
+  "end": 58.035
+ },
+ {
+  "id": "w157",
+  "text": "Pruébalo",
+  "start": 58.688,
+  "end": 59.119
+ },
+ {
+  "id": "w158",
+  "text": "en",
+  "start": 59.119,
+  "end": 59.262
+ },
+ {
+  "id": "w159",
+  "text": "cuanto",
+  "start": 59.262,
+  "end": 59.55
+ },
+ {
+  "id": "w160",
+  "text": "acabe",
+  "start": 59.55,
+  "end": 59.981
+ },
+ {
+  "id": "w161",
+  "text": "el",
+  "start": 59.981,
+  "end": 60.125
+ },
+ {
+  "id": "w162",
+  "text": "vídeo:",
+  "start": 60.125,
+  "end": 60.556
+ },
+ {
+  "id": "w163",
+  "text": "el",
+  "start": 60.997,
+  "end": 61.146
+ },
+ {
+  "id": "w164",
+  "text": "espejo,",
+  "start": 61.146,
+  "end": 61.592
+ },
+ {
+  "id": "w165",
+  "text": "la",
+  "start": 61.968,
+  "end": 62.101
+ },
+ {
+  "id": "w166",
+  "text": "cámara…",
+  "start": 62.101,
+  "end": 62.501
+ },
+ {
+  "id": "w167",
+  "text": "y",
+  "start": 62.872,
+  "end": 63.009
+ },
+ {
+  "id": "w168",
+  "text": "el",
+  "start": 63.009,
+  "end": 63.146
+ },
+ {
+  "id": "w169",
+  "text": "reloj.",
+  "start": 63.146,
+  "end": 63.42
+ },
+ {
+  "id": "w170",
+  "text": "Nada",
+  "start": 64.014,
+  "end": 64.327
+ },
+ {
+  "id": "w171",
+  "text": "es",
+  "start": 64.327,
+  "end": 64.483
+ },
+ {
+  "id": "w172",
+  "text": "exactamente",
+  "start": 64.483,
+  "end": 65.266
+ },
+ {
+  "id": "w173",
+  "text": "como",
+  "start": 65.266,
+  "end": 65.579
+ },
+ {
+  "id": "w174",
+  "text": "parece.",
+  "start": 65.579,
+  "end": 66.048
+ }
+]

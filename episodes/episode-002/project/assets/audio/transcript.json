@@ -1,0 +1,776 @@
+[
+  {
+    "text": "Estas",
+    "start": 0.04,
+    "end": 0.43,
+    "id": "w0"
+  },
+  {
+    "text": "dos",
+    "start": 0.43,
+    "end": 0.72,
+    "id": "w1"
+  },
+  {
+    "text": "casillas",
+    "start": 0.72,
+    "end": 1.36,
+    "id": "w2"
+  },
+  {
+    "text": "son",
+    "start": 1.44,
+    "end": 1.65,
+    "id": "w3"
+  },
+  {
+    "text": "exactamente",
+    "start": 1.65,
+    "end": 2.62,
+    "id": "w4"
+  },
+  {
+    "text": "del",
+    "start": 2.62,
+    "end": 2.91,
+    "id": "w5"
+  },
+  {
+    "text": "mismo",
+    "start": 2.92,
+    "end": 3.46,
+    "id": "w6"
+  },
+  {
+    "text": "color.",
+    "start": 3.46,
+    "end": 4.09,
+    "id": "w7"
+  },
+  {
+    "text": "La",
+    "start": 4.09,
+    "end": 4.49,
+    "id": "w8"
+  },
+  {
+    "text": "A",
+    "start": 4.49,
+    "end": 4.54,
+    "id": "w9"
+  },
+  {
+    "text": "parece",
+    "start": 4.54,
+    "end": 5.09,
+    "id": "w10"
+  },
+  {
+    "text": "oscura,",
+    "start": 5.09,
+    "end": 5.68,
+    "id": "w11"
+  },
+  {
+    "text": "la",
+    "start": 6.43,
+    "end": 6.54,
+    "id": "w12"
+  },
+  {
+    "text": "Bclara,",
+    "start": 6.54,
+    "end": 7.41,
+    "id": "w13"
+  },
+  {
+    "text": "pero",
+    "start": 8.25,
+    "end": 8.4,
+    "id": "w14"
+  },
+  {
+    "text": "en",
+    "start": 8.44,
+    "end": 8.55,
+    "id": "w15"
+  },
+  {
+    "text": "tu",
+    "start": 8.55,
+    "end": 8.7,
+    "id": "w16"
+  },
+  {
+    "text": "pantalla",
+    "start": 9.09,
+    "end": 9.32,
+    "id": "w17"
+  },
+  {
+    "text": "son",
+    "start": 9.32,
+    "end": 9.55,
+    "id": "w18"
+  },
+  {
+    "text": "idénticas.¿No",
+    "start": 9.55,
+    "end": 10.67,
+    "id": "w19"
+  },
+  {
+    "text": "te",
+    "start": 10.78,
+    "end": 10.84,
+    "id": "w20"
+  },
+  {
+    "text": "lo",
+    "start": 10.84,
+    "end": 10.99,
+    "id": "w21"
+  },
+  {
+    "text": "crees?",
+    "start": 10.99,
+    "end": 11.63,
+    "id": "w22"
+  },
+  {
+    "text": "Quitemos",
+    "start": 11.69,
+    "end": 11.99,
+    "id": "w23"
+  },
+  {
+    "text": "todo",
+    "start": 11.99,
+    "end": 12.49,
+    "id": "w24"
+  },
+  {
+    "text": "lo",
+    "start": 12.49,
+    "end": 12.89,
+    "id": "w25"
+  },
+  {
+    "text": "demás.¿Lo",
+    "start": 12.89,
+    "end": 13.7,
+    "id": "w26"
+  },
+  {
+    "text": "ves?",
+    "start": 13.82,
+    "end": 14.88,
+    "id": "w27"
+  },
+  {
+    "text": "El",
+    "start": 14.88,
+    "end": 14.92,
+    "id": "w28"
+  },
+  {
+    "text": "mismo",
+    "start": 15.27,
+    "end": 15.45,
+    "id": "w29"
+  },
+  {
+    "text": "color.",
+    "start": 15.64,
+    "end": 16.28,
+    "id": "w30"
+  },
+  {
+    "text": "Ahora",
+    "start": 16.33,
+    "end": 16.68,
+    "id": "w31"
+  },
+  {
+    "text": "vuelve",
+    "start": 16.69,
+    "end": 17.15,
+    "id": "w32"
+  },
+  {
+    "text": "a",
+    "start": 17.15,
+    "end": 17.19,
+    "id": "w33"
+  },
+  {
+    "text": "mirar",
+    "start": 17.3,
+    "end": 17.55,
+    "id": "w34"
+  },
+  {
+    "text": "la",
+    "start": 17.62,
+    "end": 17.75,
+    "id": "w35"
+  },
+  {
+    "text": "escena.",
+    "start": 17.75,
+    "end": 18.44,
+    "id": "w36"
+  },
+  {
+    "text": "Aunque",
+    "start": 18.44,
+    "end": 18.51,
+    "id": "w37"
+  },
+  {
+    "text": "ya",
+    "start": 18.51,
+    "end": 19.04,
+    "id": "w38"
+  },
+  {
+    "text": "lo",
+    "start": 19.04,
+    "end": 19.41,
+    "id": "w39"
+  },
+  {
+    "text": "sabes,",
+    "start": 19.41,
+    "end": 19.74,
+    "id": "w40"
+  },
+  {
+    "text": "tu",
+    "start": 19.85,
+    "end": 19.9,
+    "id": "w41"
+  },
+  {
+    "text": "cerebro",
+    "start": 19.9,
+    "end": 20.44,
+    "id": "w42"
+  },
+  {
+    "text": "te",
+    "start": 20.44,
+    "end": 20.55,
+    "id": "w43"
+  },
+  {
+    "text": "sigue",
+    "start": 20.55,
+    "end": 20.6,
+    "id": "w44"
+  },
+  {
+    "text": "engañando.",
+    "start": 21.13,
+    "end": 22.04,
+    "id": "w45"
+  },
+  {
+    "text": "No",
+    "start": 22.08,
+    "end": 22.19,
+    "id": "w46"
+  },
+  {
+    "text": "es",
+    "start": 22.19,
+    "end": 22.34,
+    "id": "w47"
+  },
+  {
+    "text": "un",
+    "start": 22.39,
+    "end": 22.49,
+    "id": "w48"
+  },
+  {
+    "text": "fallo.",
+    "start": 22.73,
+    "end": 23.07,
+    "id": "w49"
+  },
+  {
+    "text": "Tu",
+    "start": 23.12,
+    "end": 23.23,
+    "id": "w50"
+  },
+  {
+    "text": "cerebro",
+    "start": 23.23,
+    "end": 23.75,
+    "id": "w51"
+  },
+  {
+    "text": "no",
+    "start": 23.75,
+    "end": 23.9,
+    "id": "w52"
+  },
+  {
+    "text": "se",
+    "start": 23.9,
+    "end": 24.05,
+    "id": "w53"
+  },
+  {
+    "text": "limita",
+    "start": 24.05,
+    "end": 24.49,
+    "id": "w54"
+  },
+  {
+    "text": "a",
+    "start": 24.49,
+    "end": 24.56,
+    "id": "w55"
+  },
+  {
+    "text": "medir",
+    "start": 24.56,
+    "end": 24.93,
+    "id": "w56"
+  },
+  {
+    "text": "la",
+    "start": 24.93,
+    "end": 25.08,
+    "id": "w57"
+  },
+  {
+    "text": "luz",
+    "start": 25.08,
+    "end": 25.27,
+    "id": "w58"
+  },
+  {
+    "text": "que",
+    "start": 25.35,
+    "end": 25.52,
+    "id": "w59"
+  },
+  {
+    "text": "le",
+    "start": 25.52,
+    "end": 25.6,
+    "id": "w60"
+  },
+  {
+    "text": "llega,",
+    "start": 26.04,
+    "end": 26.19,
+    "id": "w61"
+  },
+  {
+    "text": "intenta",
+    "start": 26.53,
+    "end": 26.7,
+    "id": "w62"
+  },
+  {
+    "text": "adivinar",
+    "start": 26.7,
+    "end": 27.38,
+    "id": "w63"
+  },
+  {
+    "text": "el",
+    "start": 27.47,
+    "end": 27.48,
+    "id": "w64"
+  },
+  {
+    "text": "color",
+    "start": 27.48,
+    "end": 27.69,
+    "id": "w65"
+  },
+  {
+    "text": "real",
+    "start": 27.88,
+    "end": 28.16,
+    "id": "w66"
+  },
+  {
+    "text": "de",
+    "start": 28.19,
+    "end": 28.32,
+    "id": "w67"
+  },
+  {
+    "text": "las",
+    "start": 28.53,
+    "end": 28.56,
+    "id": "w68"
+  },
+  {
+    "text": "cosas.",
+    "start": 28.56,
+    "end": 29.2,
+    "id": "w69"
+  },
+  {
+    "text": "Ycuando",
+    "start": 29.2,
+    "end": 29.76,
+    "id": "w70"
+  },
+  {
+    "text": "ve",
+    "start": 29.76,
+    "end": 29.89,
+    "id": "w71"
+  },
+  {
+    "text": "una",
+    "start": 29.94,
+    "end": 30.11,
+    "id": "w72"
+  },
+  {
+    "text": "sombra,",
+    "start": 30.22,
+    "end": 30.8,
+    "id": "w73"
+  },
+  {
+    "text": "la",
+    "start": 30.8,
+    "end": 30.94,
+    "id": "w74"
+  },
+  {
+    "text": "descuenta.",
+    "start": 30.98,
+    "end": 31.88,
+    "id": "w75"
+  },
+  {
+    "text": "Una",
+    "start": 31.88,
+    "end": 32.32,
+    "id": "w76"
+  },
+  {
+    "text": "hoja",
+    "start": 32.32,
+    "end": 32.48,
+    "id": "w77"
+  },
+  {
+    "text": "blanca",
+    "start": 32.48,
+    "end": 32.96,
+    "id": "w78"
+  },
+  {
+    "text": "en",
+    "start": 32.96,
+    "end": 33.12,
+    "id": "w79"
+  },
+  {
+    "text": "sombra",
+    "start": 33.12,
+    "end": 33.49,
+    "id": "w80"
+  },
+  {
+    "text": "puede",
+    "start": 33.6,
+    "end": 33.72,
+    "id": "w81"
+  },
+  {
+    "text": "reflejar",
+    "start": 33.96,
+    "end": 34.48,
+    "id": "w82"
+  },
+  {
+    "text": "menos",
+    "start": 34.63,
+    "end": 34.77,
+    "id": "w83"
+  },
+  {
+    "text": "luz",
+    "start": 34.84,
+    "end": 35.04,
+    "id": "w84"
+  },
+  {
+    "text": "que",
+    "start": 35.04,
+    "end": 35.25,
+    "id": "w85"
+  },
+  {
+    "text": "una",
+    "start": 35.25,
+    "end": 35.46,
+    "id": "w86"
+  },
+  {
+    "text": "negra",
+    "start": 35.46,
+    "end": 35.81,
+    "id": "w87"
+  },
+  {
+    "text": "al",
+    "start": 35.81,
+    "end": 35.95,
+    "id": "w88"
+  },
+  {
+    "text": "sol,",
+    "start": 35.95,
+    "end": 36.19,
+    "id": "w89"
+  },
+  {
+    "text": "y",
+    "start": 36.3,
+    "end": 36.37,
+    "id": "w90"
+  },
+  {
+    "text": "aún",
+    "start": 36.37,
+    "end": 36.55,
+    "id": "w91"
+  },
+  {
+    "text": "así",
+    "start": 36.62,
+    "end": 36.79,
+    "id": "w92"
+  },
+  {
+    "text": "la",
+    "start": 36.79,
+    "end": 36.93,
+    "id": "w93"
+  },
+  {
+    "text": "vez",
+    "start": 36.93,
+    "end": 37.14,
+    "id": "w94"
+  },
+  {
+    "text": "blanca.",
+    "start": 37.14,
+    "end": 37.88,
+    "id": "w95"
+  },
+  {
+    "text": "Los",
+    "start": 37.88,
+    "end": 38.02,
+    "id": "w96"
+  },
+  {
+    "text": "científicos",
+    "start": 38.41,
+    "end": 39.23,
+    "id": "w97"
+  },
+  {
+    "text": "creen",
+    "start": 39.35,
+    "end": 39.55,
+    "id": "w98"
+  },
+  {
+    "text": "que",
+    "start": 39.55,
+    "end": 39.59,
+    "id": "w99"
+  },
+  {
+    "text": "este",
+    "start": 39.72,
+    "end": 39.92,
+    "id": "w100"
+  },
+  {
+    "text": "mismo",
+    "start": 40.03,
+    "end": 40.23,
+    "id": "w101"
+  },
+  {
+    "text": "truco",
+    "start": 40.35,
+    "end": 40.52,
+    "id": "w102"
+  },
+  {
+    "text": "dividió",
+    "start": 40.6,
+    "end": 40.91,
+    "id": "w103"
+  },
+  {
+    "text": "a",
+    "start": 40.97,
+    "end": 41.02,
+    "id": "w104"
+  },
+  {
+    "text": "internet",
+    "start": 41.02,
+    "end": 41.45,
+    "id": "w105"
+  },
+  {
+    "text": "en",
+    "start": 41.54,
+    "end": 41.63,
+    "id": "w106"
+  },
+  {
+    "text": "2015,",
+    "start": 41.63,
+    "end": 42.49,
+    "id": "w107"
+  },
+  {
+    "text": "con",
+    "start": 42.49,
+    "end": 42.67,
+    "id": "w108"
+  },
+  {
+    "text": "un",
+    "start": 42.67,
+    "end": 42.78,
+    "id": "w109"
+  },
+  {
+    "text": "vestido.",
+    "start": 42.82,
+    "end": 43.26,
+    "id": "w110"
+  },
+  {
+    "text": "Último",
+    "start": 43.45,
+    "end": 43.78,
+    "id": "w111"
+  },
+  {
+    "text": "reto.",
+    "start": 43.83,
+    "end": 44.36,
+    "id": "w112"
+  },
+  {
+    "text": "En",
+    "start": 44.36,
+    "end": 44.5,
+    "id": "w113"
+  },
+  {
+    "text": "esta",
+    "start": 44.61,
+    "end": 44.98,
+    "id": "w114"
+  },
+  {
+    "text": "escena",
+    "start": 45.1,
+    "end": 45.6,
+    "id": "w115"
+  },
+  {
+    "text": "hay",
+    "start": 45.92,
+    "end": 46.09,
+    "id": "w116"
+  },
+  {
+    "text": "más",
+    "start": 46.21,
+    "end": 46.3,
+    "id": "w117"
+  },
+  {
+    "text": "casillas",
+    "start": 46.51,
+    "end": 46.87,
+    "id": "w118"
+  },
+  {
+    "text": "de",
+    "start": 46.87,
+    "end": 47.01,
+    "id": "w119"
+  },
+  {
+    "text": "ese",
+    "start": 47.01,
+    "end": 47.22,
+    "id": "w120"
+  },
+  {
+    "text": "mismo",
+    "start": 47.22,
+    "end": 47.58,
+    "id": "w121"
+  },
+  {
+    "text": "color.¿Cuántas",
+    "start": 47.58,
+    "end": 48.71,
+    "id": "w122"
+  },
+  {
+    "text": "encuentras?",
+    "start": 48.71,
+    "end": 49.46,
+    "id": "w123"
+  },
+  {
+    "text": "Nada",
+    "start": 49.46,
+    "end": 49.78,
+    "id": "w124"
+  },
+  {
+    "text": "es",
+    "start": 49.78,
+    "end": 50.03,
+    "id": "w125"
+  },
+  {
+    "text": "exactamente",
+    "start": 50.37,
+    "end": 50.84,
+    "id": "w126"
+  },
+  {
+    "text": "como",
+    "start": 50.84,
+    "end": 51.12,
+    "id": "w127"
+  },
+  {
+    "text": "parece.",
+    "start": 51.12,
+    "end": 51.56,
+    "id": "w128"
+  }
+]

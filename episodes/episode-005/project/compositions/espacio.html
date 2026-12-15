@@ -1,0 +1,108 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .ov { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; will-change: transform, opacity; }
+    .sg { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+    .shadow { text-shadow: 0 4px 22px rgba(11,18,32,.95), 0 1px 3px rgba(11,18,32,1); }
+    #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 46% 44%, rgba(11,18,32,0) 55%, rgba(11,18,32,.55) 100%); }
+
+    #hook { left: 50px; top: 300px; width: 860px; text-align: center; opacity: 1; visibility: visible; }
+    #hook .l1 { font-size: 84px; line-height: 1.02; color: #E9EEF4; letter-spacing: .01em; }
+    #hook .l2 { display: inline-block; white-space: nowrap; font-size: 150px; line-height: 1.0; color: #E7A94B; margin-top: 8px; transform-origin: 50% 60%; }
+
+    #q { font-size: 220px; color: #E7A94B; line-height: 1; text-shadow: 0 0 40px rgba(231,169,75,.55), 0 4px 18px rgba(11,18,32,.9); transform-origin: 50% 50%; }
+
+    #counter { left: 70px; top: 300px; padding: 18px 28px 16px; border-radius: 18px; background: rgba(11,18,32,.55); border: 2px solid rgba(233,238,244,.16); }
+    #counter .lab { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .16em; color: #E9EEF4; opacity: .82; }
+    #cval { display: block; font-size: 118px; line-height: 1.02; color: #E7A94B; transform-origin: 0 60%; text-shadow: 0 0 26px rgba(231,169,75,.4); }
+    #frost { left: 62px; top: 292px; width: 470px; height: 196px; border-radius: 22px; border: 3px solid #20C8E8; box-shadow: 0 0 34px rgba(32,200,232,.45), inset 0 0 30px rgba(32,200,232,.18); }
+    #frost span { position: absolute; right: 22px; top: -22px; background: #0B1220; padding: 2px 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .14em; color: #20C8E8; }
+
+    #era { left: 70px; top: 300px; }
+    #era .a { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 46px; color: #E9EEF4; letter-spacing: .02em; }
+    #era .b { display: block; font-size: 104px; line-height: 1.0; color: #E7A94B; text-shadow: 0 0 26px rgba(231,169,75,.4), 0 4px 18px rgba(11,18,32,.9); }
+
+    .arrlab { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .12em; white-space: nowrap; }
+    #lMoon { color: #A9B6C8; } #lSun { color: #E7A94B; text-shadow: 0 0 18px rgba(231,169,75,.4), 0 3px 12px rgba(11,18,32,.95); }
+
+    #escala { left: 80px; top: 1236px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .12em; color: #E9EEF4; }
+    #escala::before { content: ""; display: inline-block; width: 36px; height: 2px; background: #20C8E8; vertical-align: middle; margin-right: 14px; }
+    #escala span { opacity: .78; }
+
+    #swBg { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: radial-gradient(ellipse 70% 55% at 46% 50%, #152B42 0%, #0B1220 75%); }
+    svg.ov { width: 1080px; height: 1920px; }
+
+    #tlNow { left: 0; top: 1176px; width: 940px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 50px; color: #E9EEF4; }
+    #tlStart { left: 84px; top: 1150px; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 28px; color: #E9EEF4; opacity: .7; }
+    #tlBr { left: 110px; top: 1004px; width: 543px; text-align: center; font-size: 42px; color: #E7A94B; text-shadow: 0 0 18px rgba(231,169,75,.35); }
+    #tlEnd { left: 560px; top: 1062px; width: 380px; text-align: right; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: #20C8E8; }
+
+    #ckLab { left: 0; top: 1020px; width: 940px; }
+    #ckLab .c { position: absolute; top: 0; width: 360px; text-align: center; }
+    #ckLab .t { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: .16em; }
+    #ckLab .v { display: block; font-size: 84px; line-height: 1.05; }
+    #big60 { left: 30px; top: 300px; width: 880px; text-align: center; white-space: nowrap; font-size: 150px; line-height: 1; color: #E7A94B; transform-origin: 50% 50%; text-shadow: 0 0 46px rgba(231,169,75,.5), 0 4px 18px rgba(11,18,32,.9); }
+
+    #logo { left: 50px; top: 330px; width: 840px; text-align: center; }
+    #logo .m { white-space: nowrap; font-size: 84px; letter-spacing: .06em; color: #E9EEF4; line-height: 1; }
+    #logoLine { width: 380px; height: 2px; margin: 26px auto 22px; background: #20C8E8; box-shadow: 0 0 14px rgba(32,200,232,.7); }
+    #logo .s { font-family: "Inter", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .04em; color: #E9EEF4; opacity: .84; }
+    #hit { left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 70% 50% at 46% 45%, rgba(231,169,75,.55), rgba(231,169,75,0) 70%); mix-blend-mode: screen; }
+    #flash { left: 70px; top: 230px; width: 800px; height: 420px; background: radial-gradient(ellipse at center, rgba(32,200,232,.32), rgba(32,200,232,0) 65%); }
+  </style>
+  <div id="root" data-composition-id="espacio" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="vig"></div>
+    <div id="swBg"></div>
+    <svg id="swing" class="ov" viewBox="0 0 1080 1920"></svg>
+    <svg id="balance" class="ov" viewBox="0 0 1080 1920">
+      <text x="220" y="405" fill="#E7A94B" font-family="Space Grotesk" font-weight="700" font-size="34" letter-spacing="4" text-anchor="middle">SOL</text>
+      <text x="720" y="405" fill="#A9B6C8" font-family="Space Grotesk" font-weight="700" font-size="34" letter-spacing="4" text-anchor="middle">LUNA</text>
+    </svg>
+    <svg id="tline" class="ov" viewBox="0 0 1080 1920"></svg>
+    <div id="tlStart" class="ov">hace 2.000 M</div>
+    <div id="tlBr" class="ov sg">+1.000 millones de años</div>
+    <div id="tlEnd" class="ov">hace 600 millones de años</div>
+    <div id="tlNow" class="ov shadow">hace 2.000 millones de años</div>
+    <svg id="clocks" class="ov" viewBox="0 0 1080 1920"></svg>
+    <div id="ckLab" class="ov">
+      <div class="c" style="left: 70px"><span class="t" style="color:#E9EEF4">HOY</span><span id="ck1val" class="v sg" style="color:#E9EEF4">24 h</span></div>
+      <div class="c" style="left: 480px"><span class="t" style="color:#E7A94B">SIN ESA PAUSA</span><span id="ck2val" class="v sg" style="color:#E7A94B">24 h</span></div>
+    </div>
+    <div id="hook" class="ov sg shadow"><div class="l1">TU DÍA DEBERÍA<br>DURAR</div><div id="hook60" class="l2">+60 HORAS</div></div>
+    <div id="q" class="ov sg">?</div>
+    <div id="era" class="ov shadow"><span class="a">hace</span><span class="b sg">2.000 millones</span><span class="a">de años</span></div>
+    <div id="frost" class="ov"><span>ATASCADO</span></div>
+    <div id="counter" class="ov"><span class="lab">DURACIÓN DEL DÍA</span><span id="cval" class="sg">— h</span></div>
+    <div id="lMoon" class="ov arrlab shadow">← FRENO DE LA LUNA</div>
+    <div id="lSun" class="ov arrlab">EMPUJE DEL SOL →</div>
+    <div id="escala" class="ov shadow"><span>ESCALA EXAGERADA</span></div>
+    <div id="big60" class="ov sg">+60 HORAS</div>
+    <div id="hit" class="ov"></div>
+    <div id="flash" class="ov"></div>
+    <div id="logo" class="ov sg"><div class="m">MENTE Y MUNDO</div><div id="logoLine"></div><div class="s">Nada es exactamente como parece</div></div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.espacio = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/espacio.js", document.baseURI).href);
+        var ids = ["hook", "hook60", "q", "counter", "cval", "frost", "era", "lMoon", "lSun", "escala", "swBg", "swing", "balance", "tline", "tlNow", "tlBr", "tlEnd", "tlStart", "clocks", "ckLab", "ck1val", "ck2val", "big60", "hit", "logo", "logoLine", "flash"];
+        var refs = {}; ids.forEach(function (k) { refs[k] = q(k); });
+        await mod.build(q("gl"), refs);
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["espacio"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

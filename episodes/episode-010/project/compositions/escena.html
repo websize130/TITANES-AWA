@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #defs { position: absolute; width: 0; height: 0; }
+    #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    #grain { position: absolute; inset: 0; opacity: .085; mix-blend-mode: overlay; pointer-events: none; }
+    #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(11,18,32,0) 55%, rgba(11,18,32,.62) 100%); }
+    #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; background: linear-gradient(180deg, rgba(11,18,32,.5) 0%, rgba(11,18,32,.18) 60%, rgba(11,18,32,0) 100%); }
+    #ui { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg id="defs" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" overflow="hidden"></svg>
+    <div id="vig"></div>
+    <div id="topfade"></div>
+    <div id="grain"></div>
+    <div id="ui"></div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.escena = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/escena.js", document.baseURI).href);
+        await mod.build(q("stage"), { ui: q("ui"), grain: q("grain"), defs: q("defs") });
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["escena"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

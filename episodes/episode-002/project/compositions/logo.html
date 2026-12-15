@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #marca { position: absolute; left: 0; width: 940px; top: 760px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 104px; letter-spacing: .06em; color: #E9EEF4; line-height: 1; }
+    #linea { position: absolute; left: 270px; width: 400px; top: 900px; height: 2px; background: #20C8E8; transform-origin: 50% 50%; }
+    #eslogan { position: absolute; left: 0; width: 940px; top: 935px; text-align: center; font-family: "Inter", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: .04em; color: #E9EEF4; opacity: .82; }
+    #destello { position: absolute; left: 120px; width: 700px; top: 700px; height: 240px; background: radial-gradient(ellipse at center, rgba(32,200,232,.30), rgba(32,200,232,0) 65%); }
+  </style>
+  <div id="root" data-composition-id="logo" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="destello"></div>
+    <div id="marca">MENTE Y MUNDO</div>
+    <div id="linea"></div>
+    <div id="eslogan">Nada es exactamente como parece</div>
+  </div>
+  <script>
+    (function () {
+      var E = [0.16, 1, 0.3, 1];
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#marca", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.35);
+      tl.fromTo("#linea", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.8);
+      tl.fromTo("#destello", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.1, duration: 0.6, ease: "power2.out" }, 0.75);
+      tl.to("#destello", { opacity: 0.25, duration: 1.4, ease: "power2.inOut" }, 1.35);
+      tl.fromTo("#eslogan", { opacity: 0, y: 14 }, { opacity: 0.82, y: 0, duration: 0.6, ease: "power3.out" }, 1.1);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["logo"] = tl;
+    })();
+  </script>
+</template>

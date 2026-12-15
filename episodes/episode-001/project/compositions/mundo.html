@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("assets/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1220; }
+    #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .lab { position: absolute; left: 0; top: 0; opacity: 0; font-family: "Space Grotesk", sans-serif; font-weight: 700; color: #E7A94B; white-space: nowrap;
+      text-shadow: 0 0 18px rgba(231,169,75,.45), 0 2px 10px rgba(11,18,32,.9); letter-spacing: .01em; }
+    .lab small { display: block; font-weight: 500; font-size: .42em; letter-spacing: .14em; color: #E9EEF4; opacity: .8; margin-top: 6px; }
+    .fixed { transform: none; }
+    #y2010, #y2022 { left: 140px; top: 290px; font-size: 104px; }
+    #gps { left: 140px; top: 300px; font-size: 72px; }
+    #cm33 { font-size: 76px; } #mm1 { font-size: 72px; } #km { font-size: 84px; } #vida { font-size: 66px; }
+    #dip { position: absolute; inset: 0; background: #0B1220; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="mundo" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="y2010" class="lab fixed">2010<small>DOS RELOJES ATÓMICOS</small></div>
+    <div id="cm33" class="lab">33 cm</div>
+    <div id="y2022" class="lab fixed">2022<small>UNA NUBE DE ÁTOMOS</small></div>
+    <div id="mm1" class="lab">1 mm</div>
+    <div id="vida" class="lab">&lt; 0,000001 s<small>EN TODA UNA VIDA</small></div>
+    <div id="gps" class="lab fixed">+0,000038 s<small>CADA DÍA · RELOJES GPS</small></div>
+    <div id="km" class="lab">≈ km<small>ERROR EN UN SOLO DÍA</small></div>
+    <div id="dip"></div>
+  </div>
+  <script>
+    (function () {
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      var mod = null, last = 0;
+      var q = function (id) { return document.getElementById(id); };
+      window.addEventListener("hf-seek", function (e) { last = e.detail.time; if (mod) mod.renderAt(last); });
+      window.__hf.buildReady.mundo = (async function () {
+        await document.fonts.ready;
+        mod = await import(new URL("assets/mundo.js", document.baseURI).href);
+        await mod.build(q("gl"), { y2010: q("y2010"), cm33: q("cm33"), y2022: q("y2022"), mm1: q("mm1"), vida: q("vida"), gps: q("gps"), km: q("km"), dip: q("dip") });
+        mod.renderAt(last);
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["mundo"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

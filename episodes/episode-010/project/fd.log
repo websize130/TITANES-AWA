@@ -1,0 +1,43 @@
+
+|
+•   claude-code_2-1-347_agent  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/anthropics/skills.git
+[?25h[?25l|
+•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…...[1G[Jo  Cloning repository…...[1G[JO  Cloning repository…...[1G[J0  Cloning repository…...[1G[J•  Cloning repository…...[1G[Jo  Cloning repository…...[1G[JO  Cloning repository…...[1G[J0  Cloning repository…...[1G[J•  Cloning repository…...[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[Jo  Repository cloned
+[?25h[?25l|
+[1G[Jo  Found 20 skills
+[?25h|
+•  Selected 1 skill: frontend-design
+
+|
+o  Installation Summary -----------------------------------------+
+|                                                                |
+|                                                                |
+|  Example Skills                                                |
+|                                                                |
+|  ./.agents/skills/frontend-design                              |
+|    universal: Amp, Cline, Codex, Cursor, Deep Agents +17 more  |
+|    symlink → Claude Code                                       |
+|                                                                |
++----------------------------------------------------------------+
+|
+!  [SKILLS_AUDIT_SKIPPED] Skipped security assessments for anthropics/skills: GitHub did not confirm it is public, often because of a rate limit
+|  ╰▶ fix: Set GITHUB_TOKEN or run gh auth login so GitHub can confirm it
+[?25l|
+[1G[J•  Installing skills…[1G[Jo  Installing skills…[1G[Jo  Installation complete
+[?25h
+|
+o  Installed 1 skill --------------------------------------------+
+|                                                                |
+|                                                                |
+|  Example Skills                                                |
+|  ✓ ./.agents/skills/frontend-design                            |
+|    universal: Amp, Cline, Codex, Cursor, Deep Agents +17 more  |
+|    symlinked: Claude Code                                      |
+|                                                                |
++----------------------------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

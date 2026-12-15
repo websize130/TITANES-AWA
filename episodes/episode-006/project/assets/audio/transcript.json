@@ -1,0 +1,1040 @@
+[
+  {
+    "text": "El",
+    "start": 0.04,
+    "end": 0.21,
+    "id": "w0"
+  },
+  {
+    "text": "Mediterráneo",
+    "start": 0.7,
+    "end": 1.48,
+    "id": "w1"
+  },
+  {
+    "text": "estuvo",
+    "start": 1.48,
+    "end": 2.08,
+    "id": "w2"
+  },
+  {
+    "text": "casi",
+    "start": 2.12,
+    "end": 2.53,
+    "id": "w3"
+  },
+  {
+    "text": "seco",
+    "start": 2.53,
+    "end": 2.98,
+    "id": "w4"
+  },
+  {
+    "text": "y",
+    "start": 2.98,
+    "end": 3.13,
+    "id": "w5"
+  },
+  {
+    "text": "se",
+    "start": 3.13,
+    "end": 3.18,
+    "id": "w6"
+  },
+  {
+    "text": "volvió",
+    "start": 3.18,
+    "end": 3.54,
+    "id": "w7"
+  },
+  {
+    "text": "a",
+    "start": 3.54,
+    "end": 3.6,
+    "id": "w8"
+  },
+  {
+    "text": "llenar",
+    "start": 3.6,
+    "end": 4,
+    "id": "w9"
+  },
+  {
+    "text": "en",
+    "start": 4,
+    "end": 4.12,
+    "id": "w10"
+  },
+  {
+    "text": "menos",
+    "start": 4.12,
+    "end": 4.41,
+    "id": "w11"
+  },
+  {
+    "text": "de",
+    "start": 4.41,
+    "end": 4.53,
+    "id": "w12"
+  },
+  {
+    "text": "dos",
+    "start": 4.53,
+    "end": 4.71,
+    "id": "w13"
+  },
+  {
+    "text": "años.",
+    "start": 4.72,
+    "end": 5,
+    "id": "w14"
+  },
+  {
+    "text": "Este",
+    "start": 5.04,
+    "end": 5.31,
+    "id": "w15"
+  },
+  {
+    "text": "mar",
+    "start": 5.31,
+    "end": 5.54,
+    "id": "w16"
+  },
+  {
+    "text": "pierde",
+    "start": 5.7,
+    "end": 6,
+    "id": "w17"
+  },
+  {
+    "text": "más",
+    "start": 6,
+    "end": 6.23,
+    "id": "w18"
+  },
+  {
+    "text": "agua",
+    "start": 6.23,
+    "end": 6.54,
+    "id": "w19"
+  },
+  {
+    "text": "por",
+    "start": 6.54,
+    "end": 6.77,
+    "id": "w20"
+  },
+  {
+    "text": "evaporación",
+    "start": 6.77,
+    "end": 7.56,
+    "id": "w21"
+  },
+  {
+    "text": "de",
+    "start": 7.56,
+    "end": 7.78,
+    "id": "w22"
+  },
+  {
+    "text": "la",
+    "start": 7.78,
+    "end": 7.92,
+    "id": "w23"
+  },
+  {
+    "text": "que",
+    "start": 8.13,
+    "end": 8.16,
+    "id": "w24"
+  },
+  {
+    "text": "le",
+    "start": 8.16,
+    "end": 8.31,
+    "id": "w25"
+  },
+  {
+    "text": "llega.",
+    "start": 8.31,
+    "end": 9,
+    "id": "w26"
+  },
+  {
+    "text": "Si",
+    "start": 9.04,
+    "end": 9.16,
+    "id": "w27"
+  },
+  {
+    "text": "hoy",
+    "start": 9.17,
+    "end": 9.39,
+    "id": "w28"
+  },
+  {
+    "text": "se",
+    "start": 9.4,
+    "end": 9.56,
+    "id": "w29"
+  },
+  {
+    "text": "cerrará",
+    "start": 9.7,
+    "end": 10.1,
+    "id": "w30"
+  },
+  {
+    "text": "Gibraltar,",
+    "start": 10.1,
+    "end": 11,
+    "id": "w31"
+  },
+  {
+    "text": "se",
+    "start": 11,
+    "end": 11.14,
+    "id": "w32"
+  },
+  {
+    "text": "secaría",
+    "start": 11.14,
+    "end": 11.56,
+    "id": "w33"
+  },
+  {
+    "text": "en",
+    "start": 11.56,
+    "end": 11.845,
+    "id": "w34"
+  },
+  {
+    "text": "poco",
+    "start": 11.845,
+    "end": 12.13,
+    "id": "w35"
+  },
+  {
+    "text": "más",
+    "start": 12.13,
+    "end": 12.3,
+    "id": "w36"
+  },
+  {
+    "text": "de",
+    "start": 12.3,
+    "end": 12.44,
+    "id": "w37"
+  },
+  {
+    "text": "mil",
+    "start": 12.44,
+    "end": 12.66,
+    "id": "w38"
+  },
+  {
+    "text": "años",
+    "start": 12.66,
+    "end": 13,
+    "id": "w39"
+  },
+  {
+    "text": "y",
+    "start": 13.04,
+    "end": 13.07,
+    "id": "w40"
+  },
+  {
+    "text": "hace",
+    "start": 13.07,
+    "end": 13.37,
+    "id": "w41"
+  },
+  {
+    "text": "unos",
+    "start": 13.37,
+    "end": 13.7,
+    "id": "w42"
+  },
+  {
+    "text": "5",
+    "start": 13.7,
+    "end": 13.9,
+    "id": "w43"
+  },
+  {
+    "text": "millones",
+    "start": 13.9,
+    "end": 14.51,
+    "id": "w44"
+  },
+  {
+    "text": "y",
+    "start": 14.51,
+    "end": 14.58,
+    "id": "w45"
+  },
+  {
+    "text": "medio",
+    "start": 14.58,
+    "end": 14.89,
+    "id": "w46"
+  },
+  {
+    "text": "de",
+    "start": 14.97,
+    "end": 15.08,
+    "id": "w47"
+  },
+  {
+    "text": "años",
+    "start": 15.12,
+    "end": 15.39,
+    "id": "w48"
+  },
+  {
+    "text": "pasó.",
+    "start": 15.45,
+    "end": 15.97,
+    "id": "w49"
+  },
+  {
+    "text": "El",
+    "start": 16.04,
+    "end": 16.14,
+    "id": "w50"
+  },
+  {
+    "text": "Mediterráneo",
+    "start": 16.65,
+    "end": 17,
+    "id": "w51"
+  },
+  {
+    "text": "se",
+    "start": 17,
+    "end": 17.14,
+    "id": "w52"
+  },
+  {
+    "text": "convirtió",
+    "start": 17.14,
+    "end": 17.78,
+    "id": "w53"
+  },
+  {
+    "text": "en",
+    "start": 17.78,
+    "end": 17.89,
+    "id": "w54"
+  },
+  {
+    "text": "un",
+    "start": 17.97,
+    "end": 18.06,
+    "id": "w55"
+  },
+  {
+    "text": "salar",
+    "start": 18.06,
+    "end": 18.39,
+    "id": "w56"
+  },
+  {
+    "text": "gigante",
+    "start": 18.45,
+    "end": 19,
+    "id": "w57"
+  },
+  {
+    "text": "2",
+    "start": 19.13,
+    "end": 19.26,
+    "id": "w58"
+  },
+  {
+    "text": "kilómetros",
+    "start": 19.27,
+    "end": 20.17,
+    "id": "w59"
+  },
+  {
+    "text": "por",
+    "start": 20.17,
+    "end": 20.43,
+    "id": "w60"
+  },
+  {
+    "text": "debajo",
+    "start": 20.44,
+    "end": 21,
+    "id": "w61"
+  },
+  {
+    "text": "del",
+    "start": 21,
+    "end": 21.19,
+    "id": "w62"
+  },
+  {
+    "text": "nivel",
+    "start": 21.19,
+    "end": 21.6,
+    "id": "w63"
+  },
+  {
+    "text": "del",
+    "start": 21.6,
+    "end": 21.71,
+    "id": "w64"
+  },
+  {
+    "text": "mar,",
+    "start": 21.78,
+    "end": 22,
+    "id": "w65"
+  },
+  {
+    "text": "hasta",
+    "start": 22.04,
+    "end": 22.26,
+    "id": "w66"
+  },
+  {
+    "text": "que",
+    "start": 22.29,
+    "end": 22.41,
+    "id": "w67"
+  },
+  {
+    "text": "el",
+    "start": 22.41,
+    "end": 22.51,
+    "id": "w68"
+  },
+  {
+    "text": "Atlántico",
+    "start": 22.66,
+    "end": 22.96,
+    "id": "w69"
+  },
+  {
+    "text": "encontró",
+    "start": 22.96,
+    "end": 23.37,
+    "id": "w70"
+  },
+  {
+    "text": "un",
+    "start": 23.37,
+    "end": 23.47,
+    "id": "w71"
+  },
+  {
+    "text": "camino.",
+    "start": 23.47,
+    "end": 24,
+    "id": "w72"
+  },
+  {
+    "text": "Primero",
+    "start": 24.04,
+    "end": 24.53,
+    "id": "w73"
+  },
+  {
+    "text": "entró",
+    "start": 24.7,
+    "end": 24.9,
+    "id": "w74"
+  },
+  {
+    "text": "un",
+    "start": 24.9,
+    "end": 25.03,
+    "id": "w75"
+  },
+  {
+    "text": "hilo",
+    "start": 25.09,
+    "end": 25.35,
+    "id": "w76"
+  },
+  {
+    "text": "de",
+    "start": 25.35,
+    "end": 25.5,
+    "id": "w77"
+  },
+  {
+    "text": "agua,",
+    "start": 25.5,
+    "end": 26,
+    "id": "w78"
+  },
+  {
+    "text": "quizá",
+    "start": 26,
+    "end": 26.39,
+    "id": "w79"
+  },
+  {
+    "text": "durante",
+    "start": 26.45,
+    "end": 26.58,
+    "id": "w80"
+  },
+  {
+    "text": "miles",
+    "start": 27.14,
+    "end": 27.45,
+    "id": "w81"
+  },
+  {
+    "text": "de",
+    "start": 27.45,
+    "end": 27.62,
+    "id": "w82"
+  },
+  {
+    "text": "años,",
+    "start": 27.62,
+    "end": 28,
+    "id": "w83"
+  },
+  {
+    "text": "pero",
+    "start": 28.04,
+    "end": 28.35,
+    "id": "w84"
+  },
+  {
+    "text": "el",
+    "start": 28.35,
+    "end": 28.52,
+    "id": "w85"
+  },
+  {
+    "text": "agua",
+    "start": 28.7,
+    "end": 28.87,
+    "id": "w86"
+  },
+  {
+    "text": "excavaba",
+    "start": 28.87,
+    "end": 29.56,
+    "id": "w87"
+  },
+  {
+    "text": "el",
+    "start": 29.56,
+    "end": 29.73,
+    "id": "w88"
+  },
+  {
+    "text": "paso",
+    "start": 29.73,
+    "end": 30.08,
+    "id": "w89"
+  },
+  {
+    "text": "y",
+    "start": 30.08,
+    "end": 30.14,
+    "id": "w90"
+  },
+  {
+    "text": "cuanto",
+    "start": 30.14,
+    "end": 30.55,
+    "id": "w91"
+  },
+  {
+    "text": "más",
+    "start": 30.69,
+    "end": 30.79,
+    "id": "w92"
+  },
+  {
+    "text": "excavaba,",
+    "start": 31.13,
+    "end": 31.8,
+    "id": "w93"
+  },
+  {
+    "text": "más",
+    "start": 31.8,
+    "end": 32.06,
+    "id": "w94"
+  },
+  {
+    "text": "entraba.",
+    "start": 32.06,
+    "end": 33,
+    "id": "w95"
+  },
+  {
+    "text": "Al",
+    "start": 33.04,
+    "end": 33.13,
+    "id": "w96"
+  },
+  {
+    "text": "final,",
+    "start": 33.13,
+    "end": 33.6,
+    "id": "w97"
+  },
+  {
+    "text": "por",
+    "start": 33.7,
+    "end": 33.79,
+    "id": "w98"
+  },
+  {
+    "text": "Gibraltar",
+    "start": 33.8,
+    "end": 34.4,
+    "id": "w99"
+  },
+  {
+    "text": "pasaban",
+    "start": 34.4,
+    "end": 34.87,
+    "id": "w100"
+  },
+  {
+    "text": "cientos",
+    "start": 34.87,
+    "end": 35.34,
+    "id": "w101"
+  },
+  {
+    "text": "de",
+    "start": 35.34,
+    "end": 35.47,
+    "id": "w102"
+  },
+  {
+    "text": "ríos",
+    "start": 35.47,
+    "end": 35.72,
+    "id": "w103"
+  },
+  {
+    "text": "amazonas",
+    "start": 36.13,
+    "end": 36.26,
+    "id": "w104"
+  },
+  {
+    "text": "a",
+    "start": 36.27,
+    "end": 36.32,
+    "id": "w105"
+  },
+  {
+    "text": "la",
+    "start": 36.32,
+    "end": 36.45,
+    "id": "w106"
+  },
+  {
+    "text": "vez.",
+    "start": 36.45,
+    "end": 37,
+    "id": "w107"
+  },
+  {
+    "text": "En",
+    "start": 37.04,
+    "end": 37.16,
+    "id": "w108"
+  },
+  {
+    "text": "el",
+    "start": 37.16,
+    "end": 37.32,
+    "id": "w109"
+  },
+  {
+    "text": "peor",
+    "start": 37.35,
+    "end": 37.64,
+    "id": "w110"
+  },
+  {
+    "text": "momento,",
+    "start": 37.7,
+    "end": 38.37,
+    "id": "w111"
+  },
+  {
+    "text": "el",
+    "start": 38.37,
+    "end": 38.53,
+    "id": "w112"
+  },
+  {
+    "text": "mar",
+    "start": 38.53,
+    "end": 38.77,
+    "id": "w113"
+  },
+  {
+    "text": "subía",
+    "start": 38.77,
+    "end": 39.17,
+    "id": "w114"
+  },
+  {
+    "text": "más",
+    "start": 39.17,
+    "end": 39.39,
+    "id": "w115"
+  },
+  {
+    "text": "de",
+    "start": 39.45,
+    "end": 39.56,
+    "id": "w116"
+  },
+  {
+    "text": "10",
+    "start": 39.56,
+    "end": 39.58,
+    "id": "w117"
+  },
+  {
+    "text": "metros",
+    "start": 40.14,
+    "end": 40.53,
+    "id": "w118"
+  },
+  {
+    "text": "al",
+    "start": 40.53,
+    "end": 40.69,
+    "id": "w119"
+  },
+  {
+    "text": "día,",
+    "start": 40.69,
+    "end": 41,
+    "id": "w120"
+  },
+  {
+    "text": "un",
+    "start": 41.04,
+    "end": 41.18,
+    "id": "w121"
+  },
+  {
+    "text": "edificio",
+    "start": 41.18,
+    "end": 41.9,
+    "id": "w122"
+  },
+  {
+    "text": "de",
+    "start": 41.9,
+    "end": 42.03,
+    "id": "w123"
+  },
+  {
+    "text": "tres",
+    "start": 42.09,
+    "end": 42.44,
+    "id": "w124"
+  },
+  {
+    "text": "pisos,",
+    "start": 42.44,
+    "end": 43.07,
+    "id": "w125"
+  },
+  {
+    "text": "cada",
+    "start": 43.07,
+    "end": 43.39,
+    "id": "w126"
+  },
+  {
+    "text": "día.",
+    "start": 43.45,
+    "end": 43.96,
+    "id": "w127"
+  },
+  {
+    "text": "Pero",
+    "start": 44.04,
+    "end": 44.34,
+    "id": "w128"
+  },
+  {
+    "text": "lo",
+    "start": 44.35,
+    "end": 44.51,
+    "id": "w129"
+  },
+  {
+    "text": "más",
+    "start": 44.7,
+    "end": 44.76,
+    "id": "w130"
+  },
+  {
+    "text": "brutal",
+    "start": 44.76,
+    "end": 45.27,
+    "id": "w131"
+  },
+  {
+    "text": "pasó",
+    "start": 45.27,
+    "end": 45.58,
+    "id": "w132"
+  },
+  {
+    "text": "cerca",
+    "start": 45.71,
+    "end": 46.03,
+    "id": "w133"
+  },
+  {
+    "text": "de",
+    "start": 46.03,
+    "end": 46.2,
+    "id": "w134"
+  },
+  {
+    "text": "Sicilia,",
+    "start": 46.2,
+    "end": 46.98,
+    "id": "w135"
+  },
+  {
+    "text": "una",
+    "start": 47.13,
+    "end": 47.2,
+    "id": "w136"
+  },
+  {
+    "text": "cascada",
+    "start": 47.2,
+    "end": 47.65,
+    "id": "w137"
+  },
+  {
+    "text": "de",
+    "start": 47.65,
+    "end": 47.78,
+    "id": "w138"
+  },
+  {
+    "text": "kilómetro",
+    "start": 47.78,
+    "end": 48.37,
+    "id": "w139"
+  },
+  {
+    "text": "y",
+    "start": 48.37,
+    "end": 48.42,
+    "id": "w140"
+  },
+  {
+    "text": "medio.",
+    "start": 48.43,
+    "end": 49,
+    "id": "w141"
+  },
+  {
+    "text": "Más",
+    "start": 49.04,
+    "end": 49.24,
+    "id": "w142"
+  },
+  {
+    "text": "alta",
+    "start": 49.3,
+    "end": 49.56,
+    "id": "w143"
+  },
+  {
+    "text": "que",
+    "start": 49.7,
+    "end": 49.8,
+    "id": "w144"
+  },
+  {
+    "text": "cuatro",
+    "start": 49.8,
+    "end": 50.28,
+    "id": "w145"
+  },
+  {
+    "text": "torres",
+    "start": 50.28,
+    "end": 50.76,
+    "id": "w146"
+  },
+  {
+    "text": "eifelapiladas,",
+    "start": 50.76,
+    "end": 51.98,
+    "id": "w147"
+  },
+  {
+    "text": "probablemente",
+    "start": 52.14,
+    "end": 53.07,
+    "id": "w148"
+  },
+  {
+    "text": "la",
+    "start": 53.07,
+    "end": 53.23,
+    "id": "w149"
+  },
+  {
+    "text": "mayor",
+    "start": 53.23,
+    "end": 53.64,
+    "id": "w150"
+  },
+  {
+    "text": "inundación",
+    "start": 53.64,
+    "end": 54.2,
+    "id": "w151"
+  },
+  {
+    "text": "conocida",
+    "start": 54.6,
+    "end": 55.06,
+    "id": "w152"
+  },
+  {
+    "text": "de",
+    "start": 55.16,
+    "end": 55.26,
+    "id": "w153"
+  },
+  {
+    "text": "la",
+    "start": 55.26,
+    "end": 55.42,
+    "id": "w154"
+  },
+  {
+    "text": "tierra.",
+    "start": 55.42,
+    "end": 56,
+    "id": "w155"
+  },
+  {
+    "text": "Ybajo",
+    "start": 56.04,
+    "end": 56.35,
+    "id": "w156"
+  },
+  {
+    "text": "ese",
+    "start": 56.4,
+    "end": 56.56,
+    "id": "w157"
+  },
+  {
+    "text": "mar",
+    "start": 56.7,
+    "end": 56.77,
+    "id": "w158"
+  },
+  {
+    "text": "de",
+    "start": 56.77,
+    "end": 56.91,
+    "id": "w159"
+  },
+  {
+    "text": "postal,",
+    "start": 56.91,
+    "end": 57.47,
+    "id": "w160"
+  },
+  {
+    "text": "aún",
+    "start": 57.47,
+    "end": 57.58,
+    "id": "w161"
+  },
+  {
+    "text": "quedan",
+    "start": 57.71,
+    "end": 58.08,
+    "id": "w162"
+  },
+  {
+    "text": "hasta",
+    "start": 58.09,
+    "end": 58.39,
+    "id": "w163"
+  },
+  {
+    "text": "dos",
+    "start": 58.45,
+    "end": 58.56,
+    "id": "w164"
+  },
+  {
+    "text": "kilómetros",
+    "start": 58.87,
+    "end": 59.36,
+    "id": "w165"
+  },
+  {
+    "text": "de",
+    "start": 59.36,
+    "end": 59.49,
+    "id": "w166"
+  },
+  {
+    "text": "sal.",
+    "start": 59.52,
+    "end": 60,
+    "id": "w167"
+  },
+  {
+    "text": "Nada",
+    "start": 60.04,
+    "end": 60.29,
+    "id": "w168"
+  },
+  {
+    "text": "es",
+    "start": 60.29,
+    "end": 60.43,
+    "id": "w169"
+  },
+  {
+    "text": "exactamente",
+    "start": 60.7,
+    "end": 61.24,
+    "id": "w170"
+  },
+  {
+    "text": "como",
+    "start": 61.24,
+    "end": 61.53,
+    "id": "w171"
+  },
+  {
+    "text": "parece.",
+    "start": 61.53,
+    "end": 62,
+    "id": "w172"
+  }
+]
